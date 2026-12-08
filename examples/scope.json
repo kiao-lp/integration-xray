@@ -1,0 +1,21 @@
+{
+  "region": "eu",
+  "project": "QA",
+  "projectId": "10000",
+  "issues": {
+    "test": {"QA-17": "10017", "QA-18": "10018"},
+    "precondition": {"QA-21": "10021"},
+    "set": {"QA-20": "10020"},
+    "plan": {"QA-22": "10022"},
+    "execution": {"QA-31": "10031"},
+    "requirement": {"QA-34": "10034"}
+  },
+  "folders": ["/", "/Checkout", "/Release"],
+  "environments": ["chrome", "staging"],
+  "versions": ["1.0"],
+  "statuses": ["TODO", "PASSED", "FAILED"],
+  "runs": ["run-17"],
+  "steps": ["step-1"],
+  "jobs": ["job-1"],
+  "filters": ["10500"]
+}

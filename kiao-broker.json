@@ -1,0 +1,2682 @@
+{
+  "schemaVersion": 1,
+  "integration": "xray",
+  "contracts": [
+    "contracts/coverage.get.json",
+    "contracts/execution.add_environments.json",
+    "contracts/execution.add_tests.json",
+    "contracts/execution.create.json",
+    "contracts/execution.get.json",
+    "contracts/execution.related_plans.json",
+    "contracts/execution.related_runs.json",
+    "contracts/execution.related_tests.json",
+    "contracts/execution.remove_environments.json",
+    "contracts/execution.remove_tests.json",
+    "contracts/execution.search.json",
+    "contracts/folder.create.json",
+    "contracts/folder.get.json",
+    "contracts/folder.move.json",
+    "contracts/folder.rename.json",
+    "contracts/folder.tests.json",
+    "contracts/import-create.json",
+    "contracts/plan.add_executions.json",
+    "contracts/plan.add_tests.json",
+    "contracts/plan.create.json",
+    "contracts/plan.get.json",
+    "contracts/plan.related_executions.json",
+    "contracts/plan.related_tests.json",
+    "contracts/plan.remove_executions.json",
+    "contracts/plan.remove_tests.json",
+    "contracts/plan.search.json",
+    "contracts/precondition.add_tests.json",
+    "contracts/precondition.create.json",
+    "contracts/precondition.get.json",
+    "contracts/precondition.related_tests.json",
+    "contracts/precondition.remove_tests.json",
+    "contracts/precondition.search.json",
+    "contracts/precondition.set_definition.json",
+    "contracts/precondition.set_folder.json",
+    "contracts/precondition.set_type.json",
+    "contracts/project.get.json",
+    "contracts/requirement.get.json",
+    "contracts/requirement.related_tests.json",
+    "contracts/requirement.search.json",
+    "contracts/run.add_defects.json",
+    "contracts/run.add_evidence.json",
+    "contracts/run.get.json",
+    "contracts/run.list.json",
+    "contracts/run.record_step.json",
+    "contracts/run.remove_defects.json",
+    "contracts/run.set_comment.json",
+    "contracts/run.set_status.json",
+    "contracts/set.add_tests.json",
+    "contracts/set.create.json",
+    "contracts/set.get.json",
+    "contracts/set.related_tests.json",
+    "contracts/set.remove_tests.json",
+    "contracts/set.search.json",
+    "contracts/status.list.json",
+    "contracts/step.add.json",
+    "contracts/step.remove.json",
+    "contracts/step.update.json",
+    "contracts/step_status.list.json",
+    "contracts/test.create.json",
+    "contracts/test.get.json",
+    "contracts/test.related_executions.json",
+    "contracts/test.related_plans.json",
+    "contracts/test.related_preconditions.json",
+    "contracts/test.related_requirements.json",
+    "contracts/test.related_runs.json",
+    "contracts/test.related_sets.json",
+    "contracts/test.search.json",
+    "contracts/test.set_definition.json",
+    "contracts/test.set_folder.json",
+    "contracts/test.set_gherkin.json",
+    "contracts/test.set_type.json",
+    "openapi.json"
+  ],
+  "operations": {
+    "xray.coverage.get": {
+      "contract": "contracts/coverage.get.json",
+      "resourceSchema": "contracts/coverage.get.json#/components/schemas/CoverageGetResource",
+      "bindings": {
+        "body#/query": {
+          "const": "query CoverageGet($issueId: String!, $testId: String!, $environment: String, $version: String, $testPlan: String) { getCoverableIssue(issueId:$issueId) { issueId jira(fields:[\"key\",\"summary\",\"project\"]) status(environment:$environment,version:$version,testPlan:$testPlan,isFinal:true){name} }  getTest(issueId:$testId){ issueId jira(fields:[\"key\",\"summary\",\"project\"]) status(environment:$environment,version:$version,testPlan:$testPlan){name} } }"
+        },
+        "body#/operationName": {
+          "const": "CoverageGet"
+        },
+        "body#/variables/issueId": {
+          "fromResource": "/issueId"
+        },
+        "body#/variables/testId": {
+          "fromResource": "/testId"
+        },
+        "body#/variables/environment": {
+          "fromParameters": "/environment"
+        },
+        "body#/variables/version": {
+          "fromParameters": "/version"
+        },
+        "body#/variables/testPlan": {
+          "fromResource": "/testPlan"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/coverage.get.json#/components/schemas/CoverageGetPublic",
+          "select": {
+            "requirement": "/data/getCoverableIssue",
+            "test": "/data/getTest"
+          },
+          "requireEqual": [
+            {
+              "body": "/data/getCoverableIssue/issueId",
+              "resource": "/issueId"
+            },
+            {
+              "body": "/data/getTest/issueId",
+              "resource": "/testId"
+            }
+          ]
+        }
+      }
+    },
+    "xray.execution.add_environments": {
+      "contract": "contracts/execution.add_environments.json",
+      "resourceSchema": "contracts/execution.add_environments.json#/components/schemas/ExecutionAddEnvironmentsResource",
+      "bindings": {
+        "body#/query": {
+          "const": "mutation ExecutionAddEnvironments($issueId: String!, $testEnvironments: [String]!) { addTestEnvironmentsToTestExecution(issueId: $issueId, testEnvironments: $testEnvironments) { associatedTestEnvironments } }"
+        },
+        "body#/operationName": {
+          "const": "ExecutionAddEnvironments"
+        },
+        "body#/variables/issueId": {
+          "fromResource": "/issueId"
+        },
+        "body#/variables/testEnvironments": {
+          "fromParameters": "/testEnvironments"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/execution.add_environments.json#/components/schemas/ExecutionAddEnvironmentsPublic",
+          "select": {
+            "result": "/data/addTestEnvironmentsToTestExecution"
+          }
+        }
+      }
+    },
+    "xray.execution.add_tests": {
+      "contract": "contracts/execution.add_tests.json",
+      "resourceSchema": "contracts/execution.add_tests.json#/components/schemas/ExecutionAddTestsResource",
+      "bindings": {
+        "body#/query": {
+          "const": "mutation ExecutionAddTests($issueId: String!, $testIssueIds: [String]!) { addTestsToTestExecution(issueId: $issueId, testIssueIds: $testIssueIds) { addedTests } }"
+        },
+        "body#/operationName": {
+          "const": "ExecutionAddTests"
+        },
+        "body#/variables/issueId": {
+          "fromResource": "/issueId"
+        },
+        "body#/variables/testIssueIds": {
+          "fromParameters": "/testIssueIds"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/execution.add_tests.json#/components/schemas/ExecutionAddTestsPublic",
+          "select": {
+            "result": "/data/addTestsToTestExecution"
+          }
+        }
+      }
+    },
+    "xray.execution.create": {
+      "contract": "contracts/execution.create.json",
+      "resourceSchema": "contracts/execution.create.json#/components/schemas/ExecutionCreateResource",
+      "bindings": {
+        "body#/query": {
+          "const": "mutation ExecutionCreate($jira: JSON!, $testIssueIds: [String], $testEnvironments: [String]) { createTestExecution(jira: $jira, testIssueIds: $testIssueIds, testEnvironments: $testEnvironments) { testExecution { issueId jira(fields:[\"key\",\"summary\",\"project\"]) } } }"
+        },
+        "body#/operationName": {
+          "const": "ExecutionCreate"
+        },
+        "body#/variables/jira": {
+          "fromParameters": "/jira"
+        },
+        "body#/variables/testIssueIds": {
+          "fromParameters": "/testIssueIds"
+        },
+        "body#/variables/testEnvironments": {
+          "fromParameters": "/testEnvironments"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/execution.create.json#/components/schemas/ExecutionCreatePublic",
+          "select": {
+            "result": "/data/createTestExecution"
+          }
+        }
+      }
+    },
+    "xray.execution.get": {
+      "contract": "contracts/execution.get.json",
+      "resourceSchema": "contracts/execution.get.json#/components/schemas/ExecutionGetResource",
+      "bindings": {
+        "body#/query": {
+          "const": "query ExecutionGet($issueId: String!) { getTestExecution(issueId: $issueId) { issueId jira(fields:[\"key\",\"summary\",\"project\"]) testEnvironments  } }"
+        },
+        "body#/operationName": {
+          "const": "ExecutionGet"
+        },
+        "body#/variables/issueId": {
+          "fromResource": "/issueId"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/execution.get.json#/components/schemas/ExecutionGetPublic",
+          "select": {
+            "result": "/data/getTestExecution"
+          },
+          "requireEqual": [
+            {
+              "body": "/data/getTestExecution/issueId",
+              "resource": "/issueId"
+            }
+          ]
+        }
+      }
+    },
+    "xray.execution.related_plans": {
+      "contract": "contracts/execution.related_plans.json",
+      "resourceSchema": "contracts/execution.related_plans.json#/components/schemas/ExecutionRelatedPlansResource",
+      "bindings": {
+        "body#/query": {
+          "const": "query ExecutionRelatedPlans($issueId: String!, $start: Int!, $limit: Int!) { getTestExecution(issueId:$issueId) { issueId jira(fields:[\"key\",\"summary\",\"project\"]) testPlans(limit:$limit,start:$start){total start results{issueId jira(fields:[\"key\",\"summary\",\"project\"]) }} } }"
+        },
+        "body#/operationName": {
+          "const": "ExecutionRelatedPlans"
+        },
+        "body#/variables/issueId": {
+          "fromResource": "/issueId"
+        },
+        "body#/variables/start": {
+          "fromParameters": "/start"
+        },
+        "body#/variables/limit": {
+          "fromParameters": "/limit"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/execution.related_plans.json#/components/schemas/ExecutionRelatedPlansPublic",
+          "select": {
+            "result": "/data/getTestExecution/testPlans"
+          },
+          "requireEqual": [
+            {
+              "body": "/data/getTestExecution/issueId",
+              "resource": "/issueId"
+            }
+          ]
+        }
+      }
+    },
+    "xray.execution.related_runs": {
+      "contract": "contracts/execution.related_runs.json",
+      "resourceSchema": "contracts/execution.related_runs.json#/components/schemas/ExecutionRelatedRunsResource",
+      "bindings": {
+        "body#/query": {
+          "const": "query ExecutionRelatedRuns($issueId: String!, $start: Int!, $limit: Int!) { getTestExecution(issueId:$issueId) { issueId jira(fields:[\"key\",\"summary\",\"project\"]) testRuns(limit:$limit,start:$start){total start results{id status{name} test{issueId jira(fields:[\"key\",\"summary\",\"project\"])} testExecution{issueId jira(fields:[\"key\",\"summary\",\"project\"])}}} } }"
+        },
+        "body#/operationName": {
+          "const": "ExecutionRelatedRuns"
+        },
+        "body#/variables/issueId": {
+          "fromResource": "/issueId"
+        },
+        "body#/variables/start": {
+          "fromParameters": "/start"
+        },
+        "body#/variables/limit": {
+          "fromParameters": "/limit"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/execution.related_runs.json#/components/schemas/ExecutionRelatedRunsPublic",
+          "select": {
+            "result": "/data/getTestExecution/testRuns"
+          },
+          "requireEqual": [
+            {
+              "body": "/data/getTestExecution/issueId",
+              "resource": "/issueId"
+            }
+          ]
+        }
+      }
+    },
+    "xray.execution.related_tests": {
+      "contract": "contracts/execution.related_tests.json",
+      "resourceSchema": "contracts/execution.related_tests.json#/components/schemas/ExecutionRelatedTestsResource",
+      "bindings": {
+        "body#/query": {
+          "const": "query ExecutionRelatedTests($issueId: String!, $start: Int!, $limit: Int!) { getTestExecution(issueId:$issueId) { issueId jira(fields:[\"key\",\"summary\",\"project\"]) tests(limit:$limit,start:$start){total start results{issueId jira(fields:[\"key\",\"summary\",\"project\"]) testType{name} status{name}}} } }"
+        },
+        "body#/operationName": {
+          "const": "ExecutionRelatedTests"
+        },
+        "body#/variables/issueId": {
+          "fromResource": "/issueId"
+        },
+        "body#/variables/start": {
+          "fromParameters": "/start"
+        },
+        "body#/variables/limit": {
+          "fromParameters": "/limit"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/execution.related_tests.json#/components/schemas/ExecutionRelatedTestsPublic",
+          "select": {
+            "result": "/data/getTestExecution/tests"
+          },
+          "requireEqual": [
+            {
+              "body": "/data/getTestExecution/issueId",
+              "resource": "/issueId"
+            }
+          ]
+        }
+      }
+    },
+    "xray.execution.remove_environments": {
+      "contract": "contracts/execution.remove_environments.json",
+      "resourceSchema": "contracts/execution.remove_environments.json#/components/schemas/ExecutionRemoveEnvironmentsResource",
+      "bindings": {
+        "body#/query": {
+          "const": "mutation ExecutionRemoveEnvironments($issueId: String!, $testEnvironments: [String]!) { removeTestEnvironmentsFromTestExecution(issueId: $issueId, testEnvironments: $testEnvironments) }"
+        },
+        "body#/operationName": {
+          "const": "ExecutionRemoveEnvironments"
+        },
+        "body#/variables/issueId": {
+          "fromResource": "/issueId"
+        },
+        "body#/variables/testEnvironments": {
+          "fromParameters": "/testEnvironments"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/execution.remove_environments.json#/components/schemas/ExecutionRemoveEnvironmentsPublic",
+          "select": {
+            "result": "/data/removeTestEnvironmentsFromTestExecution"
+          }
+        }
+      }
+    },
+    "xray.execution.remove_tests": {
+      "contract": "contracts/execution.remove_tests.json",
+      "resourceSchema": "contracts/execution.remove_tests.json#/components/schemas/ExecutionRemoveTestsResource",
+      "bindings": {
+        "body#/query": {
+          "const": "mutation ExecutionRemoveTests($issueId: String!, $testIssueIds: [String]!) { removeTestsFromTestExecution(issueId: $issueId, testIssueIds: $testIssueIds) }"
+        },
+        "body#/operationName": {
+          "const": "ExecutionRemoveTests"
+        },
+        "body#/variables/issueId": {
+          "fromResource": "/issueId"
+        },
+        "body#/variables/testIssueIds": {
+          "fromParameters": "/testIssueIds"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/execution.remove_tests.json#/components/schemas/ExecutionRemoveTestsPublic",
+          "select": {
+            "result": "/data/removeTestsFromTestExecution"
+          }
+        }
+      }
+    },
+    "xray.execution.search": {
+      "contract": "contracts/execution.search.json",
+      "resourceSchema": "contracts/execution.search.json#/components/schemas/ExecutionSearchResource",
+      "bindings": {
+        "body#/query": {
+          "const": "query ExecutionSearch($jql: String!, $issueIds: [String], $start: Int!, $limit: Int!) { getTestExecutions(jql: $jql, issueIds: $issueIds, start: $start, limit: $limit) { total start results { issueId jira(fields:[\"key\",\"summary\",\"project\"]) testEnvironments } } }"
+        },
+        "body#/operationName": {
+          "const": "ExecutionSearch"
+        },
+        "body#/variables/jql": {
+          "const": "project = QA"
+        },
+        "body#/variables/issueIds": {
+          "fromParameters": "/issueIds"
+        },
+        "body#/variables/start": {
+          "fromParameters": "/start"
+        },
+        "body#/variables/limit": {
+          "fromParameters": "/limit"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/execution.search.json#/components/schemas/ExecutionSearchPublic",
+          "select": {
+            "result": "/data/getTestExecutions"
+          }
+        }
+      }
+    },
+    "xray.folder.create": {
+      "contract": "contracts/folder.create.json",
+      "resourceSchema": "contracts/folder.create.json#/components/schemas/FolderCreateResource",
+      "bindings": {
+        "body#/query": {
+          "const": "mutation FolderCreate($projectId: String!, $path: String!) { createFolder(projectId: $projectId, path: $path) { folder{name path issuesCount testsCount preconditionsCount} } }"
+        },
+        "body#/operationName": {
+          "const": "FolderCreate"
+        },
+        "body#/variables/projectId": {
+          "fromResource": "/projectId"
+        },
+        "body#/variables/path": {
+          "fromResource": "/path"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/folder.create.json#/components/schemas/FolderCreatePublic",
+          "select": {
+            "result": "/data/createFolder"
+          }
+        }
+      }
+    },
+    "xray.folder.get": {
+      "contract": "contracts/folder.get.json",
+      "resourceSchema": "contracts/folder.get.json#/components/schemas/FolderGetResource",
+      "bindings": {
+        "body#/query": {
+          "const": "query FolderGet($projectId: String!, $path: String!) { getFolder(projectId: $projectId, path: $path) { name path issuesCount testsCount preconditionsCount folders } }"
+        },
+        "body#/operationName": {
+          "const": "FolderGet"
+        },
+        "body#/variables/projectId": {
+          "fromResource": "/projectId"
+        },
+        "body#/variables/path": {
+          "fromResource": "/path"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/folder.get.json#/components/schemas/FolderGetPublic",
+          "select": {
+            "result": "/data/getFolder"
+          },
+          "requireEqual": [
+            {
+              "body": "/data/getFolder/path",
+              "resource": "/path"
+            }
+          ]
+        }
+      }
+    },
+    "xray.folder.move": {
+      "contract": "contracts/folder.move.json",
+      "resourceSchema": "contracts/folder.move.json#/components/schemas/FolderMoveResource",
+      "bindings": {
+        "body#/query": {
+          "const": "mutation FolderMove($projectId: String!, $path: String!, $destinationPath: String!) { moveFolder(projectId: $projectId, path: $path, destinationPath: $destinationPath) { folder{name path issuesCount testsCount preconditionsCount} } }"
+        },
+        "body#/operationName": {
+          "const": "FolderMove"
+        },
+        "body#/variables/projectId": {
+          "fromResource": "/projectId"
+        },
+        "body#/variables/path": {
+          "fromResource": "/path"
+        },
+        "body#/variables/destinationPath": {
+          "fromResource": "/destinationPath"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/folder.move.json#/components/schemas/FolderMovePublic",
+          "select": {
+            "result": "/data/moveFolder"
+          }
+        }
+      }
+    },
+    "xray.folder.rename": {
+      "contract": "contracts/folder.rename.json",
+      "resourceSchema": "contracts/folder.rename.json#/components/schemas/FolderRenameResource",
+      "bindings": {
+        "body#/query": {
+          "const": "mutation FolderRename($projectId: String!, $path: String!, $newName: String!) { renameFolder(projectId: $projectId, path: $path, newName: $newName) { folder{name path issuesCount testsCount preconditionsCount} } }"
+        },
+        "body#/operationName": {
+          "const": "FolderRename"
+        },
+        "body#/variables/projectId": {
+          "fromResource": "/projectId"
+        },
+        "body#/variables/path": {
+          "fromResource": "/path"
+        },
+        "body#/variables/newName": {
+          "fromParameters": "/newName"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/folder.rename.json#/components/schemas/FolderRenamePublic",
+          "select": {
+            "result": "/data/renameFolder"
+          }
+        }
+      }
+    },
+    "xray.folder.tests": {
+      "contract": "contracts/folder.tests.json",
+      "resourceSchema": "contracts/folder.tests.json#/components/schemas/FolderTestsResource",
+      "bindings": {
+        "body#/query": {
+          "const": "query FolderTests($projectId: String!, $folder: FolderSearchInput!, $start: Int!, $limit: Int!) { getTests(projectId: $projectId, folder: $folder, start: $start, limit: $limit) { total start results { issueId jira(fields:[\"key\",\"summary\",\"project\"]) } } }"
+        },
+        "body#/operationName": {
+          "const": "FolderTests"
+        },
+        "body#/variables/projectId": {
+          "fromResource": "/projectId"
+        },
+        "body#/variables/folder": {
+          "fromResource": "/folder"
+        },
+        "body#/variables/start": {
+          "fromParameters": "/start"
+        },
+        "body#/variables/limit": {
+          "fromParameters": "/limit"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/folder.tests.json#/components/schemas/FolderTestsPublic",
+          "select": {
+            "result": "/data/getTests"
+          }
+        }
+      }
+    },
+    "xray.import_job.get": {
+      "contract": "openapi.json",
+      "resourceSchema": "openapi.json#/components/schemas/ImportJobGetResource",
+      "bindings": {
+        "path.job": {
+          "fromResource": "/job"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "openapi.json#/components/schemas/ImportJobGetPublic",
+          "select": {
+            "status": "/status",
+            "progressValue": "/progressValue",
+            "issues": "/result/issues"
+          }
+        }
+      }
+    },
+    "xray.plan.add_executions": {
+      "contract": "contracts/plan.add_executions.json",
+      "resourceSchema": "contracts/plan.add_executions.json#/components/schemas/PlanAddExecutionsResource",
+      "bindings": {
+        "body#/query": {
+          "const": "mutation PlanAddExecutions($issueId: String!, $testExecIssueIds: [String]!) { addTestExecutionsToTestPlan(issueId: $issueId, testExecIssueIds: $testExecIssueIds) { addedTestExecutions } }"
+        },
+        "body#/operationName": {
+          "const": "PlanAddExecutions"
+        },
+        "body#/variables/issueId": {
+          "fromResource": "/issueId"
+        },
+        "body#/variables/testExecIssueIds": {
+          "fromParameters": "/testExecIssueIds"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/plan.add_executions.json#/components/schemas/PlanAddExecutionsPublic",
+          "select": {
+            "result": "/data/addTestExecutionsToTestPlan"
+          }
+        }
+      }
+    },
+    "xray.plan.add_tests": {
+      "contract": "contracts/plan.add_tests.json",
+      "resourceSchema": "contracts/plan.add_tests.json#/components/schemas/PlanAddTestsResource",
+      "bindings": {
+        "body#/query": {
+          "const": "mutation PlanAddTests($issueId: String!, $testIssueIds: [String]!) { addTestsToTestPlan(issueId: $issueId, testIssueIds: $testIssueIds) { addedTests } }"
+        },
+        "body#/operationName": {
+          "const": "PlanAddTests"
+        },
+        "body#/variables/issueId": {
+          "fromResource": "/issueId"
+        },
+        "body#/variables/testIssueIds": {
+          "fromParameters": "/testIssueIds"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/plan.add_tests.json#/components/schemas/PlanAddTestsPublic",
+          "select": {
+            "result": "/data/addTestsToTestPlan"
+          }
+        }
+      }
+    },
+    "xray.plan.create": {
+      "contract": "contracts/plan.create.json",
+      "resourceSchema": "contracts/plan.create.json#/components/schemas/PlanCreateResource",
+      "bindings": {
+        "body#/query": {
+          "const": "mutation PlanCreate($jira: JSON!, $testIssueIds: [String]) { createTestPlan(jira: $jira, testIssueIds: $testIssueIds) { testPlan { issueId jira(fields:[\"key\",\"summary\",\"project\"]) } } }"
+        },
+        "body#/operationName": {
+          "const": "PlanCreate"
+        },
+        "body#/variables/jira": {
+          "fromParameters": "/jira"
+        },
+        "body#/variables/testIssueIds": {
+          "fromParameters": "/testIssueIds"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/plan.create.json#/components/schemas/PlanCreatePublic",
+          "select": {
+            "result": "/data/createTestPlan"
+          }
+        }
+      }
+    },
+    "xray.plan.get": {
+      "contract": "contracts/plan.get.json",
+      "resourceSchema": "contracts/plan.get.json#/components/schemas/PlanGetResource",
+      "bindings": {
+        "body#/query": {
+          "const": "query PlanGet($issueId: String!) { getTestPlan(issueId: $issueId) { issueId jira(fields:[\"key\",\"summary\",\"project\"])   } }"
+        },
+        "body#/operationName": {
+          "const": "PlanGet"
+        },
+        "body#/variables/issueId": {
+          "fromResource": "/issueId"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/plan.get.json#/components/schemas/PlanGetPublic",
+          "select": {
+            "result": "/data/getTestPlan"
+          },
+          "requireEqual": [
+            {
+              "body": "/data/getTestPlan/issueId",
+              "resource": "/issueId"
+            }
+          ]
+        }
+      }
+    },
+    "xray.plan.related_executions": {
+      "contract": "contracts/plan.related_executions.json",
+      "resourceSchema": "contracts/plan.related_executions.json#/components/schemas/PlanRelatedExecutionsResource",
+      "bindings": {
+        "body#/query": {
+          "const": "query PlanRelatedExecutions($issueId: String!, $start: Int!, $limit: Int!) { getTestPlan(issueId:$issueId) { issueId jira(fields:[\"key\",\"summary\",\"project\"]) testExecutions(limit:$limit,start:$start){total start results{issueId jira(fields:[\"key\",\"summary\",\"project\"]) testEnvironments}} } }"
+        },
+        "body#/operationName": {
+          "const": "PlanRelatedExecutions"
+        },
+        "body#/variables/issueId": {
+          "fromResource": "/issueId"
+        },
+        "body#/variables/start": {
+          "fromParameters": "/start"
+        },
+        "body#/variables/limit": {
+          "fromParameters": "/limit"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/plan.related_executions.json#/components/schemas/PlanRelatedExecutionsPublic",
+          "select": {
+            "result": "/data/getTestPlan/testExecutions"
+          },
+          "requireEqual": [
+            {
+              "body": "/data/getTestPlan/issueId",
+              "resource": "/issueId"
+            }
+          ]
+        }
+      }
+    },
+    "xray.plan.related_tests": {
+      "contract": "contracts/plan.related_tests.json",
+      "resourceSchema": "contracts/plan.related_tests.json#/components/schemas/PlanRelatedTestsResource",
+      "bindings": {
+        "body#/query": {
+          "const": "query PlanRelatedTests($issueId: String!, $start: Int!, $limit: Int!) { getTestPlan(issueId:$issueId) { issueId jira(fields:[\"key\",\"summary\",\"project\"]) tests(limit:$limit,start:$start){total start results{issueId jira(fields:[\"key\",\"summary\",\"project\"]) testType{name} status{name}}} } }"
+        },
+        "body#/operationName": {
+          "const": "PlanRelatedTests"
+        },
+        "body#/variables/issueId": {
+          "fromResource": "/issueId"
+        },
+        "body#/variables/start": {
+          "fromParameters": "/start"
+        },
+        "body#/variables/limit": {
+          "fromParameters": "/limit"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/plan.related_tests.json#/components/schemas/PlanRelatedTestsPublic",
+          "select": {
+            "result": "/data/getTestPlan/tests"
+          },
+          "requireEqual": [
+            {
+              "body": "/data/getTestPlan/issueId",
+              "resource": "/issueId"
+            }
+          ]
+        }
+      }
+    },
+    "xray.plan.remove_executions": {
+      "contract": "contracts/plan.remove_executions.json",
+      "resourceSchema": "contracts/plan.remove_executions.json#/components/schemas/PlanRemoveExecutionsResource",
+      "bindings": {
+        "body#/query": {
+          "const": "mutation PlanRemoveExecutions($issueId: String!, $testExecIssueIds: [String]!) { removeTestExecutionsFromTestPlan(issueId: $issueId, testExecIssueIds: $testExecIssueIds) }"
+        },
+        "body#/operationName": {
+          "const": "PlanRemoveExecutions"
+        },
+        "body#/variables/issueId": {
+          "fromResource": "/issueId"
+        },
+        "body#/variables/testExecIssueIds": {
+          "fromParameters": "/testExecIssueIds"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/plan.remove_executions.json#/components/schemas/PlanRemoveExecutionsPublic",
+          "select": {
+            "result": "/data/removeTestExecutionsFromTestPlan"
+          }
+        }
+      }
+    },
+    "xray.plan.remove_tests": {
+      "contract": "contracts/plan.remove_tests.json",
+      "resourceSchema": "contracts/plan.remove_tests.json#/components/schemas/PlanRemoveTestsResource",
+      "bindings": {
+        "body#/query": {
+          "const": "mutation PlanRemoveTests($issueId: String!, $testIssueIds: [String]!) { removeTestsFromTestPlan(issueId: $issueId, testIssueIds: $testIssueIds) }"
+        },
+        "body#/operationName": {
+          "const": "PlanRemoveTests"
+        },
+        "body#/variables/issueId": {
+          "fromResource": "/issueId"
+        },
+        "body#/variables/testIssueIds": {
+          "fromParameters": "/testIssueIds"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/plan.remove_tests.json#/components/schemas/PlanRemoveTestsPublic",
+          "select": {
+            "result": "/data/removeTestsFromTestPlan"
+          }
+        }
+      }
+    },
+    "xray.plan.search": {
+      "contract": "contracts/plan.search.json",
+      "resourceSchema": "contracts/plan.search.json#/components/schemas/PlanSearchResource",
+      "bindings": {
+        "body#/query": {
+          "const": "query PlanSearch($jql: String!, $issueIds: [String], $start: Int!, $limit: Int!) { getTestPlans(jql: $jql, issueIds: $issueIds, start: $start, limit: $limit) { total start results { issueId jira(fields:[\"key\",\"summary\",\"project\"])  } } }"
+        },
+        "body#/operationName": {
+          "const": "PlanSearch"
+        },
+        "body#/variables/jql": {
+          "const": "project = QA"
+        },
+        "body#/variables/issueIds": {
+          "fromParameters": "/issueIds"
+        },
+        "body#/variables/start": {
+          "fromParameters": "/start"
+        },
+        "body#/variables/limit": {
+          "fromParameters": "/limit"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/plan.search.json#/components/schemas/PlanSearchPublic",
+          "select": {
+            "result": "/data/getTestPlans"
+          }
+        }
+      }
+    },
+    "xray.precondition.add_tests": {
+      "contract": "contracts/precondition.add_tests.json",
+      "resourceSchema": "contracts/precondition.add_tests.json#/components/schemas/PreconditionAddTestsResource",
+      "bindings": {
+        "body#/query": {
+          "const": "mutation PreconditionAddTests($issueId: String!, $testIssueIds: [String]!) { addTestsToPrecondition(issueId: $issueId, testIssueIds: $testIssueIds) { addedTests } }"
+        },
+        "body#/operationName": {
+          "const": "PreconditionAddTests"
+        },
+        "body#/variables/issueId": {
+          "fromResource": "/issueId"
+        },
+        "body#/variables/testIssueIds": {
+          "fromParameters": "/testIssueIds"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/precondition.add_tests.json#/components/schemas/PreconditionAddTestsPublic",
+          "select": {
+            "result": "/data/addTestsToPrecondition"
+          }
+        }
+      }
+    },
+    "xray.precondition.create": {
+      "contract": "contracts/precondition.create.json",
+      "resourceSchema": "contracts/precondition.create.json#/components/schemas/PreconditionCreateResource",
+      "bindings": {
+        "body#/query": {
+          "const": "mutation PreconditionCreate($jira: JSON!, $testIssueIds: [String], $preconditionType: UpdatePreconditionTypeInput, $definition: String, $folderPath: String) { createPrecondition(jira: $jira, testIssueIds: $testIssueIds, preconditionType: $preconditionType, definition: $definition, folderPath: $folderPath) { precondition { issueId jira(fields:[\"key\",\"summary\",\"project\"]) } } }"
+        },
+        "body#/operationName": {
+          "const": "PreconditionCreate"
+        },
+        "body#/variables/jira": {
+          "fromParameters": "/jira"
+        },
+        "body#/variables/testIssueIds": {
+          "fromParameters": "/testIssueIds"
+        },
+        "body#/variables/preconditionType": {
+          "fromParameters": "/preconditionType"
+        },
+        "body#/variables/definition": {
+          "fromParameters": "/definition"
+        },
+        "body#/variables/folderPath": {
+          "fromParameters": "/folderPath"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/precondition.create.json#/components/schemas/PreconditionCreatePublic",
+          "select": {
+            "result": "/data/createPrecondition"
+          }
+        }
+      }
+    },
+    "xray.precondition.get": {
+      "contract": "contracts/precondition.get.json",
+      "resourceSchema": "contracts/precondition.get.json#/components/schemas/PreconditionGetResource",
+      "bindings": {
+        "body#/query": {
+          "const": "query PreconditionGet($issueId: String!) { getPrecondition(issueId: $issueId) { issueId jira(fields:[\"key\",\"summary\",\"project\"]) preconditionType{name} definition folder{path} } }"
+        },
+        "body#/operationName": {
+          "const": "PreconditionGet"
+        },
+        "body#/variables/issueId": {
+          "fromResource": "/issueId"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/precondition.get.json#/components/schemas/PreconditionGetPublic",
+          "select": {
+            "result": "/data/getPrecondition"
+          },
+          "requireEqual": [
+            {
+              "body": "/data/getPrecondition/issueId",
+              "resource": "/issueId"
+            }
+          ]
+        }
+      }
+    },
+    "xray.precondition.related_tests": {
+      "contract": "contracts/precondition.related_tests.json",
+      "resourceSchema": "contracts/precondition.related_tests.json#/components/schemas/PreconditionRelatedTestsResource",
+      "bindings": {
+        "body#/query": {
+          "const": "query PreconditionRelatedTests($issueId: String!, $start: Int!, $limit: Int!) { getPrecondition(issueId:$issueId) { issueId jira(fields:[\"key\",\"summary\",\"project\"]) tests(limit:$limit,start:$start){total start results{issueId jira(fields:[\"key\",\"summary\",\"project\"]) testType{name} status{name}}} } }"
+        },
+        "body#/operationName": {
+          "const": "PreconditionRelatedTests"
+        },
+        "body#/variables/issueId": {
+          "fromResource": "/issueId"
+        },
+        "body#/variables/start": {
+          "fromParameters": "/start"
+        },
+        "body#/variables/limit": {
+          "fromParameters": "/limit"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/precondition.related_tests.json#/components/schemas/PreconditionRelatedTestsPublic",
+          "select": {
+            "result": "/data/getPrecondition/tests"
+          },
+          "requireEqual": [
+            {
+              "body": "/data/getPrecondition/issueId",
+              "resource": "/issueId"
+            }
+          ]
+        }
+      }
+    },
+    "xray.precondition.remove_tests": {
+      "contract": "contracts/precondition.remove_tests.json",
+      "resourceSchema": "contracts/precondition.remove_tests.json#/components/schemas/PreconditionRemoveTestsResource",
+      "bindings": {
+        "body#/query": {
+          "const": "mutation PreconditionRemoveTests($issueId: String!, $testIssueIds: [String]!) { removeTestsFromPrecondition(issueId: $issueId, testIssueIds: $testIssueIds) }"
+        },
+        "body#/operationName": {
+          "const": "PreconditionRemoveTests"
+        },
+        "body#/variables/issueId": {
+          "fromResource": "/issueId"
+        },
+        "body#/variables/testIssueIds": {
+          "fromParameters": "/testIssueIds"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/precondition.remove_tests.json#/components/schemas/PreconditionRemoveTestsPublic",
+          "select": {
+            "result": "/data/removeTestsFromPrecondition"
+          }
+        }
+      }
+    },
+    "xray.precondition.search": {
+      "contract": "contracts/precondition.search.json",
+      "resourceSchema": "contracts/precondition.search.json#/components/schemas/PreconditionSearchResource",
+      "bindings": {
+        "body#/query": {
+          "const": "query PreconditionSearch($jql: String!, $issueIds: [String], $start: Int!, $limit: Int!) { getPreconditions(jql: $jql, issueIds: $issueIds, start: $start, limit: $limit) { total start results { issueId jira(fields:[\"key\",\"summary\",\"project\"]) preconditionType{name} } } }"
+        },
+        "body#/operationName": {
+          "const": "PreconditionSearch"
+        },
+        "body#/variables/jql": {
+          "const": "project = QA"
+        },
+        "body#/variables/issueIds": {
+          "fromParameters": "/issueIds"
+        },
+        "body#/variables/start": {
+          "fromParameters": "/start"
+        },
+        "body#/variables/limit": {
+          "fromParameters": "/limit"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/precondition.search.json#/components/schemas/PreconditionSearchPublic",
+          "select": {
+            "result": "/data/getPreconditions"
+          }
+        }
+      }
+    },
+    "xray.precondition.set_definition": {
+      "contract": "contracts/precondition.set_definition.json",
+      "resourceSchema": "contracts/precondition.set_definition.json#/components/schemas/PreconditionSetDefinitionResource",
+      "bindings": {
+        "body#/query": {
+          "const": "mutation PreconditionSetDefinition($issueId: String!, $data: UpdatePreconditionInput!) { updatePrecondition(issueId: $issueId, data: $data) { issueId jira(fields:[\"key\",\"summary\",\"project\"]) } }"
+        },
+        "body#/operationName": {
+          "const": "PreconditionSetDefinition"
+        },
+        "body#/variables/issueId": {
+          "fromResource": "/issueId"
+        },
+        "body#/variables/data": {
+          "fromParameters": "/data"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/precondition.set_definition.json#/components/schemas/PreconditionSetDefinitionPublic",
+          "select": {
+            "result": "/data/updatePrecondition"
+          },
+          "requireEqual": [
+            {
+              "body": "/data/updatePrecondition/issueId",
+              "resource": "/issueId"
+            }
+          ]
+        }
+      }
+    },
+    "xray.precondition.set_folder": {
+      "contract": "contracts/precondition.set_folder.json",
+      "resourceSchema": "contracts/precondition.set_folder.json#/components/schemas/PreconditionSetFolderResource",
+      "bindings": {
+        "body#/query": {
+          "const": "mutation PreconditionSetFolder($issueId: String!, $data: UpdatePreconditionInput!) { updatePrecondition(issueId: $issueId, data: $data) { issueId jira(fields:[\"key\",\"summary\",\"project\"]) } }"
+        },
+        "body#/operationName": {
+          "const": "PreconditionSetFolder"
+        },
+        "body#/variables/issueId": {
+          "fromResource": "/issueId"
+        },
+        "body#/variables/data": {
+          "fromParameters": "/data"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/precondition.set_folder.json#/components/schemas/PreconditionSetFolderPublic",
+          "select": {
+            "result": "/data/updatePrecondition"
+          },
+          "requireEqual": [
+            {
+              "body": "/data/updatePrecondition/issueId",
+              "resource": "/issueId"
+            }
+          ]
+        }
+      }
+    },
+    "xray.precondition.set_type": {
+      "contract": "contracts/precondition.set_type.json",
+      "resourceSchema": "contracts/precondition.set_type.json#/components/schemas/PreconditionSetTypeResource",
+      "bindings": {
+        "body#/query": {
+          "const": "mutation PreconditionSetType($issueId: String!, $data: UpdatePreconditionInput!) { updatePrecondition(issueId: $issueId, data: $data) { issueId jira(fields:[\"key\",\"summary\",\"project\"]) } }"
+        },
+        "body#/operationName": {
+          "const": "PreconditionSetType"
+        },
+        "body#/variables/issueId": {
+          "fromResource": "/issueId"
+        },
+        "body#/variables/data": {
+          "fromParameters": "/data"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/precondition.set_type.json#/components/schemas/PreconditionSetTypePublic",
+          "select": {
+            "result": "/data/updatePrecondition"
+          },
+          "requireEqual": [
+            {
+              "body": "/data/updatePrecondition/issueId",
+              "resource": "/issueId"
+            }
+          ]
+        }
+      }
+    },
+    "xray.project.get": {
+      "contract": "contracts/project.get.json",
+      "resourceSchema": "contracts/project.get.json#/components/schemas/ProjectGetResource",
+      "bindings": {
+        "body#/query": {
+          "const": "query ProjectGet($projectIdOrKey: String!) { getProjectSettings(projectIdOrKey: $projectIdOrKey) { projectId testEnvironments testCoverageSettings{coverableIssueTypeIds issueLinkTypeId issueLinkTypeDirection} } }"
+        },
+        "body#/operationName": {
+          "const": "ProjectGet"
+        },
+        "body#/variables/projectIdOrKey": {
+          "fromResource": "/project"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/project.get.json#/components/schemas/ProjectGetPublic",
+          "select": {
+            "result": "/data/getProjectSettings"
+          }
+        }
+      }
+    },
+    "xray.requirement.get": {
+      "contract": "contracts/requirement.get.json",
+      "resourceSchema": "contracts/requirement.get.json#/components/schemas/RequirementGetResource",
+      "bindings": {
+        "body#/query": {
+          "const": "query RequirementGet($issueId: String!) { getCoverableIssue(issueId: $issueId) { issueId jira(fields:[\"key\",\"summary\",\"project\"]) status(isFinal:true){name}  } }"
+        },
+        "body#/operationName": {
+          "const": "RequirementGet"
+        },
+        "body#/variables/issueId": {
+          "fromResource": "/issueId"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/requirement.get.json#/components/schemas/RequirementGetPublic",
+          "select": {
+            "result": "/data/getCoverableIssue"
+          },
+          "requireEqual": [
+            {
+              "body": "/data/getCoverableIssue/issueId",
+              "resource": "/issueId"
+            }
+          ]
+        }
+      }
+    },
+    "xray.requirement.related_tests": {
+      "contract": "contracts/requirement.related_tests.json",
+      "resourceSchema": "contracts/requirement.related_tests.json#/components/schemas/RequirementRelatedTestsResource",
+      "bindings": {
+        "body#/query": {
+          "const": "query RequirementRelatedTests($issueId: String!, $start: Int!, $limit: Int!) { getCoverableIssue(issueId:$issueId) { issueId jira(fields:[\"key\",\"summary\",\"project\"]) tests(limit:$limit,start:$start){total start results{issueId jira(fields:[\"key\",\"summary\",\"project\"]) testType{name} status{name}}} } }"
+        },
+        "body#/operationName": {
+          "const": "RequirementRelatedTests"
+        },
+        "body#/variables/issueId": {
+          "fromResource": "/issueId"
+        },
+        "body#/variables/start": {
+          "fromParameters": "/start"
+        },
+        "body#/variables/limit": {
+          "fromParameters": "/limit"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/requirement.related_tests.json#/components/schemas/RequirementRelatedTestsPublic",
+          "select": {
+            "result": "/data/getCoverableIssue/tests"
+          },
+          "requireEqual": [
+            {
+              "body": "/data/getCoverableIssue/issueId",
+              "resource": "/issueId"
+            }
+          ]
+        }
+      }
+    },
+    "xray.requirement.search": {
+      "contract": "contracts/requirement.search.json",
+      "resourceSchema": "contracts/requirement.search.json#/components/schemas/RequirementSearchResource",
+      "bindings": {
+        "body#/query": {
+          "const": "query RequirementSearch($jql: String!, $issueIds: [String], $start: Int!, $limit: Int!) { getCoverableIssues(jql: $jql, issueIds: $issueIds, start: $start, limit: $limit) { total start results { issueId jira(fields:[\"key\",\"summary\",\"project\"]) status(isFinal:true){name} } } }"
+        },
+        "body#/operationName": {
+          "const": "RequirementSearch"
+        },
+        "body#/variables/jql": {
+          "const": "project = QA"
+        },
+        "body#/variables/issueIds": {
+          "fromParameters": "/issueIds"
+        },
+        "body#/variables/start": {
+          "fromParameters": "/start"
+        },
+        "body#/variables/limit": {
+          "fromParameters": "/limit"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/requirement.search.json#/components/schemas/RequirementSearchPublic",
+          "select": {
+            "result": "/data/getCoverableIssues"
+          }
+        }
+      }
+    },
+    "xray.results.import_behave": {
+      "contract": "openapi.json",
+      "resourceSchema": "openapi.json#/components/schemas/ResultsImportBehaveResource",
+      "bindings": {
+        "body#": {
+          "fromParameters": "/report"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "openapi.json#/components/schemas/ResultsImportBehavePublic",
+          "select": {
+            "key": "/key",
+            "id": "/id",
+            "testExecIssue": "/testExecIssue"
+          }
+        }
+      }
+    },
+    "xray.results.import_cucumber": {
+      "contract": "openapi.json",
+      "resourceSchema": "openapi.json#/components/schemas/ResultsImportCucumberResource",
+      "bindings": {
+        "body#": {
+          "fromParameters": "/report"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "openapi.json#/components/schemas/ResultsImportCucumberPublic",
+          "select": {
+            "key": "/key",
+            "id": "/id",
+            "testExecIssue": "/testExecIssue"
+          }
+        }
+      }
+    },
+    "xray.results.import_xray": {
+      "contract": "openapi.json",
+      "resourceSchema": "openapi.json#/components/schemas/ResultsImportXrayResource",
+      "bindings": {
+        "body#": {
+          "fromParameters": "/report"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "openapi.json#/components/schemas/ResultsImportXrayPublic",
+          "select": {
+            "key": "/key",
+            "id": "/id",
+            "testExecIssue": "/testExecIssue"
+          }
+        }
+      }
+    },
+    "xray.results.import_xray_create": {
+      "contract": "contracts/import-create.json",
+      "resourceSchema": "contracts/import-create.json#/components/schemas/ResultsImportXrayCreateResource",
+      "bindings": {
+        "body#": {
+          "fromParameters": "/report"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/import-create.json#/components/schemas/ResultsImportXrayCreatePublic",
+          "select": {
+            "key": "/key",
+            "id": "/id",
+            "testExecIssue": "/testExecIssue"
+          }
+        }
+      }
+    },
+    "xray.run.add_defects": {
+      "contract": "contracts/run.add_defects.json",
+      "resourceSchema": "contracts/run.add_defects.json#/components/schemas/RunAddDefectsResource",
+      "bindings": {
+        "body#/query": {
+          "const": "mutation RunAddDefects($id: String!, $issues: [String]!) { addDefectsToTestRun(id: $id, issues: $issues) { addedDefects } }"
+        },
+        "body#/operationName": {
+          "const": "RunAddDefects"
+        },
+        "body#/variables/id": {
+          "fromResource": "/id"
+        },
+        "body#/variables/issues": {
+          "fromParameters": "/issues"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/run.add_defects.json#/components/schemas/RunAddDefectsPublic",
+          "select": {
+            "result": "/data/addDefectsToTestRun"
+          }
+        }
+      }
+    },
+    "xray.run.add_evidence": {
+      "contract": "contracts/run.add_evidence.json",
+      "resourceSchema": "contracts/run.add_evidence.json#/components/schemas/RunAddEvidenceResource",
+      "bindings": {
+        "body#/query": {
+          "const": "mutation RunAddEvidence($id: String!, $evidence: [AttachmentDataInput]!) { addEvidenceToTestRun(id: $id, evidence: $evidence) { addedEvidence } }"
+        },
+        "body#/operationName": {
+          "const": "RunAddEvidence"
+        },
+        "body#/variables/id": {
+          "fromResource": "/id"
+        },
+        "body#/variables/evidence": {
+          "fromParameters": "/evidence"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/run.add_evidence.json#/components/schemas/RunAddEvidencePublic",
+          "select": {
+            "result": "/data/addEvidenceToTestRun"
+          }
+        }
+      }
+    },
+    "xray.run.get": {
+      "contract": "contracts/run.get.json",
+      "resourceSchema": "contracts/run.get.json#/components/schemas/RunGetResource",
+      "bindings": {
+        "body#/query": {
+          "const": "query RunGet($id: String!) { getTestRunById(id: $id) { id status{name} test{issueId jira(fields:[\"key\",\"summary\",\"project\"])} testExecution{issueId jira(fields:[\"key\",\"summary\",\"project\"])} steps{id status{name} actualResult} comment defects } }"
+        },
+        "body#/operationName": {
+          "const": "RunGet"
+        },
+        "body#/variables/id": {
+          "fromResource": "/id"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/run.get.json#/components/schemas/RunGetPublic",
+          "select": {
+            "result": "/data/getTestRunById"
+          },
+          "requireEqual": [
+            {
+              "body": "/data/getTestRunById/id",
+              "resource": "/id"
+            }
+          ]
+        }
+      }
+    },
+    "xray.run.list": {
+      "contract": "contracts/run.list.json",
+      "resourceSchema": "contracts/run.list.json#/components/schemas/RunListResource",
+      "bindings": {
+        "body#/query": {
+          "const": "query RunList($testIssueIds: [String]!, $testExecIssueIds: [String], $testPlanIssueIds: [String], $statuses: [String], $start: Int!, $limit: Int!) { getTestRuns(testIssueIds: $testIssueIds, testExecIssueIds: $testExecIssueIds, testPlanIssueIds: $testPlanIssueIds, statuses: $statuses, start: $start, limit: $limit) { total start results { id status{name} test{issueId jira(fields:[\"key\",\"summary\",\"project\"])} testExecution{issueId jira(fields:[\"key\",\"summary\",\"project\"])} } } }"
+        },
+        "body#/operationName": {
+          "const": "RunList"
+        },
+        "body#/variables/testIssueIds": {
+          "fromResource": "/testIssueIds"
+        },
+        "body#/variables/testExecIssueIds": {
+          "fromParameters": "/testExecIssueIds"
+        },
+        "body#/variables/testPlanIssueIds": {
+          "fromParameters": "/testPlanIssueIds"
+        },
+        "body#/variables/statuses": {
+          "fromParameters": "/statuses"
+        },
+        "body#/variables/start": {
+          "fromParameters": "/start"
+        },
+        "body#/variables/limit": {
+          "fromParameters": "/limit"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/run.list.json#/components/schemas/RunListPublic",
+          "select": {
+            "result": "/data/getTestRuns"
+          }
+        }
+      }
+    },
+    "xray.run.record_step": {
+      "contract": "contracts/run.record_step.json",
+      "resourceSchema": "contracts/run.record_step.json#/components/schemas/RunRecordStepResource",
+      "bindings": {
+        "body#/query": {
+          "const": "mutation RunRecordStep($testRunId: String!, $stepId: String!, $iterationRank: String, $updateData: UpdateTestRunStepInput!) { updateTestRunStep(testRunId: $testRunId, stepId: $stepId, iterationRank: $iterationRank, updateData: $updateData) { warnings } }"
+        },
+        "body#/operationName": {
+          "const": "RunRecordStep"
+        },
+        "body#/variables/testRunId": {
+          "fromResource": "/testRunId"
+        },
+        "body#/variables/stepId": {
+          "fromResource": "/stepId"
+        },
+        "body#/variables/iterationRank": {
+          "fromParameters": "/iterationRank"
+        },
+        "body#/variables/updateData": {
+          "fromParameters": "/updateData"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/run.record_step.json#/components/schemas/RunRecordStepPublic",
+          "select": {
+            "result": "/data/updateTestRunStep"
+          }
+        }
+      }
+    },
+    "xray.run.remove_defects": {
+      "contract": "contracts/run.remove_defects.json",
+      "resourceSchema": "contracts/run.remove_defects.json#/components/schemas/RunRemoveDefectsResource",
+      "bindings": {
+        "body#/query": {
+          "const": "mutation RunRemoveDefects($id: String!, $issues: [String]!) { removeDefectsFromTestRun(id: $id, issues: $issues) }"
+        },
+        "body#/operationName": {
+          "const": "RunRemoveDefects"
+        },
+        "body#/variables/id": {
+          "fromResource": "/id"
+        },
+        "body#/variables/issues": {
+          "fromParameters": "/issues"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/run.remove_defects.json#/components/schemas/RunRemoveDefectsPublic",
+          "select": {
+            "result": "/data/removeDefectsFromTestRun"
+          }
+        }
+      }
+    },
+    "xray.run.set_comment": {
+      "contract": "contracts/run.set_comment.json",
+      "resourceSchema": "contracts/run.set_comment.json#/components/schemas/RunSetCommentResource",
+      "bindings": {
+        "body#/query": {
+          "const": "mutation RunSetComment($id: String!, $comment: String!) { updateTestRunComment(id: $id, comment: $comment) }"
+        },
+        "body#/operationName": {
+          "const": "RunSetComment"
+        },
+        "body#/variables/id": {
+          "fromResource": "/id"
+        },
+        "body#/variables/comment": {
+          "fromParameters": "/comment"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/run.set_comment.json#/components/schemas/RunSetCommentPublic",
+          "select": {
+            "result": "/data/updateTestRunComment"
+          }
+        }
+      }
+    },
+    "xray.run.set_status": {
+      "contract": "contracts/run.set_status.json",
+      "resourceSchema": "contracts/run.set_status.json#/components/schemas/RunSetStatusResource",
+      "bindings": {
+        "body#/query": {
+          "const": "mutation RunSetStatus($id: String!, $status: String!) { updateTestRunStatus(id: $id, status: $status) }"
+        },
+        "body#/operationName": {
+          "const": "RunSetStatus"
+        },
+        "body#/variables/id": {
+          "fromResource": "/id"
+        },
+        "body#/variables/status": {
+          "fromParameters": "/status"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/run.set_status.json#/components/schemas/RunSetStatusPublic",
+          "select": {
+            "result": "/data/updateTestRunStatus"
+          }
+        }
+      }
+    },
+    "xray.set.add_tests": {
+      "contract": "contracts/set.add_tests.json",
+      "resourceSchema": "contracts/set.add_tests.json#/components/schemas/SetAddTestsResource",
+      "bindings": {
+        "body#/query": {
+          "const": "mutation SetAddTests($issueId: String!, $testIssueIds: [String]!) { addTestsToTestSet(issueId: $issueId, testIssueIds: $testIssueIds) { addedTests } }"
+        },
+        "body#/operationName": {
+          "const": "SetAddTests"
+        },
+        "body#/variables/issueId": {
+          "fromResource": "/issueId"
+        },
+        "body#/variables/testIssueIds": {
+          "fromParameters": "/testIssueIds"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/set.add_tests.json#/components/schemas/SetAddTestsPublic",
+          "select": {
+            "result": "/data/addTestsToTestSet"
+          }
+        }
+      }
+    },
+    "xray.set.create": {
+      "contract": "contracts/set.create.json",
+      "resourceSchema": "contracts/set.create.json#/components/schemas/SetCreateResource",
+      "bindings": {
+        "body#/query": {
+          "const": "mutation SetCreate($jira: JSON!, $testIssueIds: [String]) { createTestSet(jira: $jira, testIssueIds: $testIssueIds) { testSet { issueId jira(fields:[\"key\",\"summary\",\"project\"]) } } }"
+        },
+        "body#/operationName": {
+          "const": "SetCreate"
+        },
+        "body#/variables/jira": {
+          "fromParameters": "/jira"
+        },
+        "body#/variables/testIssueIds": {
+          "fromParameters": "/testIssueIds"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/set.create.json#/components/schemas/SetCreatePublic",
+          "select": {
+            "result": "/data/createTestSet"
+          }
+        }
+      }
+    },
+    "xray.set.get": {
+      "contract": "contracts/set.get.json",
+      "resourceSchema": "contracts/set.get.json#/components/schemas/SetGetResource",
+      "bindings": {
+        "body#/query": {
+          "const": "query SetGet($issueId: String!) { getTestSet(issueId: $issueId) { issueId jira(fields:[\"key\",\"summary\",\"project\"])   } }"
+        },
+        "body#/operationName": {
+          "const": "SetGet"
+        },
+        "body#/variables/issueId": {
+          "fromResource": "/issueId"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/set.get.json#/components/schemas/SetGetPublic",
+          "select": {
+            "result": "/data/getTestSet"
+          },
+          "requireEqual": [
+            {
+              "body": "/data/getTestSet/issueId",
+              "resource": "/issueId"
+            }
+          ]
+        }
+      }
+    },
+    "xray.set.related_tests": {
+      "contract": "contracts/set.related_tests.json",
+      "resourceSchema": "contracts/set.related_tests.json#/components/schemas/SetRelatedTestsResource",
+      "bindings": {
+        "body#/query": {
+          "const": "query SetRelatedTests($issueId: String!, $start: Int!, $limit: Int!) { getTestSet(issueId:$issueId) { issueId jira(fields:[\"key\",\"summary\",\"project\"]) tests(limit:$limit,start:$start){total start results{issueId jira(fields:[\"key\",\"summary\",\"project\"]) testType{name} status{name}}} } }"
+        },
+        "body#/operationName": {
+          "const": "SetRelatedTests"
+        },
+        "body#/variables/issueId": {
+          "fromResource": "/issueId"
+        },
+        "body#/variables/start": {
+          "fromParameters": "/start"
+        },
+        "body#/variables/limit": {
+          "fromParameters": "/limit"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/set.related_tests.json#/components/schemas/SetRelatedTestsPublic",
+          "select": {
+            "result": "/data/getTestSet/tests"
+          },
+          "requireEqual": [
+            {
+              "body": "/data/getTestSet/issueId",
+              "resource": "/issueId"
+            }
+          ]
+        }
+      }
+    },
+    "xray.set.remove_tests": {
+      "contract": "contracts/set.remove_tests.json",
+      "resourceSchema": "contracts/set.remove_tests.json#/components/schemas/SetRemoveTestsResource",
+      "bindings": {
+        "body#/query": {
+          "const": "mutation SetRemoveTests($issueId: String!, $testIssueIds: [String]!) { removeTestsFromTestSet(issueId: $issueId, testIssueIds: $testIssueIds) }"
+        },
+        "body#/operationName": {
+          "const": "SetRemoveTests"
+        },
+        "body#/variables/issueId": {
+          "fromResource": "/issueId"
+        },
+        "body#/variables/testIssueIds": {
+          "fromParameters": "/testIssueIds"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/set.remove_tests.json#/components/schemas/SetRemoveTestsPublic",
+          "select": {
+            "result": "/data/removeTestsFromTestSet"
+          }
+        }
+      }
+    },
+    "xray.set.search": {
+      "contract": "contracts/set.search.json",
+      "resourceSchema": "contracts/set.search.json#/components/schemas/SetSearchResource",
+      "bindings": {
+        "body#/query": {
+          "const": "query SetSearch($jql: String!, $issueIds: [String], $start: Int!, $limit: Int!) { getTestSets(jql: $jql, issueIds: $issueIds, start: $start, limit: $limit) { total start results { issueId jira(fields:[\"key\",\"summary\",\"project\"])  } } }"
+        },
+        "body#/operationName": {
+          "const": "SetSearch"
+        },
+        "body#/variables/jql": {
+          "const": "project = QA"
+        },
+        "body#/variables/issueIds": {
+          "fromParameters": "/issueIds"
+        },
+        "body#/variables/start": {
+          "fromParameters": "/start"
+        },
+        "body#/variables/limit": {
+          "fromParameters": "/limit"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/set.search.json#/components/schemas/SetSearchPublic",
+          "select": {
+            "result": "/data/getTestSets"
+          }
+        }
+      }
+    },
+    "xray.status.list": {
+      "contract": "contracts/status.list.json",
+      "resourceSchema": "contracts/status.list.json#/components/schemas/StatusListResource",
+      "bindings": {
+        "body#/query": {
+          "const": "query StatusList($projectId: String!) { getStatuses(projectId: $projectId) { name final coverageStatus } }"
+        },
+        "body#/operationName": {
+          "const": "StatusList"
+        },
+        "body#/variables/projectId": {
+          "fromResource": "/projectId"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/status.list.json#/components/schemas/StatusListPublic",
+          "select": {
+            "result": "/data/getStatuses"
+          }
+        }
+      }
+    },
+    "xray.step.add": {
+      "contract": "contracts/step.add.json",
+      "resourceSchema": "contracts/step.add.json#/components/schemas/StepAddResource",
+      "bindings": {
+        "body#/query": {
+          "const": "mutation StepAdd($issueId: String!, $step: CreateStepInput!) { addTestStep(issueId: $issueId, step: $step) { id } }"
+        },
+        "body#/operationName": {
+          "const": "StepAdd"
+        },
+        "body#/variables/issueId": {
+          "fromResource": "/issueId"
+        },
+        "body#/variables/step": {
+          "fromParameters": "/step"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/step.add.json#/components/schemas/StepAddPublic",
+          "select": {
+            "result": "/data/addTestStep"
+          }
+        }
+      }
+    },
+    "xray.step.remove": {
+      "contract": "contracts/step.remove.json",
+      "resourceSchema": "contracts/step.remove.json#/components/schemas/StepRemoveResource",
+      "bindings": {
+        "body#/query": {
+          "const": "mutation StepRemove($stepId: String!) { removeTestStep(stepId: $stepId) }"
+        },
+        "body#/operationName": {
+          "const": "StepRemove"
+        },
+        "body#/variables/stepId": {
+          "fromResource": "/stepId"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/step.remove.json#/components/schemas/StepRemovePublic",
+          "select": {
+            "result": "/data/removeTestStep"
+          }
+        }
+      }
+    },
+    "xray.step.update": {
+      "contract": "contracts/step.update.json",
+      "resourceSchema": "contracts/step.update.json#/components/schemas/StepUpdateResource",
+      "bindings": {
+        "body#/query": {
+          "const": "mutation StepUpdate($stepId: String!, $step: UpdateStepInput!) { updateTestStep(stepId: $stepId, step: $step) { warnings } }"
+        },
+        "body#/operationName": {
+          "const": "StepUpdate"
+        },
+        "body#/variables/stepId": {
+          "fromResource": "/stepId"
+        },
+        "body#/variables/step": {
+          "fromParameters": "/step"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/step.update.json#/components/schemas/StepUpdatePublic",
+          "select": {
+            "result": "/data/updateTestStep"
+          }
+        }
+      }
+    },
+    "xray.step_status.list": {
+      "contract": "contracts/step_status.list.json",
+      "resourceSchema": "contracts/step_status.list.json#/components/schemas/StepStatusListResource",
+      "bindings": {
+        "body#/query": {
+          "const": "query StepStatusList($projectId: String!) { getStepStatuses(projectId: $projectId) { name testStatus{name} } }"
+        },
+        "body#/operationName": {
+          "const": "StepStatusList"
+        },
+        "body#/variables/projectId": {
+          "fromResource": "/projectId"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/step_status.list.json#/components/schemas/StepStatusListPublic",
+          "select": {
+            "result": "/data/getStepStatuses"
+          }
+        }
+      }
+    },
+    "xray.test.create": {
+      "contract": "contracts/test.create.json",
+      "resourceSchema": "contracts/test.create.json#/components/schemas/TestCreateResource",
+      "bindings": {
+        "body#/query": {
+          "const": "mutation TestCreate($jira: JSON!, $testType: UpdateTestTypeInput, $steps: [CreateStepInput], $gherkin: String, $unstructured: String, $preconditionIssueIds: [String], $folderPath: String) { createTest(jira: $jira, testType: $testType, steps: $steps, gherkin: $gherkin, unstructured: $unstructured, preconditionIssueIds: $preconditionIssueIds, folderPath: $folderPath) { test { issueId jira(fields:[\"key\",\"summary\",\"project\"]) } } }"
+        },
+        "body#/operationName": {
+          "const": "TestCreate"
+        },
+        "body#/variables/jira": {
+          "fromParameters": "/jira"
+        },
+        "body#/variables/testType": {
+          "fromParameters": "/testType"
+        },
+        "body#/variables/steps": {
+          "fromParameters": "/steps"
+        },
+        "body#/variables/gherkin": {
+          "fromParameters": "/gherkin"
+        },
+        "body#/variables/unstructured": {
+          "fromParameters": "/unstructured"
+        },
+        "body#/variables/preconditionIssueIds": {
+          "fromParameters": "/preconditionIssueIds"
+        },
+        "body#/variables/folderPath": {
+          "fromParameters": "/folderPath"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/test.create.json#/components/schemas/TestCreatePublic",
+          "select": {
+            "result": "/data/createTest"
+          }
+        }
+      }
+    },
+    "xray.test.get": {
+      "contract": "contracts/test.get.json",
+      "resourceSchema": "contracts/test.get.json#/components/schemas/TestGetResource",
+      "bindings": {
+        "body#/query": {
+          "const": "query TestGet($issueId: String!) { getTest(issueId: $issueId) { issueId jira(fields:[\"key\",\"summary\",\"project\"]) testType{name} status{name} steps{id action data result} gherkin unstructured folder{path} } }"
+        },
+        "body#/operationName": {
+          "const": "TestGet"
+        },
+        "body#/variables/issueId": {
+          "fromResource": "/issueId"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/test.get.json#/components/schemas/TestGetPublic",
+          "select": {
+            "result": "/data/getTest"
+          },
+          "requireEqual": [
+            {
+              "body": "/data/getTest/issueId",
+              "resource": "/issueId"
+            }
+          ]
+        }
+      }
+    },
+    "xray.test.related_executions": {
+      "contract": "contracts/test.related_executions.json",
+      "resourceSchema": "contracts/test.related_executions.json#/components/schemas/TestRelatedExecutionsResource",
+      "bindings": {
+        "body#/query": {
+          "const": "query TestRelatedExecutions($issueId: String!, $start: Int!, $limit: Int!) { getTest(issueId:$issueId) { issueId jira(fields:[\"key\",\"summary\",\"project\"]) testExecutions(limit:$limit,start:$start){total start results{issueId jira(fields:[\"key\",\"summary\",\"project\"]) testEnvironments}} } }"
+        },
+        "body#/operationName": {
+          "const": "TestRelatedExecutions"
+        },
+        "body#/variables/issueId": {
+          "fromResource": "/issueId"
+        },
+        "body#/variables/start": {
+          "fromParameters": "/start"
+        },
+        "body#/variables/limit": {
+          "fromParameters": "/limit"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/test.related_executions.json#/components/schemas/TestRelatedExecutionsPublic",
+          "select": {
+            "result": "/data/getTest/testExecutions"
+          },
+          "requireEqual": [
+            {
+              "body": "/data/getTest/issueId",
+              "resource": "/issueId"
+            }
+          ]
+        }
+      }
+    },
+    "xray.test.related_plans": {
+      "contract": "contracts/test.related_plans.json",
+      "resourceSchema": "contracts/test.related_plans.json#/components/schemas/TestRelatedPlansResource",
+      "bindings": {
+        "body#/query": {
+          "const": "query TestRelatedPlans($issueId: String!, $start: Int!, $limit: Int!) { getTest(issueId:$issueId) { issueId jira(fields:[\"key\",\"summary\",\"project\"]) testPlans(limit:$limit,start:$start){total start results{issueId jira(fields:[\"key\",\"summary\",\"project\"]) }} } }"
+        },
+        "body#/operationName": {
+          "const": "TestRelatedPlans"
+        },
+        "body#/variables/issueId": {
+          "fromResource": "/issueId"
+        },
+        "body#/variables/start": {
+          "fromParameters": "/start"
+        },
+        "body#/variables/limit": {
+          "fromParameters": "/limit"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/test.related_plans.json#/components/schemas/TestRelatedPlansPublic",
+          "select": {
+            "result": "/data/getTest/testPlans"
+          },
+          "requireEqual": [
+            {
+              "body": "/data/getTest/issueId",
+              "resource": "/issueId"
+            }
+          ]
+        }
+      }
+    },
+    "xray.test.related_preconditions": {
+      "contract": "contracts/test.related_preconditions.json",
+      "resourceSchema": "contracts/test.related_preconditions.json#/components/schemas/TestRelatedPreconditionsResource",
+      "bindings": {
+        "body#/query": {
+          "const": "query TestRelatedPreconditions($issueId: String!, $start: Int!, $limit: Int!) { getTest(issueId:$issueId) { issueId jira(fields:[\"key\",\"summary\",\"project\"]) preconditions(limit:$limit,start:$start){total start results{issueId jira(fields:[\"key\",\"summary\",\"project\"]) preconditionType{name}}} } }"
+        },
+        "body#/operationName": {
+          "const": "TestRelatedPreconditions"
+        },
+        "body#/variables/issueId": {
+          "fromResource": "/issueId"
+        },
+        "body#/variables/start": {
+          "fromParameters": "/start"
+        },
+        "body#/variables/limit": {
+          "fromParameters": "/limit"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/test.related_preconditions.json#/components/schemas/TestRelatedPreconditionsPublic",
+          "select": {
+            "result": "/data/getTest/preconditions"
+          },
+          "requireEqual": [
+            {
+              "body": "/data/getTest/issueId",
+              "resource": "/issueId"
+            }
+          ]
+        }
+      }
+    },
+    "xray.test.related_requirements": {
+      "contract": "contracts/test.related_requirements.json",
+      "resourceSchema": "contracts/test.related_requirements.json#/components/schemas/TestRelatedRequirementsResource",
+      "bindings": {
+        "body#/query": {
+          "const": "query TestRelatedRequirements($issueId: String!, $start: Int!, $limit: Int!) { getTest(issueId:$issueId) { issueId jira(fields:[\"key\",\"summary\",\"project\"]) coverableIssues(limit:$limit,start:$start){total start results{issueId jira(fields:[\"key\",\"summary\",\"project\"]) status(isFinal:true){name}}} } }"
+        },
+        "body#/operationName": {
+          "const": "TestRelatedRequirements"
+        },
+        "body#/variables/issueId": {
+          "fromResource": "/issueId"
+        },
+        "body#/variables/start": {
+          "fromParameters": "/start"
+        },
+        "body#/variables/limit": {
+          "fromParameters": "/limit"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/test.related_requirements.json#/components/schemas/TestRelatedRequirementsPublic",
+          "select": {
+            "result": "/data/getTest/coverableIssues"
+          },
+          "requireEqual": [
+            {
+              "body": "/data/getTest/issueId",
+              "resource": "/issueId"
+            }
+          ]
+        }
+      }
+    },
+    "xray.test.related_runs": {
+      "contract": "contracts/test.related_runs.json",
+      "resourceSchema": "contracts/test.related_runs.json#/components/schemas/TestRelatedRunsResource",
+      "bindings": {
+        "body#/query": {
+          "const": "query TestRelatedRuns($issueId: String!, $start: Int!, $limit: Int!) { getTest(issueId:$issueId) { issueId jira(fields:[\"key\",\"summary\",\"project\"]) testRuns(limit:$limit,start:$start){total start results{id status{name} test{issueId jira(fields:[\"key\",\"summary\",\"project\"])} testExecution{issueId jira(fields:[\"key\",\"summary\",\"project\"])}}} } }"
+        },
+        "body#/operationName": {
+          "const": "TestRelatedRuns"
+        },
+        "body#/variables/issueId": {
+          "fromResource": "/issueId"
+        },
+        "body#/variables/start": {
+          "fromParameters": "/start"
+        },
+        "body#/variables/limit": {
+          "fromParameters": "/limit"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/test.related_runs.json#/components/schemas/TestRelatedRunsPublic",
+          "select": {
+            "result": "/data/getTest/testRuns"
+          },
+          "requireEqual": [
+            {
+              "body": "/data/getTest/issueId",
+              "resource": "/issueId"
+            }
+          ]
+        }
+      }
+    },
+    "xray.test.related_sets": {
+      "contract": "contracts/test.related_sets.json",
+      "resourceSchema": "contracts/test.related_sets.json#/components/schemas/TestRelatedSetsResource",
+      "bindings": {
+        "body#/query": {
+          "const": "query TestRelatedSets($issueId: String!, $start: Int!, $limit: Int!) { getTest(issueId:$issueId) { issueId jira(fields:[\"key\",\"summary\",\"project\"]) testSets(limit:$limit,start:$start){total start results{issueId jira(fields:[\"key\",\"summary\",\"project\"]) }} } }"
+        },
+        "body#/operationName": {
+          "const": "TestRelatedSets"
+        },
+        "body#/variables/issueId": {
+          "fromResource": "/issueId"
+        },
+        "body#/variables/start": {
+          "fromParameters": "/start"
+        },
+        "body#/variables/limit": {
+          "fromParameters": "/limit"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/test.related_sets.json#/components/schemas/TestRelatedSetsPublic",
+          "select": {
+            "result": "/data/getTest/testSets"
+          },
+          "requireEqual": [
+            {
+              "body": "/data/getTest/issueId",
+              "resource": "/issueId"
+            }
+          ]
+        }
+      }
+    },
+    "xray.test.search": {
+      "contract": "contracts/test.search.json",
+      "resourceSchema": "contracts/test.search.json#/components/schemas/TestSearchResource",
+      "bindings": {
+        "body#/query": {
+          "const": "query TestSearch($jql: String!, $issueIds: [String], $start: Int!, $limit: Int!) { getTests(jql: $jql, issueIds: $issueIds, start: $start, limit: $limit) { total start results { issueId jira(fields:[\"key\",\"summary\",\"project\"]) testType{name} status{name} } } }"
+        },
+        "body#/operationName": {
+          "const": "TestSearch"
+        },
+        "body#/variables/jql": {
+          "const": "project = QA"
+        },
+        "body#/variables/issueIds": {
+          "fromParameters": "/issueIds"
+        },
+        "body#/variables/start": {
+          "fromParameters": "/start"
+        },
+        "body#/variables/limit": {
+          "fromParameters": "/limit"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/test.search.json#/components/schemas/TestSearchPublic",
+          "select": {
+            "result": "/data/getTests"
+          }
+        }
+      }
+    },
+    "xray.test.set_definition": {
+      "contract": "contracts/test.set_definition.json",
+      "resourceSchema": "contracts/test.set_definition.json#/components/schemas/TestSetDefinitionResource",
+      "bindings": {
+        "body#/query": {
+          "const": "mutation TestSetDefinition($issueId: String!, $unstructured: String!) { updateUnstructuredTestDefinition(issueId: $issueId, unstructured: $unstructured) { issueId jira(fields:[\"key\",\"summary\",\"project\"]) } }"
+        },
+        "body#/operationName": {
+          "const": "TestSetDefinition"
+        },
+        "body#/variables/issueId": {
+          "fromResource": "/issueId"
+        },
+        "body#/variables/unstructured": {
+          "fromParameters": "/unstructured"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/test.set_definition.json#/components/schemas/TestSetDefinitionPublic",
+          "select": {
+            "result": "/data/updateUnstructuredTestDefinition"
+          },
+          "requireEqual": [
+            {
+              "body": "/data/updateUnstructuredTestDefinition/issueId",
+              "resource": "/issueId"
+            }
+          ]
+        }
+      }
+    },
+    "xray.test.set_folder": {
+      "contract": "contracts/test.set_folder.json",
+      "resourceSchema": "contracts/test.set_folder.json#/components/schemas/TestSetFolderResource",
+      "bindings": {
+        "body#/query": {
+          "const": "mutation TestSetFolder($issueId: String!, $folderPath: String!) { updateTestFolder(issueId: $issueId, folderPath: $folderPath) }"
+        },
+        "body#/operationName": {
+          "const": "TestSetFolder"
+        },
+        "body#/variables/issueId": {
+          "fromResource": "/issueId"
+        },
+        "body#/variables/folderPath": {
+          "fromParameters": "/folderPath"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/test.set_folder.json#/components/schemas/TestSetFolderPublic",
+          "select": {
+            "result": "/data/updateTestFolder"
+          }
+        }
+      }
+    },
+    "xray.test.set_gherkin": {
+      "contract": "contracts/test.set_gherkin.json",
+      "resourceSchema": "contracts/test.set_gherkin.json#/components/schemas/TestSetGherkinResource",
+      "bindings": {
+        "body#/query": {
+          "const": "mutation TestSetGherkin($issueId: String!, $gherkin: String!) { updateGherkinTestDefinition(issueId: $issueId, gherkin: $gherkin) { issueId jira(fields:[\"key\",\"summary\",\"project\"]) } }"
+        },
+        "body#/operationName": {
+          "const": "TestSetGherkin"
+        },
+        "body#/variables/issueId": {
+          "fromResource": "/issueId"
+        },
+        "body#/variables/gherkin": {
+          "fromParameters": "/gherkin"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/test.set_gherkin.json#/components/schemas/TestSetGherkinPublic",
+          "select": {
+            "result": "/data/updateGherkinTestDefinition"
+          },
+          "requireEqual": [
+            {
+              "body": "/data/updateGherkinTestDefinition/issueId",
+              "resource": "/issueId"
+            }
+          ]
+        }
+      }
+    },
+    "xray.test.set_type": {
+      "contract": "contracts/test.set_type.json",
+      "resourceSchema": "contracts/test.set_type.json#/components/schemas/TestSetTypeResource",
+      "bindings": {
+        "body#/query": {
+          "const": "mutation TestSetType($issueId: String!, $testType: UpdateTestTypeInput!) { updateTestType(issueId: $issueId, testType: $testType) { issueId jira(fields:[\"key\",\"summary\",\"project\"]) } }"
+        },
+        "body#/operationName": {
+          "const": "TestSetType"
+        },
+        "body#/variables/issueId": {
+          "fromResource": "/issueId"
+        },
+        "body#/variables/testType": {
+          "fromParameters": "/testType"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/test.set_type.json#/components/schemas/TestSetTypePublic",
+          "select": {
+            "result": "/data/updateTestType"
+          },
+          "requireEqual": [
+            {
+              "body": "/data/updateTestType/issueId",
+              "resource": "/issueId"
+            }
+          ]
+        }
+      }
+    },
+    "xray.tests.bulk_import": {
+      "contract": "openapi.json",
+      "resourceSchema": "openapi.json#/components/schemas/TestsBulkImportResource",
+      "bindings": {
+        "body#": {
+          "fromParameters": "/tests"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "openapi.json#/components/schemas/TestsBulkImportPublic",
+          "select": {
+            "jobId": "/jobId"
+          }
+        }
+      }
+    }
+  }
+}

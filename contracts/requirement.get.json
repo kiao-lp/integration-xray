@@ -1,0 +1,140 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Xray Cloud",
+    "version": "0.1.0"
+  },
+  "servers": [
+    {
+      "url": "https://eu.xray.cloud.getxray.app"
+    }
+  ],
+  "security": [
+    {
+      "xrayBearer": []
+    }
+  ],
+  "paths": {
+    "/api/v2/graphql": {
+      "post": {
+        "operationId": "xray.requirement.get",
+        "responses": {
+          "200": {
+            "description": "Provider success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "getCoverableIssue": {
+                          "$ref": "types.json#/$defs/Issue"
+                        }
+                      },
+                      "additionalProperties": true,
+                      "required": [
+                        "getCoverableIssue"
+                      ]
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {},
+                      "minItems": 0,
+                      "maxItems": 0
+                    }
+                  },
+                  "additionalProperties": true,
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "const": "query RequirementGet($issueId: String!) { getCoverableIssue(issueId: $issueId) { issueId jira(fields:[\"key\",\"summary\",\"project\"]) status(isFinal:true){name}  } }"
+                  },
+                  "operationName": {
+                    "const": "RequirementGet"
+                  },
+                  "variables": {
+                    "type": "object",
+                    "properties": {
+                      "issueId": {
+                        "type": "string",
+                        "enum": [
+                          "10034"
+                        ]
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "issueId"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "query",
+                  "operationName",
+                  "variables"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "xrayBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "RequirementGetResource": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "const": "QA"
+          },
+          "issueId": {
+            "type": "string",
+            "enum": [
+              "10034"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "project",
+          "issueId"
+        ]
+      },
+      "RequirementGetPublic": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "$ref": "types.json#/$defs/Issue"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "result"
+        ]
+      }
+    }
+  }
+}

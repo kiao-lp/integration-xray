@@ -1,0 +1,215 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Xray Cloud",
+    "version": "0.1.0"
+  },
+  "servers": [
+    {
+      "url": "https://eu.xray.cloud.getxray.app"
+    }
+  ],
+  "security": [
+    {
+      "xrayBearer": []
+    }
+  ],
+  "paths": {
+    "/api/v2/graphql": {
+      "post": {
+        "operationId": "xray.execution.create",
+        "responses": {
+          "200": {
+            "description": "Provider success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "createTestExecution": {
+                          "type": "object",
+                          "properties": {
+                            "testExecution": {
+                              "$ref": "types.json#/$defs/Issue"
+                            }
+                          },
+                          "additionalProperties": true,
+                          "required": [
+                            "testExecution"
+                          ]
+                        }
+                      },
+                      "additionalProperties": true,
+                      "required": [
+                        "createTestExecution"
+                      ]
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {},
+                      "minItems": 0,
+                      "maxItems": 0
+                    }
+                  },
+                  "additionalProperties": true,
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "const": "mutation ExecutionCreate($jira: JSON!, $testIssueIds: [String], $testEnvironments: [String]) { createTestExecution(jira: $jira, testIssueIds: $testIssueIds, testEnvironments: $testEnvironments) { testExecution { issueId jira(fields:[\"key\",\"summary\",\"project\"]) } } }"
+                  },
+                  "operationName": {
+                    "const": "ExecutionCreate"
+                  },
+                  "variables": {
+                    "type": "object",
+                    "properties": {
+                      "jira": {
+                        "type": "object",
+                        "properties": {
+                          "fields": {
+                            "type": "object",
+                            "properties": {
+                              "project": {
+                                "type": "object",
+                                "properties": {
+                                  "key": {
+                                    "const": "QA"
+                                  }
+                                },
+                                "additionalProperties": false,
+                                "required": [
+                                  "key"
+                                ]
+                              },
+                              "summary": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 255
+                              },
+                              "labels": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 128
+                                },
+                                "minItems": 0,
+                                "maxItems": 12
+                              }
+                            },
+                            "additionalProperties": false,
+                            "required": [
+                              "project",
+                              "summary"
+                            ]
+                          }
+                        },
+                        "additionalProperties": false,
+                        "required": [
+                          "fields"
+                        ]
+                      },
+                      "testIssueIds": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "enum": [
+                            "10017",
+                            "10018"
+                          ]
+                        },
+                        "minItems": 1,
+                        "maxItems": 20
+                      },
+                      "testEnvironments": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "enum": [
+                            "chrome",
+                            "staging"
+                          ]
+                        },
+                        "minItems": 1,
+                        "maxItems": 10
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "jira"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "query",
+                  "operationName",
+                  "variables"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "xrayBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "ExecutionCreateResource": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "const": "QA"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "project"
+        ]
+      },
+      "ExecutionCreatePublic": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "object",
+            "properties": {
+              "testExecution": {
+                "$ref": "types.json#/$defs/Issue"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "testExecution"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "result"
+        ]
+      }
+    }
+  }
+}

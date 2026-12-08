@@ -1,0 +1,194 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Xray Cloud",
+    "version": "0.1.0"
+  },
+  "servers": [
+    {
+      "url": "https://eu.xray.cloud.getxray.app"
+    }
+  ],
+  "security": [
+    {
+      "xrayBearer": []
+    }
+  ],
+  "paths": {
+    "/api/v2/graphql": {
+      "post": {
+        "operationId": "xray.step.update",
+        "responses": {
+          "200": {
+            "description": "Provider success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "updateTestStep": {
+                          "type": "object",
+                          "properties": {
+                            "warnings": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "maxLength": 8192
+                              },
+                              "minItems": 0,
+                              "maxItems": 50
+                            }
+                          },
+                          "additionalProperties": true
+                        }
+                      },
+                      "additionalProperties": true,
+                      "required": [
+                        "updateTestStep"
+                      ]
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {},
+                      "minItems": 0,
+                      "maxItems": 0
+                    }
+                  },
+                  "additionalProperties": true,
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "const": "mutation StepUpdate($stepId: String!, $step: UpdateStepInput!) { updateTestStep(stepId: $stepId, step: $step) { warnings } }"
+                  },
+                  "operationName": {
+                    "const": "StepUpdate"
+                  },
+                  "variables": {
+                    "type": "object",
+                    "properties": {
+                      "stepId": {
+                        "type": "string",
+                        "enum": [
+                          "step-1"
+                        ]
+                      },
+                      "step": {
+                        "type": "object",
+                        "properties": {
+                          "action": {
+                            "type": "string",
+                            "maxLength": 8192
+                          },
+                          "data": {
+                            "type": "string",
+                            "maxLength": 8192
+                          },
+                          "result": {
+                            "type": "string",
+                            "maxLength": 8192
+                          }
+                        },
+                        "additionalProperties": false,
+                        "required": [
+                          "action"
+                        ]
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "stepId",
+                      "step"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "query",
+                  "operationName",
+                  "variables"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "xrayBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "StepUpdateResource": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "const": "QA"
+          },
+          "testId": {
+            "type": "string",
+            "enum": [
+              "10017",
+              "10018"
+            ]
+          },
+          "stepId": {
+            "type": "string",
+            "enum": [
+              "step-1"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "project",
+          "testId",
+          "stepId"
+        ]
+      },
+      "StepUpdatePublic": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "object",
+            "properties": {
+              "warnings": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 8192
+                },
+                "minItems": 0,
+                "maxItems": 50
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "result"
+        ]
+      }
+    }
+  }
+}

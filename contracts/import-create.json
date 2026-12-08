@@ -1,0 +1,252 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Xray Cloud",
+    "version": "0.1.0"
+  },
+  "servers": [
+    {
+      "url": "https://eu.xray.cloud.getxray.app"
+    }
+  ],
+  "security": [
+    {
+      "xrayBearer": []
+    }
+  ],
+  "paths": {
+    "/api/v2/import/execution": {
+      "post": {
+        "operationId": "xray.results.import_xray_create",
+        "responses": {
+          "200": {
+            "description": "Provider success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 19,
+                      "pattern": "^[1-9][0-9]*$"
+                    },
+                    "key": {
+                      "type": "string",
+                      "enum": [
+                        "QA-31"
+                      ]
+                    },
+                    "testExecIssue": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 19,
+                          "pattern": "^[1-9][0-9]*$"
+                        },
+                        "key": {
+                          "type": "string",
+                          "enum": [
+                            "QA-31"
+                          ]
+                        }
+                      },
+                      "additionalProperties": true,
+                      "required": [
+                        "key"
+                      ]
+                    }
+                  },
+                  "additionalProperties": true,
+                  "oneOf": [
+                    {
+                      "required": [
+                        "key"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "testExecIssue"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "testExecutionKey": {
+                    "type": "string",
+                    "enum": [
+                      "QA-31"
+                    ]
+                  },
+                  "tests": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "testInfo": {
+                          "type": "object",
+                          "properties": {
+                            "projectKey": {
+                              "const": "QA"
+                            },
+                            "summary": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 255
+                            },
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "Manual",
+                                "Generic",
+                                "Cucumber"
+                              ]
+                            }
+                          },
+                          "additionalProperties": false,
+                          "required": [
+                            "projectKey",
+                            "summary",
+                            "type"
+                          ]
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "TODO",
+                            "PASSED",
+                            "FAILED"
+                          ]
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "testInfo",
+                        "status"
+                      ]
+                    },
+                    "minItems": 1,
+                    "maxItems": 64
+                  },
+                  "info": {
+                    "type": "object",
+                    "properties": {
+                      "project": {
+                        "const": "QA"
+                      },
+                      "testPlanKey": {
+                        "type": "string",
+                        "enum": [
+                          "QA-22"
+                        ]
+                      },
+                      "testEnvironments": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "enum": [
+                            "chrome",
+                            "staging"
+                          ]
+                        },
+                        "minItems": 1,
+                        "maxItems": 10
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "project"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "testExecutionKey",
+                  "tests"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "xrayBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "ResultsImportXrayCreateResource": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "const": "QA"
+          },
+          "allowCreateTests": {
+            "const": true
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "project",
+          "allowCreateTests"
+        ]
+      },
+      "ResultsImportXrayCreatePublic": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 19,
+            "pattern": "^[1-9][0-9]*$"
+          },
+          "key": {
+            "type": "string",
+            "enum": [
+              "QA-31"
+            ]
+          },
+          "testExecIssue": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 19,
+                "pattern": "^[1-9][0-9]*$"
+              },
+              "key": {
+                "type": "string",
+                "enum": [
+                  "QA-31"
+                ]
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "key"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

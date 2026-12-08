@@ -1,0 +1,306 @@
+{
+  "$defs": {
+    "Issue": {
+      "type": "object",
+      "properties": {
+        "issueId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 19,
+          "pattern": "^[1-9][0-9]{0,18}$"
+        },
+        "jira": {
+          "type": "object",
+          "properties": {
+            "key": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 48,
+              "pattern": "^QA-[1-9][0-9]{0,12}$"
+            },
+            "summary": {
+              "type": "string",
+              "maxLength": 8192
+            },
+            "project": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "const": "QA"
+                }
+              },
+              "additionalProperties": true,
+              "required": [
+                "key"
+              ]
+            }
+          },
+          "additionalProperties": true,
+          "required": [
+            "key",
+            "project"
+          ]
+        },
+        "testType": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          "additionalProperties": true,
+          "required": [
+            "name"
+          ]
+        },
+        "status": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          "additionalProperties": true,
+          "required": [
+            "name"
+          ]
+        },
+        "preconditionType": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          "additionalProperties": true,
+          "required": [
+            "name"
+          ]
+        },
+        "testEnvironments": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "minItems": 0,
+          "maxItems": 50
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "action": {
+                "type": "string",
+                "maxLength": 8192
+              },
+              "data": {
+                "type": "string",
+                "maxLength": 8192
+              },
+              "result": {
+                "type": "string",
+                "maxLength": 8192
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "id"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 100
+        },
+        "gherkin": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 8192
+        },
+        "unstructured": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 8192
+        },
+        "definition": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 8192
+        },
+        "folder": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "enum": [
+                "/",
+                "/Checkout",
+                "/Release"
+              ]
+            }
+          },
+          "additionalProperties": true,
+          "required": [
+            "path"
+          ]
+        }
+      },
+      "additionalProperties": true,
+      "required": [
+        "issueId",
+        "jira"
+      ]
+    },
+    "Run": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "status": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          "additionalProperties": true,
+          "required": [
+            "name"
+          ]
+        },
+        "test": {
+          "$ref": "types.json#/$defs/Issue"
+        },
+        "testExecution": {
+          "$ref": "types.json#/$defs/Issue"
+        },
+        "comment": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 8192
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "status": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  }
+                },
+                "additionalProperties": true,
+                "required": [
+                  "name"
+                ]
+              },
+              "actualResult": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 8192
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "id"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 50
+        },
+        "defects": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48,
+            "pattern": "^QA-[1-9][0-9]{0,12}$"
+          },
+          "minItems": 0,
+          "maxItems": 50
+        }
+      },
+      "additionalProperties": true,
+      "required": [
+        "id",
+        "test",
+        "testExecution"
+      ]
+    },
+    "Folder": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 8192
+        },
+        "path": {
+          "type": "string",
+          "enum": [
+            "/",
+            "/Checkout",
+            "/Release"
+          ]
+        },
+        "issuesCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "testsCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "preconditionsCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        }
+      },
+      "additionalProperties": true,
+      "required": [
+        "path"
+      ]
+    }
+  }
+}

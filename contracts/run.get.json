@@ -1,0 +1,140 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Xray Cloud",
+    "version": "0.1.0"
+  },
+  "servers": [
+    {
+      "url": "https://eu.xray.cloud.getxray.app"
+    }
+  ],
+  "security": [
+    {
+      "xrayBearer": []
+    }
+  ],
+  "paths": {
+    "/api/v2/graphql": {
+      "post": {
+        "operationId": "xray.run.get",
+        "responses": {
+          "200": {
+            "description": "Provider success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "getTestRunById": {
+                          "$ref": "types.json#/$defs/Run"
+                        }
+                      },
+                      "additionalProperties": true,
+                      "required": [
+                        "getTestRunById"
+                      ]
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {},
+                      "minItems": 0,
+                      "maxItems": 0
+                    }
+                  },
+                  "additionalProperties": true,
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "const": "query RunGet($id: String!) { getTestRunById(id: $id) { id status{name} test{issueId jira(fields:[\"key\",\"summary\",\"project\"])} testExecution{issueId jira(fields:[\"key\",\"summary\",\"project\"])} steps{id status{name} actualResult} comment defects } }"
+                  },
+                  "operationName": {
+                    "const": "RunGet"
+                  },
+                  "variables": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "enum": [
+                          "run-17"
+                        ]
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "id"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "query",
+                  "operationName",
+                  "variables"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "xrayBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "RunGetResource": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "const": "QA"
+          },
+          "id": {
+            "type": "string",
+            "enum": [
+              "run-17"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "project",
+          "id"
+        ]
+      },
+      "RunGetPublic": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "$ref": "types.json#/$defs/Run"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "result"
+        ]
+      }
+    }
+  }
+}

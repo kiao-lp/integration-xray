@@ -1,0 +1,194 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Xray Cloud",
+    "version": "0.1.0"
+  },
+  "servers": [
+    {
+      "url": "https://eu.xray.cloud.getxray.app"
+    }
+  ],
+  "security": [
+    {
+      "xrayBearer": []
+    }
+  ],
+  "paths": {
+    "/api/v2/graphql": {
+      "post": {
+        "operationId": "xray.step_status.list",
+        "responses": {
+          "200": {
+            "description": "Provider success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "getStepStatuses": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "name": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 128
+                              },
+                              "testStatus": {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 128
+                                  }
+                                },
+                                "additionalProperties": true,
+                                "required": [
+                                  "name"
+                                ]
+                              }
+                            },
+                            "additionalProperties": true,
+                            "required": [
+                              "name"
+                            ]
+                          },
+                          "minItems": 0,
+                          "maxItems": 50
+                        }
+                      },
+                      "additionalProperties": true,
+                      "required": [
+                        "getStepStatuses"
+                      ]
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {},
+                      "minItems": 0,
+                      "maxItems": 0
+                    }
+                  },
+                  "additionalProperties": true,
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "const": "query StepStatusList($projectId: String!) { getStepStatuses(projectId: $projectId) { name testStatus{name} } }"
+                  },
+                  "operationName": {
+                    "const": "StepStatusList"
+                  },
+                  "variables": {
+                    "type": "object",
+                    "properties": {
+                      "projectId": {
+                        "const": "10000"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "projectId"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "query",
+                  "operationName",
+                  "variables"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "xrayBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "StepStatusListResource": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "const": "QA"
+          },
+          "projectId": {
+            "const": "10000"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "project",
+          "projectId"
+        ]
+      },
+      "StepStatusListPublic": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "testStatus": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    }
+                  },
+                  "additionalProperties": true,
+                  "required": [
+                    "name"
+                  ]
+                }
+              },
+              "additionalProperties": true,
+              "required": [
+                "name"
+              ]
+            },
+            "minItems": 0,
+            "maxItems": 50
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "result"
+        ]
+      }
+    }
+  }
+}

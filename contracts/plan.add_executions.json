@@ -1,0 +1,186 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Xray Cloud",
+    "version": "0.1.0"
+  },
+  "servers": [
+    {
+      "url": "https://eu.xray.cloud.getxray.app"
+    }
+  ],
+  "security": [
+    {
+      "xrayBearer": []
+    }
+  ],
+  "paths": {
+    "/api/v2/graphql": {
+      "post": {
+        "operationId": "xray.plan.add_executions",
+        "responses": {
+          "200": {
+            "description": "Provider success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "addTestExecutionsToTestPlan": {
+                          "type": "object",
+                          "properties": {
+                            "addedTestExecutions": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "enum": [
+                                  "10031"
+                                ]
+                              },
+                              "minItems": 0,
+                              "maxItems": 50
+                            }
+                          },
+                          "additionalProperties": true,
+                          "required": [
+                            "addedTestExecutions"
+                          ]
+                        }
+                      },
+                      "additionalProperties": true,
+                      "required": [
+                        "addTestExecutionsToTestPlan"
+                      ]
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {},
+                      "minItems": 0,
+                      "maxItems": 0
+                    }
+                  },
+                  "additionalProperties": true,
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "const": "mutation PlanAddExecutions($issueId: String!, $testExecIssueIds: [String]!) { addTestExecutionsToTestPlan(issueId: $issueId, testExecIssueIds: $testExecIssueIds) { addedTestExecutions } }"
+                  },
+                  "operationName": {
+                    "const": "PlanAddExecutions"
+                  },
+                  "variables": {
+                    "type": "object",
+                    "properties": {
+                      "issueId": {
+                        "type": "string",
+                        "enum": [
+                          "10022"
+                        ]
+                      },
+                      "testExecIssueIds": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "enum": [
+                            "10031"
+                          ]
+                        },
+                        "minItems": 1,
+                        "maxItems": 25
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "issueId",
+                      "testExecIssueIds"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "query",
+                  "operationName",
+                  "variables"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "xrayBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "PlanAddExecutionsResource": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "const": "QA"
+          },
+          "issueId": {
+            "type": "string",
+            "enum": [
+              "10022"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "project",
+          "issueId"
+        ]
+      },
+      "PlanAddExecutionsPublic": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "object",
+            "properties": {
+              "addedTestExecutions": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "10031"
+                  ]
+                },
+                "minItems": 0,
+                "maxItems": 50
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "addedTestExecutions"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "result"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Xray Cloud",
+    "version": "0.1.0"
+  },
+  "servers": [
+    {
+      "url": "https://eu.xray.cloud.getxray.app"
+    }
+  ],
+  "security": [
+    {
+      "xrayBearer": []
+    }
+  ],
+  "paths": {
+    "/api/v2/graphql": {
+      "post": {
+        "operationId": "xray.execution.remove_tests",
+        "responses": {
+          "200": {
+            "description": "Provider success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "removeTestsFromTestExecution": {
+                          "type": "string",
+                          "maxLength": 8192
+                        }
+                      },
+                      "additionalProperties": true,
+                      "required": [
+                        "removeTestsFromTestExecution"
+                      ]
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {},
+                      "minItems": 0,
+                      "maxItems": 0
+                    }
+                  },
+                  "additionalProperties": true,
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "const": "mutation ExecutionRemoveTests($issueId: String!, $testIssueIds: [String]!) { removeTestsFromTestExecution(issueId: $issueId, testIssueIds: $testIssueIds) }"
+                  },
+                  "operationName": {
+                    "const": "ExecutionRemoveTests"
+                  },
+                  "variables": {
+                    "type": "object",
+                    "properties": {
+                      "issueId": {
+                        "type": "string",
+                        "enum": [
+                          "10031"
+                        ]
+                      },
+                      "testIssueIds": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "enum": [
+                            "10017",
+                            "10018"
+                          ]
+                        },
+                        "minItems": 1,
+                        "maxItems": 25
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "issueId",
+                      "testIssueIds"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "query",
+                  "operationName",
+                  "variables"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "xrayBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "ExecutionRemoveTestsResource": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "const": "QA"
+          },
+          "issueId": {
+            "type": "string",
+            "enum": [
+              "10031"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "project",
+          "issueId"
+        ]
+      },
+      "ExecutionRemoveTestsPublic": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "string",
+            "maxLength": 8192
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "result"
+        ]
+      }
+    }
+  }
+}

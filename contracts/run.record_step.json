@@ -1,0 +1,208 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Xray Cloud",
+    "version": "0.1.0"
+  },
+  "servers": [
+    {
+      "url": "https://eu.xray.cloud.getxray.app"
+    }
+  ],
+  "security": [
+    {
+      "xrayBearer": []
+    }
+  ],
+  "paths": {
+    "/api/v2/graphql": {
+      "post": {
+        "operationId": "xray.run.record_step",
+        "responses": {
+          "200": {
+            "description": "Provider success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "updateTestRunStep": {
+                          "type": "object",
+                          "properties": {
+                            "warnings": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "maxLength": 8192
+                              },
+                              "minItems": 0,
+                              "maxItems": 50
+                            }
+                          },
+                          "additionalProperties": true
+                        }
+                      },
+                      "additionalProperties": true,
+                      "required": [
+                        "updateTestRunStep"
+                      ]
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {},
+                      "minItems": 0,
+                      "maxItems": 0
+                    }
+                  },
+                  "additionalProperties": true,
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "const": "mutation RunRecordStep($testRunId: String!, $stepId: String!, $iterationRank: String, $updateData: UpdateTestRunStepInput!) { updateTestRunStep(testRunId: $testRunId, stepId: $stepId, iterationRank: $iterationRank, updateData: $updateData) { warnings } }"
+                  },
+                  "operationName": {
+                    "const": "RunRecordStep"
+                  },
+                  "variables": {
+                    "type": "object",
+                    "properties": {
+                      "testRunId": {
+                        "type": "string",
+                        "enum": [
+                          "run-17"
+                        ]
+                      },
+                      "stepId": {
+                        "type": "string",
+                        "enum": [
+                          "step-1"
+                        ]
+                      },
+                      "iterationRank": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 5,
+                        "pattern": "^[0-9]+$"
+                      },
+                      "updateData": {
+                        "type": "object",
+                        "properties": {
+                          "status": {
+                            "type": "string",
+                            "enum": [
+                              "TODO",
+                              "PASSED",
+                              "FAILED"
+                            ]
+                          },
+                          "actualResult": {
+                            "type": "string",
+                            "maxLength": 8192
+                          },
+                          "comment": {
+                            "type": "string",
+                            "maxLength": 8192
+                          }
+                        },
+                        "additionalProperties": false,
+                        "minProperties": 1
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "testRunId",
+                      "stepId",
+                      "updateData"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "query",
+                  "operationName",
+                  "variables"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "xrayBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "RunRecordStepResource": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "const": "QA"
+          },
+          "testRunId": {
+            "type": "string",
+            "enum": [
+              "run-17"
+            ]
+          },
+          "stepId": {
+            "type": "string",
+            "enum": [
+              "step-1"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "project",
+          "testRunId",
+          "stepId"
+        ]
+      },
+      "RunRecordStepPublic": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "object",
+            "properties": {
+              "warnings": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 8192
+                },
+                "minItems": 0,
+                "maxItems": 50
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "result"
+        ]
+      }
+    }
+  }
+}

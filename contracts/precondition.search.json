@@ -1,0 +1,205 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Xray Cloud",
+    "version": "0.1.0"
+  },
+  "servers": [
+    {
+      "url": "https://eu.xray.cloud.getxray.app"
+    }
+  ],
+  "security": [
+    {
+      "xrayBearer": []
+    }
+  ],
+  "paths": {
+    "/api/v2/graphql": {
+      "post": {
+        "operationId": "xray.precondition.search",
+        "responses": {
+          "200": {
+            "description": "Provider success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "getPreconditions": {
+                          "type": "object",
+                          "properties": {
+                            "total": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 2147483647
+                            },
+                            "start": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 10000
+                            },
+                            "results": {
+                              "type": "array",
+                              "items": {
+                                "$ref": "types.json#/$defs/Issue"
+                              },
+                              "minItems": 0,
+                              "maxItems": 50
+                            }
+                          },
+                          "additionalProperties": true,
+                          "required": [
+                            "total",
+                            "start",
+                            "results"
+                          ]
+                        }
+                      },
+                      "additionalProperties": true,
+                      "required": [
+                        "getPreconditions"
+                      ]
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {},
+                      "minItems": 0,
+                      "maxItems": 0
+                    }
+                  },
+                  "additionalProperties": true,
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "const": "query PreconditionSearch($jql: String!, $issueIds: [String], $start: Int!, $limit: Int!) { getPreconditions(jql: $jql, issueIds: $issueIds, start: $start, limit: $limit) { total start results { issueId jira(fields:[\"key\",\"summary\",\"project\"]) preconditionType{name} } } }"
+                  },
+                  "operationName": {
+                    "const": "PreconditionSearch"
+                  },
+                  "variables": {
+                    "type": "object",
+                    "properties": {
+                      "jql": {
+                        "const": "project = QA"
+                      },
+                      "issueIds": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "enum": [
+                            "10021"
+                          ]
+                        },
+                        "minItems": 1,
+                        "maxItems": 50
+                      },
+                      "start": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 10000
+                      },
+                      "limit": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 50
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "jql",
+                      "start",
+                      "limit"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "query",
+                  "operationName",
+                  "variables"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "xrayBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "PreconditionSearchResource": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "const": "QA"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "project"
+        ]
+      },
+      "PreconditionSearchPublic": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "object",
+            "properties": {
+              "total": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483647
+              },
+              "start": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 10000
+              },
+              "results": {
+                "type": "array",
+                "items": {
+                  "$ref": "types.json#/$defs/Issue"
+                },
+                "minItems": 0,
+                "maxItems": 50
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "total",
+              "start",
+              "results"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "result"
+        ]
+      }
+    }
+  }
+}

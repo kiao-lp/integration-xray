@@ -1,0 +1,170 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Xray Cloud",
+    "version": "0.1.0"
+  },
+  "servers": [
+    {
+      "url": "https://eu.xray.cloud.getxray.app"
+    }
+  ],
+  "security": [
+    {
+      "xrayBearer": []
+    }
+  ],
+  "paths": {
+    "/api/v2/graphql": {
+      "post": {
+        "operationId": "xray.folder.create",
+        "responses": {
+          "200": {
+            "description": "Provider success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "createFolder": {
+                          "type": "object",
+                          "properties": {
+                            "folder": {
+                              "$ref": "types.json#/$defs/Folder"
+                            }
+                          },
+                          "additionalProperties": true,
+                          "required": [
+                            "folder"
+                          ]
+                        }
+                      },
+                      "additionalProperties": true,
+                      "required": [
+                        "createFolder"
+                      ]
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {},
+                      "minItems": 0,
+                      "maxItems": 0
+                    }
+                  },
+                  "additionalProperties": true,
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "const": "mutation FolderCreate($projectId: String!, $path: String!) { createFolder(projectId: $projectId, path: $path) { folder{name path issuesCount testsCount preconditionsCount} } }"
+                  },
+                  "operationName": {
+                    "const": "FolderCreate"
+                  },
+                  "variables": {
+                    "type": "object",
+                    "properties": {
+                      "projectId": {
+                        "const": "10000"
+                      },
+                      "path": {
+                        "type": "string",
+                        "enum": [
+                          "/",
+                          "/Checkout",
+                          "/Release"
+                        ]
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "projectId",
+                      "path"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "query",
+                  "operationName",
+                  "variables"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "xrayBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "FolderCreateResource": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "const": "QA"
+          },
+          "projectId": {
+            "const": "10000"
+          },
+          "path": {
+            "type": "string",
+            "enum": [
+              "/",
+              "/Checkout",
+              "/Release"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "project",
+          "projectId",
+          "path"
+        ]
+      },
+      "FolderCreatePublic": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "object",
+            "properties": {
+              "folder": {
+                "$ref": "types.json#/$defs/Folder"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "folder"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "result"
+        ]
+      }
+    }
+  }
+}

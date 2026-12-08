@@ -1,0 +1,147 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Xray Cloud",
+    "version": "0.1.0"
+  },
+  "servers": [
+    {
+      "url": "https://eu.xray.cloud.getxray.app"
+    }
+  ],
+  "security": [
+    {
+      "xrayBearer": []
+    }
+  ],
+  "paths": {
+    "/api/v2/graphql": {
+      "post": {
+        "operationId": "xray.test.set_definition",
+        "responses": {
+          "200": {
+            "description": "Provider success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "updateUnstructuredTestDefinition": {
+                          "$ref": "types.json#/$defs/Issue"
+                        }
+                      },
+                      "additionalProperties": true,
+                      "required": [
+                        "updateUnstructuredTestDefinition"
+                      ]
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {},
+                      "minItems": 0,
+                      "maxItems": 0
+                    }
+                  },
+                  "additionalProperties": true,
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "const": "mutation TestSetDefinition($issueId: String!, $unstructured: String!) { updateUnstructuredTestDefinition(issueId: $issueId, unstructured: $unstructured) { issueId jira(fields:[\"key\",\"summary\",\"project\"]) } }"
+                  },
+                  "operationName": {
+                    "const": "TestSetDefinition"
+                  },
+                  "variables": {
+                    "type": "object",
+                    "properties": {
+                      "issueId": {
+                        "type": "string",
+                        "enum": [
+                          "10017",
+                          "10018"
+                        ]
+                      },
+                      "unstructured": {
+                        "type": "string",
+                        "maxLength": 8192
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "issueId",
+                      "unstructured"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "query",
+                  "operationName",
+                  "variables"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "xrayBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "TestSetDefinitionResource": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "const": "QA"
+          },
+          "issueId": {
+            "type": "string",
+            "enum": [
+              "10017",
+              "10018"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "project",
+          "issueId"
+        ]
+      },
+      "TestSetDefinitionPublic": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "$ref": "types.json#/$defs/Issue"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "result"
+        ]
+      }
+    }
+  }
+}

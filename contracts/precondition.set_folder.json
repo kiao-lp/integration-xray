@@ -1,0 +1,158 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Xray Cloud",
+    "version": "0.1.0"
+  },
+  "servers": [
+    {
+      "url": "https://eu.xray.cloud.getxray.app"
+    }
+  ],
+  "security": [
+    {
+      "xrayBearer": []
+    }
+  ],
+  "paths": {
+    "/api/v2/graphql": {
+      "post": {
+        "operationId": "xray.precondition.set_folder",
+        "responses": {
+          "200": {
+            "description": "Provider success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "updatePrecondition": {
+                          "$ref": "types.json#/$defs/Issue"
+                        }
+                      },
+                      "additionalProperties": true,
+                      "required": [
+                        "updatePrecondition"
+                      ]
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {},
+                      "minItems": 0,
+                      "maxItems": 0
+                    }
+                  },
+                  "additionalProperties": true,
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "const": "mutation PreconditionSetFolder($issueId: String!, $data: UpdatePreconditionInput!) { updatePrecondition(issueId: $issueId, data: $data) { issueId jira(fields:[\"key\",\"summary\",\"project\"]) } }"
+                  },
+                  "operationName": {
+                    "const": "PreconditionSetFolder"
+                  },
+                  "variables": {
+                    "type": "object",
+                    "properties": {
+                      "issueId": {
+                        "type": "string",
+                        "enum": [
+                          "10021"
+                        ]
+                      },
+                      "data": {
+                        "type": "object",
+                        "properties": {
+                          "folderPath": {
+                            "type": "string",
+                            "enum": [
+                              "/",
+                              "/Checkout",
+                              "/Release"
+                            ]
+                          }
+                        },
+                        "additionalProperties": false,
+                        "required": [
+                          "folderPath"
+                        ]
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "issueId",
+                      "data"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "query",
+                  "operationName",
+                  "variables"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "xrayBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "PreconditionSetFolderResource": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "const": "QA"
+          },
+          "issueId": {
+            "type": "string",
+            "enum": [
+              "10021"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "project",
+          "issueId"
+        ]
+      },
+      "PreconditionSetFolderPublic": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "$ref": "types.json#/$defs/Issue"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "result"
+        ]
+      }
+    }
+  }
+}

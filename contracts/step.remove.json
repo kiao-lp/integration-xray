@@ -1,0 +1,150 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Xray Cloud",
+    "version": "0.1.0"
+  },
+  "servers": [
+    {
+      "url": "https://eu.xray.cloud.getxray.app"
+    }
+  ],
+  "security": [
+    {
+      "xrayBearer": []
+    }
+  ],
+  "paths": {
+    "/api/v2/graphql": {
+      "post": {
+        "operationId": "xray.step.remove",
+        "responses": {
+          "200": {
+            "description": "Provider success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "removeTestStep": {
+                          "type": "string",
+                          "maxLength": 8192
+                        }
+                      },
+                      "additionalProperties": true,
+                      "required": [
+                        "removeTestStep"
+                      ]
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {},
+                      "minItems": 0,
+                      "maxItems": 0
+                    }
+                  },
+                  "additionalProperties": true,
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "const": "mutation StepRemove($stepId: String!) { removeTestStep(stepId: $stepId) }"
+                  },
+                  "operationName": {
+                    "const": "StepRemove"
+                  },
+                  "variables": {
+                    "type": "object",
+                    "properties": {
+                      "stepId": {
+                        "type": "string",
+                        "enum": [
+                          "step-1"
+                        ]
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "stepId"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "query",
+                  "operationName",
+                  "variables"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "xrayBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "StepRemoveResource": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "const": "QA"
+          },
+          "testId": {
+            "type": "string",
+            "enum": [
+              "10017",
+              "10018"
+            ]
+          },
+          "stepId": {
+            "type": "string",
+            "enum": [
+              "step-1"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "project",
+          "testId",
+          "stepId"
+        ]
+      },
+      "StepRemovePublic": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "string",
+            "maxLength": 8192
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "result"
+        ]
+      }
+    }
+  }
+}

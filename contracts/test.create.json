@@ -1,0 +1,258 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Xray Cloud",
+    "version": "0.1.0"
+  },
+  "servers": [
+    {
+      "url": "https://eu.xray.cloud.getxray.app"
+    }
+  ],
+  "security": [
+    {
+      "xrayBearer": []
+    }
+  ],
+  "paths": {
+    "/api/v2/graphql": {
+      "post": {
+        "operationId": "xray.test.create",
+        "responses": {
+          "200": {
+            "description": "Provider success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "createTest": {
+                          "type": "object",
+                          "properties": {
+                            "test": {
+                              "$ref": "types.json#/$defs/Issue"
+                            }
+                          },
+                          "additionalProperties": true,
+                          "required": [
+                            "test"
+                          ]
+                        }
+                      },
+                      "additionalProperties": true,
+                      "required": [
+                        "createTest"
+                      ]
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {},
+                      "minItems": 0,
+                      "maxItems": 0
+                    }
+                  },
+                  "additionalProperties": true,
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "const": "mutation TestCreate($jira: JSON!, $testType: UpdateTestTypeInput, $steps: [CreateStepInput], $gherkin: String, $unstructured: String, $preconditionIssueIds: [String], $folderPath: String) { createTest(jira: $jira, testType: $testType, steps: $steps, gherkin: $gherkin, unstructured: $unstructured, preconditionIssueIds: $preconditionIssueIds, folderPath: $folderPath) { test { issueId jira(fields:[\"key\",\"summary\",\"project\"]) } } }"
+                  },
+                  "operationName": {
+                    "const": "TestCreate"
+                  },
+                  "variables": {
+                    "type": "object",
+                    "properties": {
+                      "jira": {
+                        "type": "object",
+                        "properties": {
+                          "fields": {
+                            "type": "object",
+                            "properties": {
+                              "project": {
+                                "type": "object",
+                                "properties": {
+                                  "key": {
+                                    "const": "QA"
+                                  }
+                                },
+                                "additionalProperties": false,
+                                "required": [
+                                  "key"
+                                ]
+                              },
+                              "summary": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 255
+                              },
+                              "labels": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 128
+                                },
+                                "minItems": 0,
+                                "maxItems": 12
+                              }
+                            },
+                            "additionalProperties": false,
+                            "required": [
+                              "project",
+                              "summary"
+                            ]
+                          }
+                        },
+                        "additionalProperties": false,
+                        "required": [
+                          "fields"
+                        ]
+                      },
+                      "testType": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          }
+                        },
+                        "additionalProperties": false,
+                        "required": [
+                          "name"
+                        ]
+                      },
+                      "steps": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "action": {
+                              "type": "string",
+                              "maxLength": 8192
+                            },
+                            "data": {
+                              "type": "string",
+                              "maxLength": 8192
+                            },
+                            "result": {
+                              "type": "string",
+                              "maxLength": 8192
+                            }
+                          },
+                          "additionalProperties": false,
+                          "required": [
+                            "action"
+                          ]
+                        },
+                        "minItems": 1,
+                        "maxItems": 20
+                      },
+                      "gherkin": {
+                        "type": "string",
+                        "maxLength": 8192
+                      },
+                      "unstructured": {
+                        "type": "string",
+                        "maxLength": 8192
+                      },
+                      "preconditionIssueIds": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "enum": [
+                            "10021"
+                          ]
+                        },
+                        "minItems": 1,
+                        "maxItems": 20
+                      },
+                      "folderPath": {
+                        "type": "string",
+                        "enum": [
+                          "/",
+                          "/Checkout",
+                          "/Release"
+                        ]
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "jira"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "query",
+                  "operationName",
+                  "variables"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "xrayBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "TestCreateResource": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "const": "QA"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "project"
+        ]
+      },
+      "TestCreatePublic": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "object",
+            "properties": {
+              "test": {
+                "$ref": "types.json#/$defs/Issue"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "test"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "result"
+        ]
+      }
+    }
+  }
+}

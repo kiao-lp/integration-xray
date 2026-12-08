@@ -1,0 +1,177 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Xray Cloud",
+    "version": "0.1.0"
+  },
+  "servers": [
+    {
+      "url": "https://eu.xray.cloud.getxray.app"
+    }
+  ],
+  "security": [
+    {
+      "xrayBearer": []
+    }
+  ],
+  "paths": {
+    "/api/v2/graphql": {
+      "post": {
+        "operationId": "xray.folder.rename",
+        "responses": {
+          "200": {
+            "description": "Provider success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "renameFolder": {
+                          "type": "object",
+                          "properties": {
+                            "folder": {
+                              "$ref": "types.json#/$defs/Folder"
+                            }
+                          },
+                          "additionalProperties": true,
+                          "required": [
+                            "folder"
+                          ]
+                        }
+                      },
+                      "additionalProperties": true,
+                      "required": [
+                        "renameFolder"
+                      ]
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {},
+                      "minItems": 0,
+                      "maxItems": 0
+                    }
+                  },
+                  "additionalProperties": true,
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "const": "mutation FolderRename($projectId: String!, $path: String!, $newName: String!) { renameFolder(projectId: $projectId, path: $path, newName: $newName) { folder{name path issuesCount testsCount preconditionsCount} } }"
+                  },
+                  "operationName": {
+                    "const": "FolderRename"
+                  },
+                  "variables": {
+                    "type": "object",
+                    "properties": {
+                      "projectId": {
+                        "const": "10000"
+                      },
+                      "path": {
+                        "type": "string",
+                        "enum": [
+                          "/",
+                          "/Checkout",
+                          "/Release"
+                        ]
+                      },
+                      "newName": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80,
+                        "pattern": "^[A-Za-z0-9 _-]+$"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "projectId",
+                      "path",
+                      "newName"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "query",
+                  "operationName",
+                  "variables"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "xrayBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "FolderRenameResource": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "const": "QA"
+          },
+          "projectId": {
+            "const": "10000"
+          },
+          "path": {
+            "type": "string",
+            "enum": [
+              "/",
+              "/Checkout",
+              "/Release"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "project",
+          "projectId",
+          "path"
+        ]
+      },
+      "FolderRenamePublic": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "object",
+            "properties": {
+              "folder": {
+                "$ref": "types.json#/$defs/Folder"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "folder"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "result"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,242 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Xray Cloud",
+    "version": "0.1.0"
+  },
+  "servers": [
+    {
+      "url": "https://eu.xray.cloud.getxray.app"
+    }
+  ],
+  "security": [
+    {
+      "xrayBearer": []
+    }
+  ],
+  "paths": {
+    "/api/v2/graphql": {
+      "post": {
+        "operationId": "xray.folder.tests",
+        "responses": {
+          "200": {
+            "description": "Provider success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "getTests": {
+                          "type": "object",
+                          "properties": {
+                            "total": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 2147483647
+                            },
+                            "start": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 10000
+                            },
+                            "results": {
+                              "type": "array",
+                              "items": {
+                                "$ref": "types.json#/$defs/Issue"
+                              },
+                              "minItems": 0,
+                              "maxItems": 50
+                            }
+                          },
+                          "additionalProperties": true,
+                          "required": [
+                            "total",
+                            "start",
+                            "results"
+                          ]
+                        }
+                      },
+                      "additionalProperties": true,
+                      "required": [
+                        "getTests"
+                      ]
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {},
+                      "minItems": 0,
+                      "maxItems": 0
+                    }
+                  },
+                  "additionalProperties": true,
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "const": "query FolderTests($projectId: String!, $folder: FolderSearchInput!, $start: Int!, $limit: Int!) { getTests(projectId: $projectId, folder: $folder, start: $start, limit: $limit) { total start results { issueId jira(fields:[\"key\",\"summary\",\"project\"]) } } }"
+                  },
+                  "operationName": {
+                    "const": "FolderTests"
+                  },
+                  "variables": {
+                    "type": "object",
+                    "properties": {
+                      "projectId": {
+                        "const": "10000"
+                      },
+                      "folder": {
+                        "type": "object",
+                        "properties": {
+                          "path": {
+                            "type": "string",
+                            "enum": [
+                              "/",
+                              "/Checkout",
+                              "/Release"
+                            ]
+                          },
+                          "includeDescendants": {
+                            "type": "boolean"
+                          }
+                        },
+                        "additionalProperties": false,
+                        "required": [
+                          "path",
+                          "includeDescendants"
+                        ]
+                      },
+                      "start": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 10000
+                      },
+                      "limit": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 50
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "projectId",
+                      "folder",
+                      "start",
+                      "limit"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "query",
+                  "operationName",
+                  "variables"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "xrayBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "FolderTestsResource": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "const": "QA"
+          },
+          "projectId": {
+            "const": "10000"
+          },
+          "folder": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "enum": [
+                  "/",
+                  "/Checkout",
+                  "/Release"
+                ]
+              },
+              "includeDescendants": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "path",
+              "includeDescendants"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "project",
+          "projectId",
+          "folder"
+        ]
+      },
+      "FolderTestsPublic": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "object",
+            "properties": {
+              "total": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483647
+              },
+              "start": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 10000
+              },
+              "results": {
+                "type": "array",
+                "items": {
+                  "$ref": "types.json#/$defs/Issue"
+                },
+                "minItems": 0,
+                "maxItems": 50
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "total",
+              "start",
+              "results"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "result"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,224 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Xray Cloud",
+    "version": "0.1.0"
+  },
+  "servers": [
+    {
+      "url": "https://eu.xray.cloud.getxray.app"
+    }
+  ],
+  "security": [
+    {
+      "xrayBearer": []
+    }
+  ],
+  "paths": {
+    "/api/v2/graphql": {
+      "post": {
+        "operationId": "xray.project.get",
+        "responses": {
+          "200": {
+            "description": "Provider success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "getProjectSettings": {
+                          "type": "object",
+                          "properties": {
+                            "projectId": {
+                              "const": "10000"
+                            },
+                            "testEnvironments": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 128
+                              },
+                              "minItems": 0,
+                              "maxItems": 50
+                            },
+                            "testCoverageSettings": {
+                              "type": "object",
+                              "properties": {
+                                "coverableIssueTypeIds": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 19,
+                                    "pattern": "^[1-9][0-9]{0,18}$"
+                                  },
+                                  "minItems": 0,
+                                  "maxItems": 50
+                                },
+                                "issueLinkTypeId": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 19,
+                                  "pattern": "^[1-9][0-9]{0,18}$"
+                                },
+                                "issueLinkTypeDirection": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 128
+                                }
+                              },
+                              "additionalProperties": true
+                            }
+                          },
+                          "additionalProperties": true,
+                          "required": [
+                            "projectId"
+                          ]
+                        }
+                      },
+                      "additionalProperties": true,
+                      "required": [
+                        "getProjectSettings"
+                      ]
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {},
+                      "minItems": 0,
+                      "maxItems": 0
+                    }
+                  },
+                  "additionalProperties": true,
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "const": "query ProjectGet($projectIdOrKey: String!) { getProjectSettings(projectIdOrKey: $projectIdOrKey) { projectId testEnvironments testCoverageSettings{coverableIssueTypeIds issueLinkTypeId issueLinkTypeDirection} } }"
+                  },
+                  "operationName": {
+                    "const": "ProjectGet"
+                  },
+                  "variables": {
+                    "type": "object",
+                    "properties": {
+                      "projectIdOrKey": {
+                        "const": "QA"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "projectIdOrKey"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "query",
+                  "operationName",
+                  "variables"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "xrayBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "ProjectGetResource": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "const": "QA"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "project"
+        ]
+      },
+      "ProjectGetPublic": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "object",
+            "properties": {
+              "projectId": {
+                "const": "10000"
+              },
+              "testEnvironments": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "minItems": 0,
+                "maxItems": 50
+              },
+              "testCoverageSettings": {
+                "type": "object",
+                "properties": {
+                  "coverableIssueTypeIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 19,
+                      "pattern": "^[1-9][0-9]{0,18}$"
+                    },
+                    "minItems": 0,
+                    "maxItems": 50
+                  },
+                  "issueLinkTypeId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 19,
+                    "pattern": "^[1-9][0-9]{0,18}$"
+                  },
+                  "issueLinkTypeDirection": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "projectId"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "result"
+        ]
+      }
+    }
+  }
+}

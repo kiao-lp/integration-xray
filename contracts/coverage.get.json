@@ -1,0 +1,190 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Xray Cloud",
+    "version": "0.1.0"
+  },
+  "servers": [
+    {
+      "url": "https://eu.xray.cloud.getxray.app"
+    }
+  ],
+  "security": [
+    {
+      "xrayBearer": []
+    }
+  ],
+  "paths": {
+    "/api/v2/graphql": {
+      "post": {
+        "operationId": "xray.coverage.get",
+        "responses": {
+          "200": {
+            "description": "Provider success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "getCoverableIssue": {
+                          "$ref": "types.json#/$defs/Issue"
+                        },
+                        "getTest": {
+                          "$ref": "types.json#/$defs/Issue"
+                        }
+                      },
+                      "additionalProperties": true,
+                      "required": [
+                        "getCoverableIssue",
+                        "getTest"
+                      ]
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {},
+                      "minItems": 0,
+                      "maxItems": 0
+                    }
+                  },
+                  "additionalProperties": true,
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "const": "query CoverageGet($issueId: String!, $testId: String!, $environment: String, $version: String, $testPlan: String) { getCoverableIssue(issueId:$issueId) { issueId jira(fields:[\"key\",\"summary\",\"project\"]) status(environment:$environment,version:$version,testPlan:$testPlan,isFinal:true){name} }  getTest(issueId:$testId){ issueId jira(fields:[\"key\",\"summary\",\"project\"]) status(environment:$environment,version:$version,testPlan:$testPlan){name} } }"
+                  },
+                  "operationName": {
+                    "const": "CoverageGet"
+                  },
+                  "variables": {
+                    "type": "object",
+                    "properties": {
+                      "issueId": {
+                        "type": "string",
+                        "enum": [
+                          "10034"
+                        ]
+                      },
+                      "testId": {
+                        "type": "string",
+                        "enum": [
+                          "10017",
+                          "10018"
+                        ]
+                      },
+                      "environment": {
+                        "type": "string",
+                        "enum": [
+                          "chrome",
+                          "staging"
+                        ]
+                      },
+                      "version": {
+                        "type": "string",
+                        "enum": [
+                          "1.0"
+                        ]
+                      },
+                      "testPlan": {
+                        "type": "string",
+                        "enum": [
+                          "10022"
+                        ]
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "issueId",
+                      "testId"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "query",
+                  "operationName",
+                  "variables"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "xrayBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "CoverageGetResource": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "const": "QA"
+          },
+          "issueId": {
+            "type": "string",
+            "enum": [
+              "10034"
+            ]
+          },
+          "testId": {
+            "type": "string",
+            "enum": [
+              "10017",
+              "10018"
+            ]
+          },
+          "testPlan": {
+            "type": "string",
+            "enum": [
+              "10022"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "project",
+          "issueId",
+          "testId",
+          "testPlan"
+        ]
+      },
+      "CoverageGetPublic": {
+        "type": "object",
+        "properties": {
+          "requirement": {
+            "$ref": "types.json#/$defs/Issue"
+          },
+          "test": {
+            "$ref": "types.json#/$defs/Issue"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "requirement",
+          "test"
+        ]
+      }
+    }
+  }
+}

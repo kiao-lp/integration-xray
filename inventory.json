@@ -1,0 +1,496 @@
+{
+  "integration": "xray",
+  "usages": [
+    {
+      "famille": "test",
+      "ressource": "projet et test ; valider chaque ID, champ Jira, dossier et référence de la définition",
+      "oracle": "Même identité et définition relue, sélection GraphQL et variables propres au cas. Pour une exigence, comparer le statut final de couverture.",
+      "correspondances": [
+        {
+          "ancien": "search test",
+          "operationId": "xray.test.search"
+        },
+        {
+          "ancien": "get test",
+          "operationId": "xray.test.get"
+        },
+        {
+          "ancien": "create test",
+          "operationId": "xray.test.create"
+        },
+        {
+          "ancien": "edit test --type",
+          "operationId": "xray.test.set_type"
+        },
+        {
+          "ancien": "edit test --gherkin",
+          "operationId": "xray.test.set_gherkin"
+        },
+        {
+          "ancien": "edit test --definition",
+          "operationId": "xray.test.set_definition"
+        },
+        {
+          "ancien": "edit test --folder",
+          "operationId": "xray.test.set_folder"
+        }
+      ],
+      "testHistoriquePartiel": "test_create_manual_test_uses_optional_fields_and_known_ids"
+    },
+    {
+      "famille": "precondition",
+      "ressource": "projet et precondition ; valider chaque ID, champ Jira, dossier et référence de la définition",
+      "oracle": "Même identité et définition relue, sélection GraphQL et variables propres au cas. Pour une exigence, comparer le statut final de couverture.",
+      "correspondances": [
+        {
+          "ancien": "search precondition",
+          "operationId": "xray.precondition.search"
+        },
+        {
+          "ancien": "get precondition",
+          "operationId": "xray.precondition.get"
+        },
+        {
+          "ancien": "create precondition",
+          "operationId": "xray.precondition.create"
+        },
+        {
+          "ancien": "edit precondition --type",
+          "operationId": "xray.precondition.set_type"
+        },
+        {
+          "ancien": "edit precondition --definition",
+          "operationId": "xray.precondition.set_definition"
+        },
+        {
+          "ancien": "edit precondition --folder",
+          "operationId": "xray.precondition.set_folder"
+        }
+      ]
+    },
+    {
+      "famille": "set",
+      "ressource": "projet et set ; valider chaque ID, champ Jira, dossier et référence de la définition",
+      "oracle": "Même identité et définition relue, sélection GraphQL et variables propres au cas. Pour une exigence, comparer le statut final de couverture.",
+      "correspondances": [
+        {
+          "ancien": "search set",
+          "operationId": "xray.set.search"
+        },
+        {
+          "ancien": "get set",
+          "operationId": "xray.set.get"
+        },
+        {
+          "ancien": "create set",
+          "operationId": "xray.set.create"
+        }
+      ]
+    },
+    {
+      "famille": "plan",
+      "ressource": "projet et plan ; valider chaque ID, champ Jira, dossier et référence de la définition",
+      "oracle": "Même identité et définition relue, sélection GraphQL et variables propres au cas. Pour une exigence, comparer le statut final de couverture.",
+      "correspondances": [
+        {
+          "ancien": "search plan",
+          "operationId": "xray.plan.search"
+        },
+        {
+          "ancien": "get plan",
+          "operationId": "xray.plan.get"
+        },
+        {
+          "ancien": "create plan",
+          "operationId": "xray.plan.create"
+        }
+      ]
+    },
+    {
+      "famille": "execution",
+      "ressource": "projet et execution ; valider chaque ID, champ Jira, dossier et référence de la définition",
+      "oracle": "Même identité et définition relue, sélection GraphQL et variables propres au cas. Pour une exigence, comparer le statut final de couverture.",
+      "correspondances": [
+        {
+          "ancien": "search execution",
+          "operationId": "xray.execution.search"
+        },
+        {
+          "ancien": "get execution",
+          "operationId": "xray.execution.get"
+        },
+        {
+          "ancien": "create execution",
+          "operationId": "xray.execution.create"
+        }
+      ]
+    },
+    {
+      "famille": "requirement",
+      "ressource": "projet et requirement ; valider chaque ID, champ Jira, dossier et référence de la définition",
+      "oracle": "Même identité et définition relue, sélection GraphQL et variables propres au cas. Pour une exigence, comparer le statut final de couverture.",
+      "correspondances": [
+        {
+          "ancien": "search requirement",
+          "operationId": "xray.requirement.search"
+        },
+        {
+          "ancien": "get requirement",
+          "operationId": "xray.requirement.get"
+        }
+      ]
+    },
+    {
+      "famille": "Relations de test",
+      "ressource": "projet, issue de départ et projets de toutes les issues liées",
+      "oracle": "Comparer ensemble de clés ou run IDs et nextStart sur les deux pages. Aucun lien étranger.",
+      "correspondances": [
+        {
+          "ancien": "related test preconditions",
+          "operationId": "xray.test.related_preconditions"
+        },
+        {
+          "ancien": "related test sets",
+          "operationId": "xray.test.related_sets"
+        },
+        {
+          "ancien": "related test plans",
+          "operationId": "xray.test.related_plans"
+        },
+        {
+          "ancien": "related test executions",
+          "operationId": "xray.test.related_executions"
+        },
+        {
+          "ancien": "related test requirements",
+          "operationId": "xray.test.related_requirements"
+        },
+        {
+          "ancien": "related test runs",
+          "operationId": "xray.test.related_runs"
+        }
+      ]
+    },
+    {
+      "famille": "Relations de plan",
+      "ressource": "projet, issue de départ et projets de toutes les issues liées",
+      "oracle": "Comparer ensemble de clés ou run IDs et nextStart sur les deux pages. Aucun lien étranger.",
+      "correspondances": [
+        {
+          "ancien": "related plan tests",
+          "operationId": "xray.plan.related_tests"
+        },
+        {
+          "ancien": "related plan executions",
+          "operationId": "xray.plan.related_executions"
+        }
+      ]
+    },
+    {
+      "famille": "Relations de execution",
+      "ressource": "projet, issue de départ et projets de toutes les issues liées",
+      "oracle": "Comparer ensemble de clés ou run IDs et nextStart sur les deux pages. Aucun lien étranger.",
+      "correspondances": [
+        {
+          "ancien": "related execution tests",
+          "operationId": "xray.execution.related_tests"
+        },
+        {
+          "ancien": "related execution plans",
+          "operationId": "xray.execution.related_plans"
+        },
+        {
+          "ancien": "related execution runs",
+          "operationId": "xray.execution.related_runs"
+        }
+      ]
+    },
+    {
+      "famille": "Relations de set",
+      "ressource": "projet, issue de départ et projets de toutes les issues liées",
+      "oracle": "Comparer ensemble de clés ou run IDs et nextStart sur les deux pages. Aucun lien étranger.",
+      "correspondances": [
+        {
+          "ancien": "related set tests",
+          "operationId": "xray.set.related_tests"
+        }
+      ]
+    },
+    {
+      "famille": "Relations de precondition",
+      "ressource": "projet, issue de départ et projets de toutes les issues liées",
+      "oracle": "Comparer ensemble de clés ou run IDs et nextStart sur les deux pages. Aucun lien étranger.",
+      "correspondances": [
+        {
+          "ancien": "related precondition tests",
+          "operationId": "xray.precondition.related_tests"
+        }
+      ]
+    },
+    {
+      "famille": "Relations de requirement",
+      "ressource": "projet, issue de départ et projets de toutes les issues liées",
+      "oracle": "Comparer ensemble de clés ou run IDs et nextStart sur les deux pages. Aucun lien étranger.",
+      "correspondances": [
+        {
+          "ancien": "related requirement tests",
+          "operationId": "xray.requirement.related_tests"
+        }
+      ],
+      "testHistoriquePartiel": "test_related_resolves_key_and_paginates_in_one_request"
+    },
+    {
+      "famille": "Modifier les liens de set",
+      "ressource": "projet, objet source, chaque cible ou environnement",
+      "oracle": "Comparer après relecture la différence des ensembles et éliminer les doublons. Un seul ID hors droit invalide tout le lot.",
+      "correspondances": [
+        {
+          "ancien": "link add set tests",
+          "operationId": "xray.set.add_tests"
+        },
+        {
+          "ancien": "link remove set tests",
+          "operationId": "xray.set.remove_tests"
+        }
+      ]
+    },
+    {
+      "famille": "Modifier les liens de plan",
+      "ressource": "projet, objet source, chaque cible ou environnement",
+      "oracle": "Comparer après relecture la différence des ensembles et éliminer les doublons. Un seul ID hors droit invalide tout le lot.",
+      "correspondances": [
+        {
+          "ancien": "link add plan tests",
+          "operationId": "xray.plan.add_tests"
+        },
+        {
+          "ancien": "link remove plan tests",
+          "operationId": "xray.plan.remove_tests"
+        },
+        {
+          "ancien": "link add plan executions",
+          "operationId": "xray.plan.add_executions"
+        },
+        {
+          "ancien": "link remove plan executions",
+          "operationId": "xray.plan.remove_executions"
+        }
+      ],
+      "testHistoriquePartiel": "test_missing_link_key_prevents_mutation"
+    },
+    {
+      "famille": "Modifier les liens de execution",
+      "ressource": "projet, objet source, chaque cible ou environnement",
+      "oracle": "Comparer après relecture la différence des ensembles et éliminer les doublons. Un seul ID hors droit invalide tout le lot.",
+      "correspondances": [
+        {
+          "ancien": "link add execution tests",
+          "operationId": "xray.execution.add_tests"
+        },
+        {
+          "ancien": "link remove execution tests",
+          "operationId": "xray.execution.remove_tests"
+        },
+        {
+          "ancien": "link add execution environments",
+          "operationId": "xray.execution.add_environments"
+        },
+        {
+          "ancien": "link remove execution environments",
+          "operationId": "xray.execution.remove_environments"
+        }
+      ],
+      "testHistoriquePartiel": "test_link_batches_keys_and_removes_duplicate_ids"
+    },
+    {
+      "famille": "Modifier les liens de precondition",
+      "ressource": "projet, objet source, chaque cible ou environnement",
+      "oracle": "Comparer après relecture la différence des ensembles et éliminer les doublons. Un seul ID hors droit invalide tout le lot.",
+      "correspondances": [
+        {
+          "ancien": "link add precondition tests",
+          "operationId": "xray.precondition.add_tests"
+        },
+        {
+          "ancien": "link remove precondition tests",
+          "operationId": "xray.precondition.remove_tests"
+        }
+      ]
+    },
+    {
+      "famille": "step",
+      "ressource": "projet/test/étape de définition",
+      "oracle": "Relire la définition manuelle et comparer ordre, données et résultat attendu.",
+      "correspondances": [
+        {
+          "ancien": "step add",
+          "operationId": "xray.step.add"
+        },
+        {
+          "ancien": "step update",
+          "operationId": "xray.step.update"
+        },
+        {
+          "ancien": "step remove",
+          "operationId": "xray.step.remove"
+        }
+      ]
+    },
+    {
+      "famille": "folder",
+      "ressource": "projet, sous-arbre autorisé et destination",
+      "oracle": "Comparer dossiers, tests et nouveau parent ; refuser un déplacement hors sous-arbre.",
+      "correspondances": [
+        {
+          "ancien": "folder get",
+          "operationId": "xray.folder.get"
+        },
+        {
+          "ancien": "folder tests",
+          "operationId": "xray.folder.tests"
+        },
+        {
+          "ancien": "folder create",
+          "operationId": "xray.folder.create"
+        },
+        {
+          "ancien": "folder rename",
+          "operationId": "xray.folder.rename"
+        },
+        {
+          "ancien": "folder move",
+          "operationId": "xray.folder.move"
+        }
+      ]
+    },
+    {
+      "famille": "Exécution et suivi",
+      "ressource": "projet, plan/test/exécution, run, step, défaut Jira, pièce de preuve",
+      "oracle": "Comparer statuts (run/step), couverture par version, résultat effectif et environnement. Après mutation comparer la relecture du run, le défaut ou l’empreinte de la preuve.",
+      "correspondances": [
+        {
+          "ancien": "project",
+          "operationId": "xray.project.get"
+        },
+        {
+          "ancien": "statuses",
+          "operationId": "xray.status.list"
+        },
+        {
+          "ancien": "statuses --steps",
+          "operationId": "xray.step_status.list"
+        },
+        {
+          "ancien": "runs",
+          "operationId": "xray.run.list"
+        },
+        {
+          "ancien": "run [--details]",
+          "operationId": "xray.run.get"
+        },
+        {
+          "ancien": "record --status",
+          "operationId": "xray.run.set_status"
+        },
+        {
+          "ancien": "record --comment",
+          "operationId": "xray.run.set_comment"
+        },
+        {
+          "ancien": "record-step",
+          "operationId": "xray.run.record_step"
+        },
+        {
+          "ancien": "defects add",
+          "operationId": "xray.run.add_defects"
+        },
+        {
+          "ancien": "defects remove",
+          "operationId": "xray.run.remove_defects"
+        },
+        {
+          "ancien": "evidence",
+          "operationId": "xray.run.add_evidence"
+        },
+        {
+          "ancien": "graphql Test.status / CoverableIssue.status par environnement/version/plan",
+          "operationId": "xray.coverage.get"
+        }
+      ],
+      "testHistoriquePartiel": "test_graphql_partial_error_never_reports_success_or_retries"
+    },
+    {
+      "famille": "Imports et export",
+      "ressource": "projet/exécution/plan et chaque test référencé dans le corps XML/JSON ; bornes du job, du filtre et de l’archive",
+      "oracle": "Comparer clé d’exécution, SHA-256 du rapport transmis, clés/id du job et contenu des features exportées. Tout effet de création via testInfo exige le droit de création.",
+      "correspondances": [
+        {
+          "ancien": "import-results xray",
+          "operationId": "xray.results.import_xray"
+        },
+        {
+          "ancien": "import-results cucumber",
+          "operationId": "xray.results.import_cucumber"
+        },
+        {
+          "ancien": "import-results behave",
+          "operationId": "xray.results.import_behave"
+        },
+        {
+          "ancien": "import-results junit",
+          "operationId": "xray.results.import_junit"
+        },
+        {
+          "ancien": "import-results nunit",
+          "operationId": "xray.results.import_nunit"
+        },
+        {
+          "ancien": "import-results xunit",
+          "operationId": "xray.results.import_xunit"
+        },
+        {
+          "ancien": "import-results testng",
+          "operationId": "xray.results.import_testng"
+        },
+        {
+          "ancien": "import-results robot",
+          "operationId": "xray.results.import_robot"
+        },
+        {
+          "ancien": "import-tests",
+          "operationId": "xray.tests.bulk_import"
+        },
+        {
+          "ancien": "import-status [--details]",
+          "operationId": "xray.import_job.get"
+        },
+        {
+          "ancien": "export-cucumber",
+          "operationId": "xray.features.export"
+        }
+      ],
+      "testHistoriquePartiel": "test_junit_upload_sends_original_report_and_destination"
+    }
+  ],
+  "usagesTransversaux": [
+    {
+      "ancien": "Changer les liens de couverture d’une exigence avec le skill Jira, type et direction fournis par testCoverageSettings.",
+      "operationId": "jira.issue.link",
+      "ressource": "Projet des deux tickets, droit de liaison Jira distinct du droit de lecture Xray.",
+      "oracle": "Sur QA-17 et QA-34, relire le lien Jira entrant/sortant et les tests contributeurs dans Xray."
+    },
+    {
+      "ancien": "Modifier les champs Jira d’un test existant, y compris un champ personnalisé autorisé.",
+      "operationId": "jira.issue.edit",
+      "ressource": "Projet et ticket Jira portant le test, liste de champs permise.",
+      "oracle": "Relire la valeur dans Jira puis comparer la clé et le résumé dans Xray."
+    }
+  ],
+  "usageLocal": {
+    "commandes": [
+      "import-results --validate-only",
+      "import-tests --validate-only"
+    ],
+    "successeur": "Validation locale du même format dans le client. Vérifier avec fichier valide/invalide, zéro appel au canal ; le worker revalide tout import."
+  }
+}

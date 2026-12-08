@@ -1,0 +1,188 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Xray Cloud",
+    "version": "0.1.0"
+  },
+  "servers": [
+    {
+      "url": "https://eu.xray.cloud.getxray.app"
+    }
+  ],
+  "security": [
+    {
+      "xrayBearer": []
+    }
+  ],
+  "paths": {
+    "/api/v2/graphql": {
+      "post": {
+        "operationId": "xray.folder.move",
+        "responses": {
+          "200": {
+            "description": "Provider success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "moveFolder": {
+                          "type": "object",
+                          "properties": {
+                            "folder": {
+                              "$ref": "types.json#/$defs/Folder"
+                            }
+                          },
+                          "additionalProperties": true,
+                          "required": [
+                            "folder"
+                          ]
+                        }
+                      },
+                      "additionalProperties": true,
+                      "required": [
+                        "moveFolder"
+                      ]
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {},
+                      "minItems": 0,
+                      "maxItems": 0
+                    }
+                  },
+                  "additionalProperties": true,
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "const": "mutation FolderMove($projectId: String!, $path: String!, $destinationPath: String!) { moveFolder(projectId: $projectId, path: $path, destinationPath: $destinationPath) { folder{name path issuesCount testsCount preconditionsCount} } }"
+                  },
+                  "operationName": {
+                    "const": "FolderMove"
+                  },
+                  "variables": {
+                    "type": "object",
+                    "properties": {
+                      "projectId": {
+                        "const": "10000"
+                      },
+                      "path": {
+                        "type": "string",
+                        "enum": [
+                          "/",
+                          "/Checkout",
+                          "/Release"
+                        ]
+                      },
+                      "destinationPath": {
+                        "type": "string",
+                        "enum": [
+                          "/",
+                          "/Checkout",
+                          "/Release"
+                        ]
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "projectId",
+                      "path",
+                      "destinationPath"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "query",
+                  "operationName",
+                  "variables"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "xrayBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "FolderMoveResource": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "const": "QA"
+          },
+          "projectId": {
+            "const": "10000"
+          },
+          "path": {
+            "type": "string",
+            "enum": [
+              "/",
+              "/Checkout",
+              "/Release"
+            ]
+          },
+          "destinationPath": {
+            "type": "string",
+            "enum": [
+              "/",
+              "/Checkout",
+              "/Release"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "project",
+          "projectId",
+          "path",
+          "destinationPath"
+        ]
+      },
+      "FolderMovePublic": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "object",
+            "properties": {
+              "folder": {
+                "$ref": "types.json#/$defs/Folder"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "folder"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "result"
+        ]
+      }
+    }
+  }
+}

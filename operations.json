@@ -1,0 +1,418 @@
+{
+  "xray.coverage.get": {
+    "contract": "contracts/coverage.get.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.execution.add_environments": {
+    "contract": "contracts/execution.add_environments.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.execution.add_tests": {
+    "contract": "contracts/execution.add_tests.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.execution.create": {
+    "contract": "contracts/execution.create.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.execution.get": {
+    "contract": "contracts/execution.get.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.execution.related_plans": {
+    "contract": "contracts/execution.related_plans.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.execution.related_runs": {
+    "contract": "contracts/execution.related_runs.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.execution.related_tests": {
+    "contract": "contracts/execution.related_tests.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.execution.remove_environments": {
+    "contract": "contracts/execution.remove_environments.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.execution.remove_tests": {
+    "contract": "contracts/execution.remove_tests.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.execution.search": {
+    "contract": "contracts/execution.search.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.features.export": {
+    "contract": "openapi.json",
+    "method": "GET",
+    "path": "/api/v2/export/cucumber",
+    "requires": "zip-response"
+  },
+  "xray.folder.create": {
+    "contract": "contracts/folder.create.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.folder.get": {
+    "contract": "contracts/folder.get.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.folder.move": {
+    "contract": "contracts/folder.move.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.folder.rename": {
+    "contract": "contracts/folder.rename.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.folder.tests": {
+    "contract": "contracts/folder.tests.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.import_job.get": {
+    "contract": "openapi.json",
+    "method": "GET",
+    "path": "/api/v2/import/test/bulk/{job}/status"
+  },
+  "xray.plan.add_executions": {
+    "contract": "contracts/plan.add_executions.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.plan.add_tests": {
+    "contract": "contracts/plan.add_tests.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.plan.create": {
+    "contract": "contracts/plan.create.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.plan.get": {
+    "contract": "contracts/plan.get.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.plan.related_executions": {
+    "contract": "contracts/plan.related_executions.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.plan.related_tests": {
+    "contract": "contracts/plan.related_tests.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.plan.remove_executions": {
+    "contract": "contracts/plan.remove_executions.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.plan.remove_tests": {
+    "contract": "contracts/plan.remove_tests.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.plan.search": {
+    "contract": "contracts/plan.search.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.precondition.add_tests": {
+    "contract": "contracts/precondition.add_tests.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.precondition.create": {
+    "contract": "contracts/precondition.create.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.precondition.get": {
+    "contract": "contracts/precondition.get.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.precondition.related_tests": {
+    "contract": "contracts/precondition.related_tests.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.precondition.remove_tests": {
+    "contract": "contracts/precondition.remove_tests.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.precondition.search": {
+    "contract": "contracts/precondition.search.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.precondition.set_definition": {
+    "contract": "contracts/precondition.set_definition.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.precondition.set_folder": {
+    "contract": "contracts/precondition.set_folder.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.precondition.set_type": {
+    "contract": "contracts/precondition.set_type.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.project.get": {
+    "contract": "contracts/project.get.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.requirement.get": {
+    "contract": "contracts/requirement.get.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.requirement.related_tests": {
+    "contract": "contracts/requirement.related_tests.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.requirement.search": {
+    "contract": "contracts/requirement.search.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.results.import_behave": {
+    "contract": "openapi.json",
+    "method": "POST",
+    "path": "/api/v2/import/execution/behave"
+  },
+  "xray.results.import_cucumber": {
+    "contract": "openapi.json",
+    "method": "POST",
+    "path": "/api/v2/import/execution/cucumber"
+  },
+  "xray.results.import_junit": {
+    "contract": "openapi.json",
+    "method": "POST",
+    "path": "/api/v2/import/execution/junit",
+    "requires": "xml-request"
+  },
+  "xray.results.import_nunit": {
+    "contract": "openapi.json",
+    "method": "POST",
+    "path": "/api/v2/import/execution/nunit",
+    "requires": "xml-request"
+  },
+  "xray.results.import_robot": {
+    "contract": "openapi.json",
+    "method": "POST",
+    "path": "/api/v2/import/execution/robot",
+    "requires": "xml-request"
+  },
+  "xray.results.import_testng": {
+    "contract": "openapi.json",
+    "method": "POST",
+    "path": "/api/v2/import/execution/testng",
+    "requires": "xml-request"
+  },
+  "xray.results.import_xray": {
+    "contract": "openapi.json",
+    "method": "POST",
+    "path": "/api/v2/import/execution"
+  },
+  "xray.results.import_xray_create": {
+    "contract": "contracts/import-create.json",
+    "method": "POST",
+    "path": "/api/v2/import/execution"
+  },
+  "xray.results.import_xunit": {
+    "contract": "openapi.json",
+    "method": "POST",
+    "path": "/api/v2/import/execution/xunit",
+    "requires": "xml-request"
+  },
+  "xray.run.add_defects": {
+    "contract": "contracts/run.add_defects.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.run.add_evidence": {
+    "contract": "contracts/run.add_evidence.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.run.get": {
+    "contract": "contracts/run.get.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.run.list": {
+    "contract": "contracts/run.list.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.run.record_step": {
+    "contract": "contracts/run.record_step.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.run.remove_defects": {
+    "contract": "contracts/run.remove_defects.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.run.set_comment": {
+    "contract": "contracts/run.set_comment.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.run.set_status": {
+    "contract": "contracts/run.set_status.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.set.add_tests": {
+    "contract": "contracts/set.add_tests.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.set.create": {
+    "contract": "contracts/set.create.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.set.get": {
+    "contract": "contracts/set.get.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.set.related_tests": {
+    "contract": "contracts/set.related_tests.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.set.remove_tests": {
+    "contract": "contracts/set.remove_tests.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.set.search": {
+    "contract": "contracts/set.search.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.status.list": {
+    "contract": "contracts/status.list.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.step.add": {
+    "contract": "contracts/step.add.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.step.remove": {
+    "contract": "contracts/step.remove.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.step.update": {
+    "contract": "contracts/step.update.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.step_status.list": {
+    "contract": "contracts/step_status.list.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.test.create": {
+    "contract": "contracts/test.create.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.test.get": {
+    "contract": "contracts/test.get.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.test.related_executions": {
+    "contract": "contracts/test.related_executions.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.test.related_plans": {
+    "contract": "contracts/test.related_plans.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.test.related_preconditions": {
+    "contract": "contracts/test.related_preconditions.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.test.related_requirements": {
+    "contract": "contracts/test.related_requirements.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.test.related_runs": {
+    "contract": "contracts/test.related_runs.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.test.related_sets": {
+    "contract": "contracts/test.related_sets.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.test.search": {
+    "contract": "contracts/test.search.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.test.set_definition": {
+    "contract": "contracts/test.set_definition.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.test.set_folder": {
+    "contract": "contracts/test.set_folder.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.test.set_gherkin": {
+    "contract": "contracts/test.set_gherkin.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.test.set_type": {
+    "contract": "contracts/test.set_type.json",
+    "method": "POST",
+    "path": "/api/v2/graphql"
+  },
+  "xray.tests.bulk_import": {
+    "contract": "openapi.json",
+    "method": "POST",
+    "path": "/api/v2/import/test/bulk"
+  }
+}
