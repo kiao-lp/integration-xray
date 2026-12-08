@@ -80,7 +80,8 @@ def add_imports(pkg, scope):
     digest = string(64, r"^[0-9a-f]{64}$")
     exec_info = obj({"key": string(48, "^" + project + r"-[1-9][0-9]*$"),
                      "id": string(19, r"^[1-9][0-9]*$")}, ["key"])
-    xml_result = obj({**exec_info["properties"], "testExecIssue": exec_info}, [], open=True)
+    xml_public = {**exec_info["properties"], "testExecIssue": exec_info}
+    xml_result = obj({**xml_public, "testExecIssue": {**exec_info, "additionalProperties": True}}, [], open=True)
     xml_result["oneOf"] = [{"required": ["key"]}, {"required": ["testExecIssue"]}]
     for fmt, roots in xml_roots.items():
         params = [("query", q, schema, resource("scope/" + field), q == "projectKey") for q, field, schema in
@@ -92,7 +93,7 @@ def add_imports(pkg, scope):
         pkg.operation("results.import_" + fmt, "POST", "/api/v2/import/execution/" + fmt,
             resource_schema=obj({"scope": xml_scope, "sha256": digest}), params=params,
             body={"type": "string", "maxLength": 32768}, request_media="text/xml", native=native,
-            response=xml_result, public=obj(xml_result["properties"], []), select=ids)
+            response=xml_result, public=obj(xml_public, []), select=ids)
     bulk = obj({"testtype":choice(["Manual","Generic","Cucumber"]),
         "fields":obj({"project":obj({"key":fixed(project)}),"summary":string(255)}),
         "steps":array(obj({"action":text,"data":text,"result":text},["action"]),32)},["testtype","fields"])

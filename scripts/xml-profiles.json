@@ -1,0 +1,435 @@
+{
+  "junit": {
+    "roots": [
+      "testsuite",
+      "testsuites"
+    ],
+    "case": "testcase",
+    "reference": "property",
+    "property": "test_key",
+    "elements": {
+      "testsuites": {
+        "children": [
+          "testsuite"
+        ],
+        "attributes": [
+          "name",
+          "tests",
+          "failures",
+          "errors",
+          "skipped",
+          "time"
+        ]
+      },
+      "testsuite": {
+        "children": [
+          "testcase"
+        ],
+        "attributes": [
+          "name",
+          "id",
+          "tests",
+          "failures",
+          "errors",
+          "skipped",
+          "time",
+          "timestamp",
+          "hostname"
+        ]
+      },
+      "testcase": {
+        "children": [
+          "properties",
+          "failure",
+          "error",
+          "skipped"
+        ],
+        "attributes": [
+          "name",
+          "classname",
+          "time"
+        ]
+      },
+      "properties": {
+        "children": [
+          "property"
+        ],
+        "attributes": []
+      },
+      "property": {
+        "children": [],
+        "attributes": [
+          "name",
+          "value"
+        ]
+      },
+      "failure": {
+        "children": [],
+        "attributes": [
+          "type",
+          "message"
+        ]
+      },
+      "error": {
+        "children": [],
+        "attributes": [
+          "type",
+          "message"
+        ]
+      },
+      "skipped": {
+        "children": [],
+        "attributes": [
+          "message"
+        ]
+      }
+    }
+  },
+  "nunit": {
+    "roots": [
+      "test-run",
+      "test-results"
+    ],
+    "case": "test-case",
+    "reference": "property",
+    "property": "Test",
+    "elements": {
+      "test-run": {
+        "children": [
+          "test-suite"
+        ],
+        "attributes": [
+          "id",
+          "name",
+          "testcasecount",
+          "result",
+          "total",
+          "passed",
+          "failed",
+          "skipped",
+          "duration"
+        ]
+      },
+      "test-results": {
+        "children": [
+          "test-suite"
+        ],
+        "attributes": [
+          "name",
+          "total",
+          "errors",
+          "failures",
+          "not-run",
+          "ignored",
+          "skipped",
+          "invalid",
+          "date",
+          "time"
+        ]
+      },
+      "test-suite": {
+        "children": [
+          "test-suite",
+          "results",
+          "test-case"
+        ],
+        "attributes": [
+          "id",
+          "name",
+          "fullname",
+          "type",
+          "result",
+          "testcasecount",
+          "total",
+          "duration"
+        ]
+      },
+      "results": {
+        "children": [
+          "test-case",
+          "test-suite"
+        ],
+        "attributes": []
+      },
+      "test-case": {
+        "children": [
+          "properties",
+          "failure"
+        ],
+        "attributes": [
+          "id",
+          "name",
+          "fullname",
+          "classname",
+          "methodname",
+          "result",
+          "duration",
+          "executed",
+          "success",
+          "time",
+          "asserts"
+        ]
+      },
+      "properties": {
+        "children": [
+          "property"
+        ],
+        "attributes": []
+      },
+      "property": {
+        "children": [],
+        "attributes": [
+          "name",
+          "value"
+        ]
+      },
+      "failure": {
+        "children": [
+          "message",
+          "stack-trace"
+        ],
+        "attributes": []
+      },
+      "message": {
+        "children": [],
+        "attributes": []
+      },
+      "stack-trace": {
+        "children": [],
+        "attributes": []
+      }
+    }
+  },
+  "xunit": {
+    "roots": [
+      "assemblies",
+      "assembly"
+    ],
+    "case": "test",
+    "reference": "trait",
+    "property": "test",
+    "elements": {
+      "assemblies": {
+        "children": [
+          "assembly"
+        ],
+        "attributes": [
+          "timestamp"
+        ]
+      },
+      "assembly": {
+        "children": [
+          "collection"
+        ],
+        "attributes": [
+          "name",
+          "total",
+          "passed",
+          "failed",
+          "skipped",
+          "time",
+          "run-date",
+          "run-time"
+        ]
+      },
+      "collection": {
+        "children": [
+          "test"
+        ],
+        "attributes": [
+          "name",
+          "total",
+          "passed",
+          "failed",
+          "skipped",
+          "time"
+        ]
+      },
+      "test": {
+        "children": [
+          "traits",
+          "failure"
+        ],
+        "attributes": [
+          "name",
+          "type",
+          "method",
+          "time",
+          "result"
+        ]
+      },
+      "traits": {
+        "children": [
+          "trait"
+        ],
+        "attributes": []
+      },
+      "trait": {
+        "children": [],
+        "attributes": [
+          "name",
+          "value"
+        ]
+      },
+      "failure": {
+        "children": [
+          "message",
+          "stack-trace"
+        ],
+        "attributes": [
+          "exception-type"
+        ]
+      },
+      "message": {
+        "children": [],
+        "attributes": []
+      },
+      "stack-trace": {
+        "children": [],
+        "attributes": []
+      }
+    }
+  },
+  "testng": {
+    "roots": [
+      "testng-results"
+    ],
+    "case": "test-method",
+    "reference": "attribute",
+    "property": "test",
+    "elements": {
+      "testng-results": {
+        "children": [
+          "suite"
+        ],
+        "attributes": [
+          "total",
+          "passed",
+          "failed",
+          "skipped",
+          "ignored"
+        ]
+      },
+      "suite": {
+        "children": [
+          "test"
+        ],
+        "attributes": [
+          "name",
+          "duration-ms",
+          "started-at",
+          "finished-at"
+        ]
+      },
+      "test": {
+        "children": [
+          "class"
+        ],
+        "attributes": [
+          "name",
+          "duration-ms",
+          "started-at",
+          "finished-at"
+        ]
+      },
+      "class": {
+        "children": [
+          "test-method"
+        ],
+        "attributes": [
+          "name"
+        ]
+      },
+      "test-method": {
+        "children": [
+          "attributes"
+        ],
+        "attributes": [
+          "name",
+          "status",
+          "signature",
+          "duration-ms",
+          "started-at",
+          "finished-at"
+        ]
+      },
+      "attributes": {
+        "children": [
+          "attribute"
+        ],
+        "attributes": []
+      },
+      "attribute": {
+        "children": [],
+        "attributes": [
+          "name"
+        ]
+      }
+    }
+  },
+  "robot": {
+    "roots": [
+      "robot"
+    ],
+    "case": "test",
+    "reference": "tag",
+    "property": "",
+    "elements": {
+      "robot": {
+        "children": [
+          "suite"
+        ],
+        "attributes": [
+          "generator",
+          "generated",
+          "schemaversion"
+        ]
+      },
+      "suite": {
+        "children": [
+          "suite",
+          "test",
+          "status"
+        ],
+        "attributes": [
+          "id",
+          "name",
+          "source"
+        ]
+      },
+      "test": {
+        "children": [
+          "tag",
+          "tags",
+          "status"
+        ],
+        "attributes": [
+          "id",
+          "name",
+          "line"
+        ]
+      },
+      "tags": {
+        "children": [
+          "tag"
+        ],
+        "attributes": []
+      },
+      "status": {
+        "children": [],
+        "attributes": [
+          "status",
+          "start",
+          "end",
+          "elapsed",
+          "starttime",
+          "endtime"
+        ]
+      },
+      "tag": {
+        "children": [],
+        "attributes": []
+      }
+    }
+  }
+}

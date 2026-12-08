@@ -22,7 +22,14 @@ class ReportValidation(unittest.TestCase):
         for fmt,root in {"junit":"testsuite","nunit":"test-run","xunit":"assembly","testng":"testng-results","robot":"robot"}.items():
             with self.subTest(fmt=fmt):
                 op="results.import_"+fmt
-                self.run_report(op,(ROOT/"examples"/(fmt+".xml")).read_text(),True)
+                example=(ROOT/"examples"/(fmt+".xml")).read_text()
+                self.run_report(op,example,True)
+                self.run_report(op,example.replace("QA-17","QA-22"),False)
+                self.run_report(op,example.replace("QA-17","OPS-9"),False)
+                from xml.etree import ElementTree
+                tree=ElementTree.fromstring(example)
+                ElementTree.SubElement(tree,"requirements").text="QA-34"
+                self.run_report(op,ElementTree.tostring(tree,encoding="unicode"),False)
                 self.run_report(op,f'<{root} name="QA-17"/>',False)
                 self.run_report(op,f'<{root}><property value="DEV-8"/></{root}>',False)
                 self.run_report(op,f'<{root}><property value="DEV&#45;8"/></{root}>',False)

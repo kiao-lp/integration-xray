@@ -747,7 +747,7 @@
                           "pattern": "^[1-9][0-9]*$"
                         }
                       },
-                      "additionalProperties": false,
+                      "additionalProperties": true,
                       "required": [
                         "key"
                       ]
@@ -867,7 +867,7 @@
                           "pattern": "^[1-9][0-9]*$"
                         }
                       },
-                      "additionalProperties": false,
+                      "additionalProperties": true,
                       "required": [
                         "key"
                       ]
@@ -987,7 +987,7 @@
                           "pattern": "^[1-9][0-9]*$"
                         }
                       },
-                      "additionalProperties": false,
+                      "additionalProperties": true,
                       "required": [
                         "key"
                       ]
@@ -1107,7 +1107,7 @@
                           "pattern": "^[1-9][0-9]*$"
                         }
                       },
-                      "additionalProperties": false,
+                      "additionalProperties": true,
                       "required": [
                         "key"
                       ]
@@ -1227,7 +1227,7 @@
                           "pattern": "^[1-9][0-9]*$"
                         }
                       },
-                      "additionalProperties": false,
+                      "additionalProperties": true,
                       "required": [
                         "key"
                       ]

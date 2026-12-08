@@ -25,6 +25,9 @@ for projection in .agents .claude; do
   for file in SKILL.md scripts/client.py openapi.json kiao-broker.json operations.json; do
     cmp "$scratch/$name/$file" "$package/$file"
   done
+  for tree in scripts contracts examples; do
+    diff -qr --exclude=__pycache__ "$scratch/$name/$tree" "$package/$tree"
+  done
   python3 "$package/scripts/client.py" list > "$scratch/list.json"
   python3 - "$scratch/list.json" "$repo/operations.json" <<'PY'
 import json,sys

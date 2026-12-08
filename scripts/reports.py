@@ -4,8 +4,37 @@ import json
 import re
 from xml.etree import ElementTree
 
-XML_ROOTS = {"junit":{"testsuite","testsuites"},"nunit":{"test-run","test-results"},"xunit":{"assembly","assemblies"},
-             "testng":{"testng-results"},"robot":{"robot"}}
+XML_FORMATS = {"junit","nunit","xunit","testng","robot"}
+
+
+def xml_references(tree, profile, issues):
+    """Check recognized effects without consulting the private lookup or assuming a live grant."""
+    if tree.tag not in profile["roots"]:
+        raise ValueError("unexpected XML root")
+    count = 0
+    todo = [(tree, 1)]
+    while todo:
+        node, depth = todo.pop()
+        definition = profile["elements"].get(node.tag)
+        if definition is None or depth > 128 or set(node.attrib)-set(definition["attributes"]):
+            raise ValueError("unsupported XML element or attribute")
+        children = [child.tag for child in node]
+        if set(children)-set(definition["children"]):
+            raise ValueError("unsupported XML child")
+        if node.tag == profile["case"]:
+            references = list(node.iter(profile["reference"]))
+            if not node.get("name") or len(set(children)) != len(children) or len(references) > 1:
+                raise ValueError("ambiguous XML case")
+            count += 1
+        if node.tag == profile["reference"]:
+            if profile["property"] and node.get("name") != profile["property"]:
+                raise ValueError("unsupported reference")
+            key = (node.text or "").strip() if node.tag in ("tag","attribute") else node.get("value")
+            if key not in issues:
+                raise ValueError("unknown test reference")
+        todo.extend((child, depth+1) for child in node)
+    if not count:
+        raise ValueError("report has no cases")
 
 
 def valid(schema, value):
@@ -40,7 +69,7 @@ def read_report(root, operation, entry, path):
         field, fmt = "report", operation.removeprefix("xray.results.import_")
     else:
         raise ValueError("not an import")
-    if fmt in XML_ROOTS:
+    if fmt in XML_FORMATS:
         # Restrict the local XML profile to UTF-8 and elements without external declarations.
         xml = raw.decode("utf-8")
         if "<!DOCTYPE" in xml.upper() or "<!ENTITY" in xml.upper() or "\x00" in xml:
@@ -50,14 +79,8 @@ def read_report(root, operation, entry, path):
         except ElementTree.ParseError as exc:
             raise ValueError("invalid XML") from exc
         scope = load_json((root/"examples/scope.json").read_bytes())
-        known = {k for group in scope["issues"].values() for k in group}
-        case_tag = {"junit":"testcase","nunit":"test-case","xunit":"test","testng":"test-method","robot":"test"}[fmt]
-        if tree.tag not in XML_ROOTS[fmt] or not any(tree.iter(case_tag)) or any("}" in e.tag for e in tree.iter()):
-            raise ValueError("unexpected root")
-        for elem in tree.iter():
-            for v in [elem.text or "",elem.tail or "",*elem.attrib.values()]:
-                if any(k not in known for k in re.findall(r"(?<![A-Za-z0-9])([A-Z][A-Z0-9_]*-[1-9][0-9]*)(?![A-Za-z0-9])",v)):
-                    raise ValueError("foreign issue")
+        profiles = load_json((root/"scripts/xml-profiles.json").read_bytes())
+        xml_references(tree, profiles[fmt], scope["issues"]["test"])
         return base64.urlsafe_b64encode(raw).rstrip(b"=").decode("ascii"), "payload"
     report = load_json(raw)
     doc = json.loads((root / entry["contract"]).read_bytes())
