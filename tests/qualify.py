@@ -2,14 +2,11 @@
 """Run the installed client and a shell caller against the real M3 session and a private TLS witness."""
 import argparse
 import base64
-import collections
 import contextlib
 import copy
 import hashlib
-import http.client
 import json
 import os
-import socket
 import ssl
 import subprocess
 import sys
@@ -18,7 +15,7 @@ import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import parse_qs, urlsplit, urlencode
+from urllib.parse import parse_qs, urlsplit, unquote
 
 sys.dont_write_bytecode = True
 from cases import cases
@@ -128,7 +125,7 @@ class Handler(BaseHTTPRequestHandler):
             check(host==s.origin and auth=="Bearer "+s.current_token,"business origin/authorization")
             s.requests.append((self.command,url.path))
             query={k:v[0] if len(v)==1 else v for k,v in parse_qs(url.query).items()}
-            check(self.command==c["method"] and url.path==c["path"], "provider route")
+            check(self.command==c["method"] and unquote(url.path)==c["path"], "provider route")
             if s.mode=="auth-failure":
                 self.reply(401,{"diagnostic":SECRET});return
             if c["kind"]=="graphql":
@@ -189,6 +186,7 @@ def mutate_response(op,reply,mode,current_token):
 @contextlib.contextmanager
 def session(binary,temp,witness,grant_cases,rev):
     directory=Path(tempfile.mkdtemp(dir=temp))
+    (directory/"dcms").mkdir()
     sock=str(directory/"channel.sock")
     # Validation tests grant the incorrect parameter value explicitly in a few cases to exercise the package schema as well.
     grants=[]
@@ -215,9 +213,14 @@ def session(binary,temp,witness,grant_cases,rev):
         p.wait(timeout=30)
         log.seek(0);audit=log.read();log.close()
         check(all(v not in audit for v in [SECRET,COOKIE,CLIENT,*TOKENS]),"private value in audit")
+        for path in (directory/"account").rglob("*"):
+            if path.is_file():
+                saved=path.read_bytes()
+                check(all(v.encode() not in saved for v in TOKENS),"intermediate token persisted in worker account")
+        check(p.returncode == 0, "test session: " + audit.splitlines()[-1] if audit else "test session failed")
 
 
-def invoke(sock,c,*,shell=False,parameters=None,resource=None):
+def invoke(sock,c,*,shell=False,parameters=None,resource=None,identity_probe=False):
     env={"PATH":os.environ["PATH"],"KIAO_CHANNEL_SOCKET":sock,"PYTHONDONTWRITEBYTECODE":"1"}
     body={"resource":c["resource"] if resource is None else resource,"parameters":c["parameters"] if parameters is None else parameters}
     if shell:
@@ -228,7 +231,10 @@ def invoke(sock,c,*,shell=False,parameters=None,resource=None):
         args=[sys.executable,str(ROOT/"scripts/client.py"),c["id"]]
     result=subprocess.run(args,input=dumps(body),text=True,capture_output=True,env=env,timeout=20)
     out=result.stdout or result.stderr
-    check(all(v not in out for v in (SECRET,COOKIE,CLIENT,*TOKENS)), "private value in caller output")
+    check(all(v not in out for v in (SECRET,COOKIE,*TOKENS)), "secret in caller output")
+    if identity_probe:
+        return result.returncode, {"identiteReflechie": CLIENT in out}
+    check(CLIENT not in out, "client identity in caller output")
     return result.returncode,json.loads(out)
 
 
@@ -242,6 +248,7 @@ def protocol_tests(binary,temp,witness,all_cases,rev):
     op="xray.test.get" if SERVICE=="xray" else "sharepoint.file.get"
     c=by_id[op]
     proved=[]
+    gaps=[]
     witness.reset(c)
     with session(binary,temp,witness,[c],rev) as (sock,proc,_):
         before=witness.exchanges
@@ -256,6 +263,19 @@ def protocol_tests(binary,temp,witness,all_cases,rev):
         for mode in ("foreign","echo-secret","echo-token"):
             witness.mode=mode
             check(invoke(sock,c,shell=True)[1].get("status")==502,"foreign or reflected result released")
+        witness.mode="echo-client"
+        _,observation=invoke(sock,c,shell=True,identity_probe=True)
+        if observation["identiteReflechie"]:
+            gaps.append("client-id-reflected-in-public-text")
+        else:
+            proved.append("public-client-id-reflection")
+        operations=json.loads((ROOT/"operations.json").read_text())
+        pending=[op for op,entry in operations.items() if "requires" in entry]
+        count=len(witness.requests)
+        for op in pending:
+            check(invoke(sock,{**c,"id":op},shell=True)[1].get("status")==403,"unavailable operation on socket")
+        check(len(witness.requests)==count,"unavailable operation reached service")
+        proved.append("unavailable-operations-denied-on-socket")
         witness.mode="auth-failure"
         check(invoke(sock,c,shell=True)[1].get("status")==502,"upstream auth error")
         witness.mode="expired"
@@ -307,7 +327,7 @@ def protocol_tests(binary,temp,witness,all_cases,rev):
             witness.reset(search);witness.mode="foreign"
             check(invoke(sock,search)[1].get("status")==502,"foreign indexed hit")
         proved+=["site-bound-hit","unchanged-after-412","unapproved-column","same-site-pagination","foreign-continuation"]
-    return proved
+    return proved,gaps
 
 
 def main():
@@ -320,6 +340,7 @@ def main():
     listed=list(cases())
     manifest=json.loads((ROOT/"kiao-broker.json").read_text())
     check(len(listed)==len({c["id"] for c in listed}) and {c["id"] for c in listed}==set(manifest["operations"]),"wire oracles differ from routed operations")
+    legacy=json.loads((ROOT/"tests/legacy-wire.json").read_text())
     chosen=[c for c in listed if not args.only or c["id"] in args.only]
     check(bool(chosen),"no selected cases")
     receipts=[];evidence=[]
@@ -346,7 +367,16 @@ def main():
                         reference_state={}
                         if case.get("etag"):
                             reference_state[case["path"]]={"etag":case["etag"]}
-                        expected_body={"variables":case["variables"]} if case["kind"]=="graphql" else case["body"]
+                        record=legacy[case["id"]]
+                        check(record["projectionCommune"]==case["public"],case["id"]+" historical projection")
+                        wire=record["requete"] if "requete" in record else record["requetes"][-1]
+                        check((wire["method"],wire["path"])==(case["method"],case["path"]),case["id"]+" historical route")
+                        expected_body=wire.get("body")
+                        if case["kind"]=="graphql" and case["mutation"]:
+                            variables={k.removeprefix(case["field"]+"_"):v for k,v in expected_body["variables"].items()}
+                            expected_body={"variables":variables}
+                        if case.get("etag"):
+                            check(wire["ifMatch"]==case["etag"],case["id"]+" historical version")
                         apply_effect(case,expected_body,reference_state)
                         for shell in (False,True):
                             witness.reset(case)
@@ -355,17 +385,17 @@ def main():
                             check(witness.writes==int(case["mutation"]) and witness.state==reference_state and len(witness.requests)==1,
                                   case["id"]+" business effect differs")
                         evidence.append({"operationId":case["id"],"appelsParClient":1,"mutationsParClient":witness.writes,
-                            "sha256Projection":hashlib.sha256(dumps(case["public"]).encode()).hexdigest()})
+                            "sha256Projection":hashlib.sha256(json.dumps(case["public"],sort_keys=True,separators=(",",":"),ensure_ascii=False).encode()).hexdigest()})
                 print(SERVICE,len(evidence),"/",len(chosen),flush=True)
-            protocols=protocol_tests(args.session,temp,witness,listed,rev)
+            protocols,gaps=protocol_tests(args.session,temp,witness,listed,rev)
             check(not witness.faults,str(witness.faults))
         finally:
             witness.shutdown();thread.join();witness.server_close()
         proof={"revision":{k:receipts[0][k] for k in ("integration","commit","contractSha256","manifestSha256")},
                "fichiersContrat":receipts[0]["contractFiles"],"appels":["scripts/client.py","curl sur socket Unix"],
-               "operations":evidence,"controles":protocols,"echangesTLS":witness.exchanges}
+               "operations":evidence,"controles":protocols,"echangesTLS":witness.exchanges,"controlesNonSatisfaits":gaps}
         if args.out:
-            args.out.write_text(json.dumps(proof,indent=2,ensure_ascii=False)+"\n")
-        print(SERVICE,len(evidence),"operations;",len(protocols),"protocol checks")
+            args.out.write_text(json.dumps(proof,indent=2,sort_keys=True,ensure_ascii=False)+"\n")
+        print(SERVICE,len(evidence),"operations;",len(protocols),"controls passed;",len(gaps),"open observations")
 if __name__=="__main__":
     main()

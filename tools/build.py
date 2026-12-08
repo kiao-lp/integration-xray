@@ -98,12 +98,14 @@ def page(items):
 
 
 def gql(name, field, variables, selection, result, *, mutation=False, args=None, extra=None,
-        checks=(), selected=None, public=None):
+        checks=(), selected=None, public=None, companions=()):
     # Optional GraphQL variables are omitted from the JSON variables object.
     opname = "".join(s.title() for s in name.replace("_", ".").split("."))
     declarations = ", ".join("$" + var + ": " + typ for var, typ, _, _ in variables)
     invocation = args if args is not None else ", ".join(var + ": $" + var for var, _, _, _ in variables)
     call = field + ("(" + invocation + ")" if invocation else "") + (" { " + selection + " }" if selection else "")
+    for companion, arguments, fields, _ in companions:
+        call += " " + companion + "(" + arguments + ") { " + fields + " }"
     document = ("mutation " if mutation else "query ") + opname + "(" + declarations + ") { " + call + " }"
     var_schema = obj({var: schema for var, _, schema, _ in variables}, [var for var, typ, _, _ in variables if typ.endswith("!")])
     body = obj({"query": fixed(document), "operationName": fixed(opname), "variables": var_schema})
@@ -114,7 +116,8 @@ def gql(name, field, variables, selection, result, *, mutation=False, args=None,
         if "fromResource" in source:
             resources[source["fromResource"][1:]] = schema
     prefix = "/data/" + field.split("(", 1)[0]
-    response = shape({"data": shape({field: result}, field), "errors": array({}, 0)}, "data")
+    data_fields = {field: result, **{name: output for name, _, _, output in companions}}
+    response = shape({"data": shape(data_fields, *data_fields), "errors": array({}, 0)}, "data")
     package.operation(name, "POST", "/api/v2/graphql", file="contracts/" + name + ".json",
         resources=resources, bindings=bindings, body=body, response=response,
         public=public or public_result(result), select=selected or {"result": prefix},
@@ -243,19 +246,12 @@ def tracking_ops():
     variables = [r("issueId","String!",ids("requirement")),r("testId","String!",ids("test")),
                  p("environment","String",env),p("version","String",choice(cfg["versions"])),r("testPlan","String",ids("plan"))]
     status = "status(environment:$environment,version:$version,testPlan:$testPlan,isFinal:true){name}"
-    gql(name,"getCoverableIssue",variables,identity + " " + status,issue,args="issueId:$issueId",checks=[("/issueId","issueId")])
-    doc = package.docs["contracts/coverage.get.json"]
-    op = doc["paths"]["/api/v2/graphql"]["post"]
-    body = op["requestBody"]["content"]["application/json"]["schema"]
-    query = body["properties"]["query"]["const"][:-1] + " getTest(issueId:$testId){ " + identity + " " + status.replace(",isFinal:true","") + " } }"
-    body["properties"]["query"]["const"] = query
+    gql(name,"getCoverableIssue",variables,identity + " " + status,issue,args="issueId:$issueId",
+        checks=[("/issueId","issueId")], companions=[("getTest","issueId:$testId",
+            identity + " " + status.replace(",isFinal:true",""),issue)],
+        public=obj({"requirement":issue,"test":issue}),
+        selected={"requirement":"/data/getCoverableIssue","test":"/data/getTest"})
     policy = package.policy["xray.coverage.get"]
-    policy["bindings"]["body#/query"] = fixed(query)
-    data = op["responses"]["200"]["content"]["application/json"]["schema"]["properties"]["data"]
-    data["properties"]["getTest"] = issue
-    data["required"].append("getTest")
-    doc["components"]["schemas"]["CoverageGetPublic"] = obj({"requirement":issue,"test":issue})
-    policy["response"]["200"]["select"] = {"requirement":"/data/getCoverableIssue","test":"/data/getTest"}
     policy["response"]["200"]["requireEqual"].append(equal("/data/getTest/issueId","testId"))
 
 

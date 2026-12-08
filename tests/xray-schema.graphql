@@ -1,0 +1,387 @@
+# API signatures used by these documents. Source: https://us.xray.cloud.getxray.app/doc/graphql/
+
+type ActionFolderResult {
+  folder: SimpleFolderResults
+}
+
+type AddDefectsResult {
+  addedDefects: [String]
+}
+
+type AddEvidenceResult {
+  addedEvidence: [String]
+}
+
+type AddTestEnvironmentsResult {
+  associatedTestEnvironments: [String]
+}
+
+type AddTestExecutionsResult {
+  addedTestExecutions: [String]
+}
+
+type AddTestsResult {
+  addedTests: [String]
+}
+
+type CoverableIssue {
+  issueId: String
+  jira(fields: [String]): JSON!
+  status(environment: String, isFinal: Boolean, version: String, testPlan: String): CoverageStatus
+  tests(issueIds: [String], limit: Int!, start: Int): TestResults
+}
+
+type CoverableIssueResults {
+  results: [CoverableIssue]
+  start: Int
+  total: Int
+}
+
+type CoverageStatus {
+  name: String
+}
+
+type CreatePreconditionResult {
+  precondition: Precondition
+}
+
+type CreateTestExecutionResult {
+  testExecution: TestExecution
+}
+
+type CreateTestPlanResult {
+  testPlan: TestPlan
+}
+
+type CreateTestResult {
+  test: Test
+}
+
+type CreateTestSetResult {
+  testSet: TestSet
+}
+
+type Folder {
+  path: String
+}
+
+type FolderResults {
+  folders: JSON
+  issuesCount: Int
+  name: String
+  path: String
+  preconditionsCount: Int
+  testsCount: Int
+}
+
+type Mutation {
+  addDefectsToTestRun(id: String!, issues: [String]!): AddDefectsResult
+  addEvidenceToTestRun(id: String!, evidence: [AttachmentDataInput]!): AddEvidenceResult
+  addTestEnvironmentsToTestExecution(issueId: String!, testEnvironments: [String]!): AddTestEnvironmentsResult
+  addTestExecutionsToTestPlan(issueId: String!, testExecIssueIds: [String]!): AddTestExecutionsResult
+  addTestStep(issueId: String!, versionId: Int, step: CreateStepInput!, position: Int): Step
+  addTestsToPrecondition(issueId: String!, testIssueIds: [String], tests: [TestWithVersionInput]): AddTestsResult
+  addTestsToTestExecution(issueId: String!, testIssueIds: [String], tests: [TestWithVersionInput]): AddTestsResult
+  addTestsToTestPlan(issueId: String!, testIssueIds: [String]!): AddTestsResult
+  addTestsToTestSet(issueId: String!, testIssueIds: [String]!): AddTestsResult
+  createFolder(projectId: String, testPlanId: String, path: String!, testIssueIds: [String], issueIds: [String]): ActionFolderResult
+  createPrecondition(preconditionType: UpdatePreconditionTypeInput, definition: String, testIssueIds: [String], tests: [TestWithVersionInput], folderPath: String, jira: JSON!): CreatePreconditionResult
+  createTest(testType: UpdateTestTypeInput, steps: [CreateStepInput], unstructured: String, gherkin: String, preconditionIssueIds: [String], folderPath: String, jira: JSON!): CreateTestResult
+  createTestExecution(testIssueIds: [String], tests: [TestWithVersionInput], testEnvironments: [String], jira: JSON!): CreateTestExecutionResult
+  createTestPlan(savedFilter: String, testIssueIds: [String], jira: JSON!): CreateTestPlanResult
+  createTestSet(testIssueIds: [String], jira: JSON!): CreateTestSetResult
+  moveFolder(projectId: String, testPlanId: String, path: String!, destinationPath: String!, index: Int): ActionFolderResult
+  removeDefectsFromTestRun(id: String!, issues: [String]!): String
+  removeTestEnvironmentsFromTestExecution(issueId: String!, testEnvironments: [String]!): String
+  removeTestExecutionsFromTestPlan(issueId: String!, testExecIssueIds: [String]!): String
+  removeTestStep(stepId: String!): String
+  removeTestsFromPrecondition(issueId: String!, testIssueIds: [String], tests: [TestWithVersionInput]): String
+  removeTestsFromTestExecution(issueId: String!, testIssueIds: [String]!): String
+  removeTestsFromTestPlan(issueId: String!, testIssueIds: [String]!): String
+  removeTestsFromTestSet(issueId: String!, testIssueIds: [String]!): String
+  renameFolder(projectId: String, testPlanId: String, path: String!, newName: String!): ActionFolderResult
+  updateGherkinTestDefinition(issueId: String!, versionId: Int, gherkin: String!): Test
+  updatePrecondition(issueId: String!, data: UpdatePreconditionInput): Precondition
+  updateTestFolder(issueId: String!, folderPath: String!): String
+  updateTestRunComment(id: String!, comment: String!): String
+  updateTestRunStatus(id: String!, status: String!): String
+  updateTestRunStep(testRunId: String!, stepId: String!, updateData: UpdateTestRunStepInput!, iterationRank: String): UpdateTestRunStepResult
+  updateTestStep(stepId: String!, step: UpdateStepInput!): UpdateTestStepResult
+  updateTestType(issueId: String!, versionId: Int, testType: UpdateTestTypeInput!): Test
+  updateUnstructuredTestDefinition(issueId: String!, versionId: Int, unstructured: String!): Test
+}
+
+type Precondition {
+  definition: String
+  folder: Folder
+  issueId: String
+  jira(fields: [String]): JSON
+  preconditionType: TestType
+  tests(issueIds: [String], limit: Int!, start: Int): TestResults
+}
+
+type PreconditionResults {
+  results: [Precondition]
+  start: Int
+  total: Int
+}
+
+type ProjectSettings {
+  projectId: String
+  testCoverageSettings: ProjectSettingsTestCoverage
+  testEnvironments: [String]
+}
+
+type ProjectSettingsTestCoverage {
+  coverableIssueTypeIds: [String]
+  issueLinkTypeDirection: String
+  issueLinkTypeId: String
+}
+
+type Query {
+  getCoverableIssue(issueId: String!): CoverableIssue
+  getCoverableIssues(jql: String, issueIds: [String], limit: Int!, start: Int): CoverableIssueResults
+  getFolder(projectId: String, testPlanId: String, path: String!): FolderResults
+  getPrecondition(issueId: String): Precondition
+  getPreconditions(jql: String, issueIds: [String], projectId: String, preconditionType: TestTypeInput, limit: Int!, start: Int, modifiedSince: String, folder: PreconditionFolderSearchInput): PreconditionResults
+  getProjectSettings(projectIdOrKey: String): ProjectSettings
+  getStatuses(projectId: String): [Status]
+  getStepStatuses(projectId: String): [StepStatus]
+  getTest(issueId: String): Test
+  getTestExecution(issueId: String): TestExecution
+  getTestExecutions(jql: String, issueIds: [String], projectId: String, limit: Int!, start: Int, modifiedSince: String): TestExecutionResults
+  getTestPlan(issueId: String): TestPlan
+  getTestPlans(jql: String, issueIds: [String], projectId: String, limit: Int!, start: Int, modifiedSince: String): TestPlanResults
+  getTestRunById(id: String): TestRun
+  getTestRuns(testIssueIds: [String], testExecIssueIds: [String], testRunAssignees: [String], statuses: [String], testPlanIssueIds: [String], limit: Int!, start: Int, modifiedSince: String): TestRunResults
+  getTestSet(issueId: String): TestSet
+  getTestSets(jql: String, issueIds: [String], projectId: String, limit: Int!, start: Int, modifiedSince: String): TestSetResults
+  getTests(jql: String, issueIds: [String], projectId: String, testType: TestTypeInput, modifiedSince: String, limit: Int!, start: Int, folder: FolderSearchInput): TestResults
+}
+
+type SimpleFolderResults {
+  issuesCount: Int
+  name: String
+  path: String
+  preconditionsCount: Int
+  testsCount: Int
+}
+
+type Status {
+  coverageStatus: String
+  final: Boolean
+  name: String
+}
+
+type Step {
+  action: String
+  data: String
+  id: String
+  result: String
+}
+
+type StepStatus {
+  name: String
+  testStatus: Status
+}
+
+type Test {
+  coverableIssues(issueIds: [String], limit: Int!, start: Int): CoverableIssueResults
+  folder: Folder
+  gherkin: String
+  issueId: String
+  jira(fields: [String]): JSON!
+  preconditions(issueIds: [String], limit: Int!, start: Int): PreconditionResults
+  status(environment: String, isFinal: Boolean, version: String, testPlan: String): TestStatusType
+  steps: [Step]
+  testExecutions(issueIds: [String], limit: Int!, start: Int): TestExecutionResults
+  testPlans(issueIds: [String], limit: Int!, start: Int): TestPlanResults
+  testRuns(limit: Int!, start: Int): TestRunResults
+  testSets(issueIds: [String], limit: Int!, start: Int): TestSetResults
+  testType: TestType
+  unstructured: String
+}
+
+type TestExecution {
+  issueId: String
+  jira(fields: [String]): JSON
+  testEnvironments: [String]
+  testPlans(issueIds: [String], limit: Int!, start: Int): TestPlanResults
+  testRuns(limit: Int!, start: Int): TestRunResults
+  tests(issueIds: [String], limit: Int!, start: Int): TestResults
+}
+
+type TestExecutionResults {
+  results: [TestExecution]
+  start: Int
+  total: Int
+}
+
+type TestPlan {
+  issueId: String
+  jira(fields: [String]): JSON
+  testExecutions(issueIds: [String], limit: Int!, start: Int): TestExecutionResults
+  tests(issueIds: [String], limit: Int!, start: Int): TestResults
+}
+
+type TestPlanResults {
+  results: [TestPlan]
+  start: Int
+  total: Int
+}
+
+type TestResults {
+  results: [Test]
+  start: Int
+  total: Int
+}
+
+type TestRun {
+  comment: String
+  defects: [String]
+  id: String
+  status: Status
+  steps: [TestRunStep]
+  test: Test
+  testExecution: TestExecution
+}
+
+type TestRunResults {
+  results: [TestRun]
+  start: Int
+  total: Int
+}
+
+type TestRunStep {
+  actualResult: String
+  id: String
+  status: StepStatus
+}
+
+type TestSet {
+  issueId: String
+  jira(fields: [String]): JSON
+  tests(issueIds: [String], limit: Int!, start: Int): TestResults
+}
+
+type TestSetResults {
+  results: [TestSet]
+  start: Int
+  total: Int
+}
+
+type TestStatusType {
+  name: String
+}
+
+type TestType {
+  name: String
+}
+
+type UpdateTestRunStepResult {
+  warnings: [String]
+}
+
+type UpdateTestStepResult {
+  warnings: [String]
+}
+
+input AttachmentDataInput {
+  filename: String
+  mimeType: String
+  data: String
+  attachmentId: String
+}
+
+input AttachmentInput {
+  filename: String
+  mimeType: String
+  data: String
+}
+
+input AttachmentOperationsInput {
+  add: [AttachmentInput]
+  removeIds: [String]
+  removeFilenames: [String]
+}
+
+input CreateStepInput {
+  action: String
+  data: String
+  result: String
+  attachments: [AttachmentInput]
+  customFields: [CustomStepFieldInput]
+  callTestIssueId: String
+}
+
+input CustomStepFieldInput {
+  id: String
+  value: JSON
+}
+
+input FolderSearchInput {
+  path: String!
+  testPlanId: String
+  includeDescendants: Boolean
+}
+
+scalar JSON
+
+input PreconditionFolderSearchInput {
+  path: String!
+  includeDescendants: Boolean
+}
+
+input TestRunDefectOperationsInput {
+  add: [String]
+  remove: [String]
+}
+
+input TestRunEvidenceOperationsInput {
+  add: [AttachmentDataInput]
+  removeIds: [String]
+  removeFilenames: [String]
+}
+
+input TestTypeInput {
+  id: String
+  name: String
+  kind: String
+}
+
+input TestWithVersionInput {
+  issueId: String
+  versionId: Int
+}
+
+input UpdatePreconditionInput {
+  preconditionType: UpdatePreconditionTypeInput
+  definition: String
+  folderPath: String
+}
+
+input UpdatePreconditionTypeInput {
+  id: String
+  name: String
+}
+
+input UpdateStepInput {
+  action: String
+  data: String
+  result: String
+  attachments: AttachmentOperationsInput
+  customFields: [CustomStepFieldInput]
+}
+
+input UpdateTestRunStepInput {
+  comment: String
+  status: String
+  evidence: TestRunEvidenceOperationsInput
+  defects: TestRunDefectOperationsInput
+  actualResult: String
+}
+
+input UpdateTestTypeInput {
+  id: String
+  name: String
+}

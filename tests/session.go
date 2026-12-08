@@ -8,6 +8,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"log/slog"
 	"net"
 	"net/http"
 	"net/url"
@@ -89,7 +90,7 @@ func run() error {
 		cfg.Grants[i].Connection = "witness"
 		cfg.Grants[i].Approval = receipt.Revision
 	}
-	broker := httpbroker.Broker{Registry: reg, Store: store, Transport: loopback{service.Host, issuer.Host, witness,
+	broker := httpbroker.Broker{Registry: reg, Store: store, Log: slog.New(slog.NewJSONHandler(os.Stderr, nil)), Transport: loopback{service.Host, issuer.Host, witness,
 		&http.Transport{TLSClientConfig: &tls.Config{RootCAs: roots, MinVersion: tls.VersionTLS12}}}}
 	session, err := broker.Open(cfg.Grants, func() bool { return true })
 	if err != nil {

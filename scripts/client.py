@@ -63,9 +63,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("operation", help="operationId, short name, or list")
     parser.add_argument("--input", type=Path, help="JSON with resource and parameters (default: stdin)")
-    if SERVICE == "xray":
-        parser.add_argument("--report", type=Path, help="read the bounded report or bulk definitions locally")
-        parser.add_argument("--validate-only", action="store_true", help="validate the report locally and exit")
+    parser.add_argument("--report", type=Path, help="read the bounded report or bulk definitions locally")
+    parser.add_argument("--validate-only", action="store_true", help="validate the report locally and exit")
     args = parser.parse_args()
     operations = load_json((ROOT / "operations.json").read_bytes())
     if args.operation == "list":
@@ -74,7 +73,7 @@ def main():
     if op not in operations:
         return 2, {"code":"unknown_operation"}
     entry = operations[op]
-    if SERVICE == "xray" and (args.report or args.validate_only):
+    if args.report or args.validate_only:
         from reports import read_report
         if not args.report:
             raise ValueError("missing report")
@@ -90,7 +89,7 @@ def main():
         call = load_json(read_input(sys.stdin.buffer))
     if not isinstance(call, dict) or set(call) != {"resource","parameters"} or not all(isinstance(v,dict) for v in call.values()):
         raise ValueError("invalid envelope")
-    if SERVICE == "xray" and args.report:
+    if args.report:
         if field in call["parameters"]:
             raise ValueError("duplicate report")
         call["parameters"][field] = data

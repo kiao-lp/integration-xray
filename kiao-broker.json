@@ -81,7 +81,7 @@
       "resourceSchema": "contracts/coverage.get.json#/components/schemas/CoverageGetResource",
       "bindings": {
         "body#/query": {
-          "const": "query CoverageGet($issueId: String!, $testId: String!, $environment: String, $version: String, $testPlan: String) { getCoverableIssue(issueId:$issueId) { issueId jira(fields:[\"key\",\"summary\",\"project\"]) status(environment:$environment,version:$version,testPlan:$testPlan,isFinal:true){name} }  getTest(issueId:$testId){ issueId jira(fields:[\"key\",\"summary\",\"project\"]) status(environment:$environment,version:$version,testPlan:$testPlan){name} } }"
+          "const": "query CoverageGet($issueId: String!, $testId: String!, $environment: String, $version: String, $testPlan: String) { getCoverableIssue(issueId:$issueId) { issueId jira(fields:[\"key\",\"summary\",\"project\"]) status(environment:$environment,version:$version,testPlan:$testPlan,isFinal:true){name} } getTest(issueId:$testId) { issueId jira(fields:[\"key\",\"summary\",\"project\"]) status(environment:$environment,version:$version,testPlan:$testPlan){name} } }"
         },
         "body#/operationName": {
           "const": "CoverageGet"

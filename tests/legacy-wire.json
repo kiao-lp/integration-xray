@@ -1,0 +1,2300 @@
+{
+  "xray.test.search": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "query($getTests_jql:String,$getTests_limit:Int!,$getTests_start:Int){getTests(jql:$getTests_jql,limit:$getTests_limit,start:$getTests_start){total start warnings results{issueId jira(fields:[\"key\",\"summary\"]) testType{name} status{name}}}}",
+        "variables": {
+          "getTests_jql": "project = QA",
+          "getTests_limit": 2,
+          "getTests_start": 0
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": {
+        "start": 0,
+        "total": 1,
+        "results": [
+          {
+            "issueId": "10017",
+            "jira": {
+              "key": "QA-17",
+              "summary": "Checkout",
+              "project": {
+                "key": "QA"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "xray.test.get": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "query($getTest_issueId:String!){getTest(issueId:$getTest_issueId){issueId jira(fields:[\"key\",\"summary\"]) testType{name} status{name}}}",
+        "variables": {
+          "getTest_issueId": "10017"
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": {
+        "issueId": "10017",
+        "jira": {
+          "key": "QA-17",
+          "summary": "Checkout",
+          "project": {
+            "key": "QA"
+          }
+        }
+      }
+    }
+  },
+  "xray.test.create": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "mutation($createTest_jira:JSON!,$createTest_steps:[CreateStepInput],$createTest_testType:UpdateTestTypeInput){createTest(jira:$createTest_jira,steps:$createTest_steps,testType:$createTest_testType){test{issueId jira(fields:[\"key\",\"summary\"])} warnings}}",
+        "variables": {
+          "createTest_jira": {
+            "fields": {
+              "project": {
+                "key": "QA"
+              },
+              "summary": "Checkout"
+            }
+          },
+          "createTest_steps": [
+            {
+              "action": "Open checkout",
+              "result": "Cart visible"
+            }
+          ],
+          "createTest_testType": {
+            "name": "Manual"
+          }
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": {
+        "test": {
+          "issueId": "10017",
+          "jira": {
+            "key": "QA-17",
+            "summary": "Checkout",
+            "project": {
+              "key": "QA"
+            }
+          }
+        }
+      }
+    }
+  },
+  "xray.test.related_preconditions": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "query($getTest_issueId:String!){getTest(issueId:$getTest_issueId){jira(fields:[\"key\"]) preconditions(limit:2,start:0){total start results{issueId jira(fields:[\"key\",\"summary\"]) preconditionType{name}}}}}",
+        "variables": {
+          "getTest_issueId": "10017"
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": {
+        "start": 0,
+        "total": 1,
+        "results": [
+          {
+            "issueId": "10021",
+            "jira": {
+              "key": "QA-21",
+              "summary": "Checkout",
+              "project": {
+                "key": "QA"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "xray.test.related_sets": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "query($getTest_issueId:String!){getTest(issueId:$getTest_issueId){jira(fields:[\"key\"]) testSets(limit:2,start:0){total start results{issueId jira(fields:[\"key\",\"summary\"])}}}}",
+        "variables": {
+          "getTest_issueId": "10017"
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": {
+        "start": 0,
+        "total": 1,
+        "results": [
+          {
+            "issueId": "10020",
+            "jira": {
+              "key": "QA-20",
+              "summary": "Checkout",
+              "project": {
+                "key": "QA"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "xray.test.related_plans": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "query($getTest_issueId:String!){getTest(issueId:$getTest_issueId){jira(fields:[\"key\"]) testPlans(limit:2,start:0){total start warnings results{issueId jira(fields:[\"key\",\"summary\"])}}}}",
+        "variables": {
+          "getTest_issueId": "10017"
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": {
+        "start": 0,
+        "total": 1,
+        "results": [
+          {
+            "issueId": "10022",
+            "jira": {
+              "key": "QA-22",
+              "summary": "Checkout",
+              "project": {
+                "key": "QA"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "xray.test.related_executions": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "query($getTest_issueId:String!){getTest(issueId:$getTest_issueId){jira(fields:[\"key\"]) testExecutions(limit:2,start:0){total start results{issueId jira(fields:[\"key\",\"summary\"]) testEnvironments}}}}",
+        "variables": {
+          "getTest_issueId": "10017"
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": {
+        "start": 0,
+        "total": 1,
+        "results": [
+          {
+            "issueId": "10031",
+            "jira": {
+              "key": "QA-31",
+              "summary": "Checkout",
+              "project": {
+                "key": "QA"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "xray.test.related_requirements": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "query($getTest_issueId:String!){getTest(issueId:$getTest_issueId){jira(fields:[\"key\"]) coverableIssues(limit:2,start:0){total start warnings results{issueId jira(fields:[\"key\",\"summary\"]) status(isFinal:true){name}}}}}",
+        "variables": {
+          "getTest_issueId": "10017"
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": {
+        "start": 0,
+        "total": 1,
+        "results": [
+          {
+            "issueId": "10034",
+            "jira": {
+              "key": "QA-34",
+              "summary": "Checkout",
+              "project": {
+                "key": "QA"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "xray.test.related_runs": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "query($getTest_issueId:String!){getTest(issueId:$getTest_issueId){jira(fields:[\"key\"]) testRuns(limit:2,start:0){total start results{id status{name} test{issueId jira(fields:[\"key\",\"summary\"])} testExecution{issueId jira(fields:[\"key\",\"summary\"])}}}}}",
+        "variables": {
+          "getTest_issueId": "10017"
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": {
+        "start": 0,
+        "total": 1,
+        "results": [
+          {
+            "id": "run-17",
+            "status": {
+              "name": "PASSED"
+            },
+            "test": {
+              "issueId": "10017",
+              "jira": {
+                "key": "QA-17",
+                "summary": "Checkout",
+                "project": {
+                  "key": "QA"
+                }
+              }
+            },
+            "testExecution": {
+              "issueId": "10031",
+              "jira": {
+                "key": "QA-31",
+                "summary": "Checkout",
+                "project": {
+                  "key": "QA"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "xray.precondition.search": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "query($getPreconditions_jql:String,$getPreconditions_limit:Int!,$getPreconditions_start:Int){getPreconditions(jql:$getPreconditions_jql,limit:$getPreconditions_limit,start:$getPreconditions_start){total start results{issueId jira(fields:[\"key\",\"summary\"]) preconditionType{name}}}}",
+        "variables": {
+          "getPreconditions_jql": "project = QA",
+          "getPreconditions_limit": 2,
+          "getPreconditions_start": 0
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": {
+        "start": 0,
+        "total": 1,
+        "results": [
+          {
+            "issueId": "10021",
+            "jira": {
+              "key": "QA-21",
+              "summary": "Checkout",
+              "project": {
+                "key": "QA"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "xray.precondition.get": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "query($getPrecondition_issueId:String!){getPrecondition(issueId:$getPrecondition_issueId){issueId jira(fields:[\"key\",\"summary\"]) preconditionType{name}}}",
+        "variables": {
+          "getPrecondition_issueId": "10021"
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": {
+        "issueId": "10021",
+        "jira": {
+          "key": "QA-21",
+          "summary": "Checkout",
+          "project": {
+            "key": "QA"
+          }
+        }
+      }
+    }
+  },
+  "xray.precondition.create": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "mutation($createPrecondition_jira:JSON!){createPrecondition(jira:$createPrecondition_jira){precondition{issueId jira(fields:[\"key\",\"summary\"])} warnings}}",
+        "variables": {
+          "createPrecondition_jira": {
+            "fields": {
+              "project": {
+                "key": "QA"
+              },
+              "summary": "Checkout"
+            }
+          }
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": {
+        "precondition": {
+          "issueId": "10021",
+          "jira": {
+            "key": "QA-21",
+            "summary": "Checkout",
+            "project": {
+              "key": "QA"
+            }
+          }
+        }
+      }
+    }
+  },
+  "xray.precondition.related_tests": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "query($getPrecondition_issueId:String!){getPrecondition(issueId:$getPrecondition_issueId){jira(fields:[\"key\"]) tests(limit:2,start:0){total start warnings results{issueId jira(fields:[\"key\",\"summary\"]) testType{name} status{name}}}}}",
+        "variables": {
+          "getPrecondition_issueId": "10021"
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": {
+        "start": 0,
+        "total": 1,
+        "results": [
+          {
+            "issueId": "10017",
+            "jira": {
+              "key": "QA-17",
+              "summary": "Checkout",
+              "project": {
+                "key": "QA"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "xray.set.search": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "query($getTestSets_jql:String,$getTestSets_limit:Int!,$getTestSets_start:Int){getTestSets(jql:$getTestSets_jql,limit:$getTestSets_limit,start:$getTestSets_start){total start results{issueId jira(fields:[\"key\",\"summary\"])}}}",
+        "variables": {
+          "getTestSets_jql": "project = QA",
+          "getTestSets_limit": 2,
+          "getTestSets_start": 0
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": {
+        "start": 0,
+        "total": 1,
+        "results": [
+          {
+            "issueId": "10020",
+            "jira": {
+              "key": "QA-20",
+              "summary": "Checkout",
+              "project": {
+                "key": "QA"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "xray.set.get": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "query($getTestSet_issueId:String!){getTestSet(issueId:$getTestSet_issueId){issueId jira(fields:[\"key\",\"summary\"])}}",
+        "variables": {
+          "getTestSet_issueId": "10020"
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": {
+        "issueId": "10020",
+        "jira": {
+          "key": "QA-20",
+          "summary": "Checkout",
+          "project": {
+            "key": "QA"
+          }
+        }
+      }
+    }
+  },
+  "xray.set.create": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "mutation($createTestSet_jira:JSON!){createTestSet(jira:$createTestSet_jira){testSet{issueId jira(fields:[\"key\",\"summary\"])} warnings}}",
+        "variables": {
+          "createTestSet_jira": {
+            "fields": {
+              "project": {
+                "key": "QA"
+              },
+              "summary": "Checkout"
+            }
+          }
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": {
+        "testSet": {
+          "issueId": "10020",
+          "jira": {
+            "key": "QA-20",
+            "summary": "Checkout",
+            "project": {
+              "key": "QA"
+            }
+          }
+        }
+      }
+    }
+  },
+  "xray.set.related_tests": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "query($getTestSet_issueId:String!){getTestSet(issueId:$getTestSet_issueId){jira(fields:[\"key\"]) tests(limit:2,start:0){total start warnings results{issueId jira(fields:[\"key\",\"summary\"]) testType{name} status{name}}}}}",
+        "variables": {
+          "getTestSet_issueId": "10020"
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": {
+        "start": 0,
+        "total": 1,
+        "results": [
+          {
+            "issueId": "10017",
+            "jira": {
+              "key": "QA-17",
+              "summary": "Checkout",
+              "project": {
+                "key": "QA"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "xray.plan.search": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "query($getTestPlans_jql:String,$getTestPlans_limit:Int!,$getTestPlans_start:Int){getTestPlans(jql:$getTestPlans_jql,limit:$getTestPlans_limit,start:$getTestPlans_start){total start warnings results{issueId jira(fields:[\"key\",\"summary\"])}}}",
+        "variables": {
+          "getTestPlans_jql": "project = QA",
+          "getTestPlans_limit": 2,
+          "getTestPlans_start": 0
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": {
+        "start": 0,
+        "total": 1,
+        "results": [
+          {
+            "issueId": "10022",
+            "jira": {
+              "key": "QA-22",
+              "summary": "Checkout",
+              "project": {
+                "key": "QA"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "xray.plan.get": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "query($getTestPlan_issueId:String!){getTestPlan(issueId:$getTestPlan_issueId){issueId jira(fields:[\"key\",\"summary\"])}}",
+        "variables": {
+          "getTestPlan_issueId": "10022"
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": {
+        "issueId": "10022",
+        "jira": {
+          "key": "QA-22",
+          "summary": "Checkout",
+          "project": {
+            "key": "QA"
+          }
+        }
+      }
+    }
+  },
+  "xray.plan.create": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "mutation($createTestPlan_jira:JSON!){createTestPlan(jira:$createTestPlan_jira){testPlan{issueId jira(fields:[\"key\",\"summary\"])} warnings}}",
+        "variables": {
+          "createTestPlan_jira": {
+            "fields": {
+              "project": {
+                "key": "QA"
+              },
+              "summary": "Checkout"
+            }
+          }
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": {
+        "testPlan": {
+          "issueId": "10022",
+          "jira": {
+            "key": "QA-22",
+            "summary": "Checkout",
+            "project": {
+              "key": "QA"
+            }
+          }
+        }
+      }
+    }
+  },
+  "xray.plan.related_tests": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "query($getTestPlan_issueId:String!){getTestPlan(issueId:$getTestPlan_issueId){jira(fields:[\"key\"]) tests(limit:2,start:0){total start warnings results{issueId jira(fields:[\"key\",\"summary\"]) testType{name} status{name}}}}}",
+        "variables": {
+          "getTestPlan_issueId": "10022"
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": {
+        "start": 0,
+        "total": 1,
+        "results": [
+          {
+            "issueId": "10017",
+            "jira": {
+              "key": "QA-17",
+              "summary": "Checkout",
+              "project": {
+                "key": "QA"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "xray.plan.related_executions": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "query($getTestPlan_issueId:String!){getTestPlan(issueId:$getTestPlan_issueId){jira(fields:[\"key\"]) testExecutions(limit:2,start:0){total start results{issueId jira(fields:[\"key\",\"summary\"]) testEnvironments}}}}",
+        "variables": {
+          "getTestPlan_issueId": "10022"
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": {
+        "start": 0,
+        "total": 1,
+        "results": [
+          {
+            "issueId": "10031",
+            "jira": {
+              "key": "QA-31",
+              "summary": "Checkout",
+              "project": {
+                "key": "QA"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "xray.execution.search": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "query($getTestExecutions_jql:String,$getTestExecutions_limit:Int!,$getTestExecutions_start:Int){getTestExecutions(jql:$getTestExecutions_jql,limit:$getTestExecutions_limit,start:$getTestExecutions_start){total start results{issueId jira(fields:[\"key\",\"summary\"]) testEnvironments}}}",
+        "variables": {
+          "getTestExecutions_jql": "project = QA",
+          "getTestExecutions_limit": 2,
+          "getTestExecutions_start": 0
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": {
+        "start": 0,
+        "total": 1,
+        "results": [
+          {
+            "issueId": "10031",
+            "jira": {
+              "key": "QA-31",
+              "summary": "Checkout",
+              "project": {
+                "key": "QA"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "xray.execution.get": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "query($getTestExecution_issueId:String!){getTestExecution(issueId:$getTestExecution_issueId){issueId jira(fields:[\"key\",\"summary\"]) testEnvironments}}",
+        "variables": {
+          "getTestExecution_issueId": "10031"
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": {
+        "issueId": "10031",
+        "jira": {
+          "key": "QA-31",
+          "summary": "Checkout",
+          "project": {
+            "key": "QA"
+          }
+        }
+      }
+    }
+  },
+  "xray.execution.create": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "mutation($createTestExecution_jira:JSON!){createTestExecution(jira:$createTestExecution_jira){testExecution{issueId jira(fields:[\"key\",\"summary\"])} warnings createdTestEnvironments}}",
+        "variables": {
+          "createTestExecution_jira": {
+            "fields": {
+              "project": {
+                "key": "QA"
+              },
+              "summary": "Checkout"
+            }
+          }
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": {
+        "testExecution": {
+          "issueId": "10031",
+          "jira": {
+            "key": "QA-31",
+            "summary": "Checkout",
+            "project": {
+              "key": "QA"
+            }
+          }
+        }
+      }
+    }
+  },
+  "xray.execution.related_tests": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "query($getTestExecution_issueId:String!){getTestExecution(issueId:$getTestExecution_issueId){jira(fields:[\"key\"]) tests(limit:2,start:0){total start warnings results{issueId jira(fields:[\"key\",\"summary\"]) testType{name} status{name}}}}}",
+        "variables": {
+          "getTestExecution_issueId": "10031"
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": {
+        "start": 0,
+        "total": 1,
+        "results": [
+          {
+            "issueId": "10017",
+            "jira": {
+              "key": "QA-17",
+              "summary": "Checkout",
+              "project": {
+                "key": "QA"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "xray.execution.related_plans": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "query($getTestExecution_issueId:String!){getTestExecution(issueId:$getTestExecution_issueId){jira(fields:[\"key\"]) testPlans(limit:2,start:0){total start warnings results{issueId jira(fields:[\"key\",\"summary\"])}}}}",
+        "variables": {
+          "getTestExecution_issueId": "10031"
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": {
+        "start": 0,
+        "total": 1,
+        "results": [
+          {
+            "issueId": "10022",
+            "jira": {
+              "key": "QA-22",
+              "summary": "Checkout",
+              "project": {
+                "key": "QA"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "xray.execution.related_runs": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "query($getTestExecution_issueId:String!){getTestExecution(issueId:$getTestExecution_issueId){jira(fields:[\"key\"]) testRuns(limit:2,start:0){total start results{id status{name} test{issueId jira(fields:[\"key\",\"summary\"])} testExecution{issueId jira(fields:[\"key\",\"summary\"])}}}}}",
+        "variables": {
+          "getTestExecution_issueId": "10031"
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": {
+        "start": 0,
+        "total": 1,
+        "results": [
+          {
+            "id": "run-17",
+            "status": {
+              "name": "PASSED"
+            },
+            "test": {
+              "issueId": "10017",
+              "jira": {
+                "key": "QA-17",
+                "summary": "Checkout",
+                "project": {
+                  "key": "QA"
+                }
+              }
+            },
+            "testExecution": {
+              "issueId": "10031",
+              "jira": {
+                "key": "QA-31",
+                "summary": "Checkout",
+                "project": {
+                  "key": "QA"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "xray.requirement.search": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "query($getCoverableIssues_jql:String,$getCoverableIssues_limit:Int!,$getCoverableIssues_start:Int){getCoverableIssues(jql:$getCoverableIssues_jql,limit:$getCoverableIssues_limit,start:$getCoverableIssues_start){total start warnings results{issueId jira(fields:[\"key\",\"summary\"]) status(isFinal:true){name}}}}",
+        "variables": {
+          "getCoverableIssues_jql": "project = QA",
+          "getCoverableIssues_limit": 2,
+          "getCoverableIssues_start": 0
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": {
+        "start": 0,
+        "total": 1,
+        "results": [
+          {
+            "issueId": "10034",
+            "jira": {
+              "key": "QA-34",
+              "summary": "Checkout",
+              "project": {
+                "key": "QA"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "xray.requirement.get": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "query($getCoverableIssue_issueId:String!){getCoverableIssue(issueId:$getCoverableIssue_issueId){issueId jira(fields:[\"key\",\"summary\"]) status(isFinal:true){name}}}",
+        "variables": {
+          "getCoverableIssue_issueId": "10034"
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": {
+        "issueId": "10034",
+        "jira": {
+          "key": "QA-34",
+          "summary": "Checkout",
+          "project": {
+            "key": "QA"
+          }
+        }
+      }
+    }
+  },
+  "xray.requirement.related_tests": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "query($getCoverableIssue_issueId:String!){getCoverableIssue(issueId:$getCoverableIssue_issueId){jira(fields:[\"key\"]) tests(limit:2,start:0){total start warnings results{issueId jira(fields:[\"key\",\"summary\"]) testType{name} status{name}}}}}",
+        "variables": {
+          "getCoverableIssue_issueId": "10034"
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": {
+        "start": 0,
+        "total": 1,
+        "results": [
+          {
+            "issueId": "10017",
+            "jira": {
+              "key": "QA-17",
+              "summary": "Checkout",
+              "project": {
+                "key": "QA"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "xray.test.set_type": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "mutation($updateTestType_issueId:String!,$updateTestType_testType:UpdateTestTypeInput!){updateTestType(issueId:$updateTestType_issueId,testType:$updateTestType_testType){issueId jira(fields:[\"key\",\"summary\"])}}",
+        "variables": {
+          "updateTestType_issueId": "10017",
+          "updateTestType_testType": {
+            "name": "Manual"
+          }
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": {
+        "issueId": "10017",
+        "jira": {
+          "key": "QA-17",
+          "summary": "Checkout",
+          "project": {
+            "key": "QA"
+          }
+        }
+      }
+    }
+  },
+  "xray.test.set_gherkin": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "mutation($updateGherkinTestDefinition_issueId:String!,$updateGherkinTestDefinition_gherkin:String!){updateGherkinTestDefinition(issueId:$updateGherkinTestDefinition_issueId,gherkin:$updateGherkinTestDefinition_gherkin){issueId jira(fields:[\"key\",\"summary\"])}}",
+        "variables": {
+          "updateGherkinTestDefinition_issueId": "10017",
+          "updateGherkinTestDefinition_gherkin": "Feature: Checkout"
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": {
+        "issueId": "10017",
+        "jira": {
+          "key": "QA-17",
+          "summary": "Checkout",
+          "project": {
+            "key": "QA"
+          }
+        }
+      }
+    }
+  },
+  "xray.test.set_definition": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "mutation($updateUnstructuredTestDefinition_issueId:String!,$updateUnstructuredTestDefinition_unstructured:String!){updateUnstructuredTestDefinition(issueId:$updateUnstructuredTestDefinition_issueId,unstructured:$updateUnstructuredTestDefinition_unstructured){issueId jira(fields:[\"key\",\"summary\"])}}",
+        "variables": {
+          "updateUnstructuredTestDefinition_issueId": "10017",
+          "updateUnstructuredTestDefinition_unstructured": "Cart visible"
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": {
+        "issueId": "10017",
+        "jira": {
+          "key": "QA-17",
+          "summary": "Checkout",
+          "project": {
+            "key": "QA"
+          }
+        }
+      }
+    }
+  },
+  "xray.test.set_folder": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "mutation($updateTestFolder_issueId:String!,$updateTestFolder_folderPath:String!){updateTestFolder(issueId:$updateTestFolder_issueId,folderPath:$updateTestFolder_folderPath)}",
+        "variables": {
+          "updateTestFolder_issueId": "10017",
+          "updateTestFolder_folderPath": "/Release"
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": "ok"
+    }
+  },
+  "xray.precondition.set_type": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "mutation($updatePrecondition_issueId:String!,$updatePrecondition_data:UpdatePreconditionInput!){updatePrecondition(issueId:$updatePrecondition_issueId,data:$updatePrecondition_data){issueId jira(fields:[\"key\",\"summary\"])}}",
+        "variables": {
+          "updatePrecondition_issueId": "10021",
+          "updatePrecondition_data": {
+            "preconditionType": {
+              "name": "Manual"
+            }
+          }
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": {
+        "issueId": "10021",
+        "jira": {
+          "key": "QA-21",
+          "summary": "Checkout",
+          "project": {
+            "key": "QA"
+          }
+        }
+      }
+    }
+  },
+  "xray.precondition.set_definition": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "mutation($updatePrecondition_issueId:String!,$updatePrecondition_data:UpdatePreconditionInput!){updatePrecondition(issueId:$updatePrecondition_issueId,data:$updatePrecondition_data){issueId jira(fields:[\"key\",\"summary\"])}}",
+        "variables": {
+          "updatePrecondition_issueId": "10021",
+          "updatePrecondition_data": {
+            "definition": "Cart open"
+          }
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": {
+        "issueId": "10021",
+        "jira": {
+          "key": "QA-21",
+          "summary": "Checkout",
+          "project": {
+            "key": "QA"
+          }
+        }
+      }
+    }
+  },
+  "xray.precondition.set_folder": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "mutation($updatePrecondition_issueId:String!,$updatePrecondition_data:UpdatePreconditionInput!){updatePrecondition(issueId:$updatePrecondition_issueId,data:$updatePrecondition_data){issueId jira(fields:[\"key\",\"summary\"])}}",
+        "variables": {
+          "updatePrecondition_issueId": "10021",
+          "updatePrecondition_data": {
+            "folderPath": "/Release"
+          }
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": {
+        "issueId": "10021",
+        "jira": {
+          "key": "QA-21",
+          "summary": "Checkout",
+          "project": {
+            "key": "QA"
+          }
+        }
+      }
+    }
+  },
+  "xray.set.add_tests": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "mutation($addTestsToTestSet_issueId:String!,$addTestsToTestSet_testIssueIds:[String]!){addTestsToTestSet(issueId:$addTestsToTestSet_issueId,testIssueIds:$addTestsToTestSet_testIssueIds){addedTests warning}}",
+        "variables": {
+          "addTestsToTestSet_issueId": "10020",
+          "addTestsToTestSet_testIssueIds": [
+            "10017"
+          ]
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": {
+        "addedTests": [
+          "10017"
+        ]
+      }
+    }
+  },
+  "xray.set.remove_tests": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "mutation($removeTestsFromTestSet_issueId:String!,$removeTestsFromTestSet_testIssueIds:[String]!){removeTestsFromTestSet(issueId:$removeTestsFromTestSet_issueId,testIssueIds:$removeTestsFromTestSet_testIssueIds)}",
+        "variables": {
+          "removeTestsFromTestSet_issueId": "10020",
+          "removeTestsFromTestSet_testIssueIds": [
+            "10017"
+          ]
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": "ok"
+    }
+  },
+  "xray.plan.add_tests": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "mutation($addTestsToTestPlan_issueId:String!,$addTestsToTestPlan_testIssueIds:[String]!){addTestsToTestPlan(issueId:$addTestsToTestPlan_issueId,testIssueIds:$addTestsToTestPlan_testIssueIds){addedTests warning}}",
+        "variables": {
+          "addTestsToTestPlan_issueId": "10022",
+          "addTestsToTestPlan_testIssueIds": [
+            "10017"
+          ]
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": {
+        "addedTests": [
+          "10017"
+        ]
+      }
+    }
+  },
+  "xray.plan.remove_tests": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "mutation($removeTestsFromTestPlan_issueId:String!,$removeTestsFromTestPlan_testIssueIds:[String]!){removeTestsFromTestPlan(issueId:$removeTestsFromTestPlan_issueId,testIssueIds:$removeTestsFromTestPlan_testIssueIds)}",
+        "variables": {
+          "removeTestsFromTestPlan_issueId": "10022",
+          "removeTestsFromTestPlan_testIssueIds": [
+            "10017"
+          ]
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": "ok"
+    }
+  },
+  "xray.plan.add_executions": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "mutation($addTestExecutionsToTestPlan_issueId:String!,$addTestExecutionsToTestPlan_testExecIssueIds:[String]!){addTestExecutionsToTestPlan(issueId:$addTestExecutionsToTestPlan_issueId,testExecIssueIds:$addTestExecutionsToTestPlan_testExecIssueIds){addedTestExecutions warning}}",
+        "variables": {
+          "addTestExecutionsToTestPlan_issueId": "10022",
+          "addTestExecutionsToTestPlan_testExecIssueIds": [
+            "10031"
+          ]
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": {
+        "addedTestExecutions": [
+          "10031"
+        ]
+      }
+    }
+  },
+  "xray.plan.remove_executions": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "mutation($removeTestExecutionsFromTestPlan_issueId:String!,$removeTestExecutionsFromTestPlan_testExecIssueIds:[String]!){removeTestExecutionsFromTestPlan(issueId:$removeTestExecutionsFromTestPlan_issueId,testExecIssueIds:$removeTestExecutionsFromTestPlan_testExecIssueIds)}",
+        "variables": {
+          "removeTestExecutionsFromTestPlan_issueId": "10022",
+          "removeTestExecutionsFromTestPlan_testExecIssueIds": [
+            "10031"
+          ]
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": "ok"
+    }
+  },
+  "xray.execution.add_tests": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "mutation($addTestsToTestExecution_issueId:String!,$addTestsToTestExecution_testIssueIds:[String]!){addTestsToTestExecution(issueId:$addTestsToTestExecution_issueId,testIssueIds:$addTestsToTestExecution_testIssueIds){addedTests warning}}",
+        "variables": {
+          "addTestsToTestExecution_issueId": "10031",
+          "addTestsToTestExecution_testIssueIds": [
+            "10017"
+          ]
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": {
+        "addedTests": [
+          "10017"
+        ]
+      }
+    }
+  },
+  "xray.execution.remove_tests": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "mutation($removeTestsFromTestExecution_issueId:String!,$removeTestsFromTestExecution_testIssueIds:[String]!){removeTestsFromTestExecution(issueId:$removeTestsFromTestExecution_issueId,testIssueIds:$removeTestsFromTestExecution_testIssueIds)}",
+        "variables": {
+          "removeTestsFromTestExecution_issueId": "10031",
+          "removeTestsFromTestExecution_testIssueIds": [
+            "10017"
+          ]
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": "ok"
+    }
+  },
+  "xray.execution.add_environments": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "mutation($addTestEnvironmentsToTestExecution_issueId:String!,$addTestEnvironmentsToTestExecution_testEnvironments:[String]!){addTestEnvironmentsToTestExecution(issueId:$addTestEnvironmentsToTestExecution_issueId,testEnvironments:$addTestEnvironmentsToTestExecution_testEnvironments){associatedTestEnvironments createdTestEnvironments warning}}",
+        "variables": {
+          "addTestEnvironmentsToTestExecution_issueId": "10031",
+          "addTestEnvironmentsToTestExecution_testEnvironments": [
+            "chrome"
+          ]
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": {
+        "associatedTestEnvironments": [
+          "chrome"
+        ]
+      }
+    }
+  },
+  "xray.execution.remove_environments": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "mutation($removeTestEnvironmentsFromTestExecution_issueId:String!,$removeTestEnvironmentsFromTestExecution_testEnvironments:[String]!){removeTestEnvironmentsFromTestExecution(issueId:$removeTestEnvironmentsFromTestExecution_issueId,testEnvironments:$removeTestEnvironmentsFromTestExecution_testEnvironments)}",
+        "variables": {
+          "removeTestEnvironmentsFromTestExecution_issueId": "10031",
+          "removeTestEnvironmentsFromTestExecution_testEnvironments": [
+            "chrome"
+          ]
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": "ok"
+    }
+  },
+  "xray.precondition.add_tests": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "mutation($addTestsToPrecondition_issueId:String!,$addTestsToPrecondition_testIssueIds:[String]!){addTestsToPrecondition(issueId:$addTestsToPrecondition_issueId,testIssueIds:$addTestsToPrecondition_testIssueIds){addedTests warning}}",
+        "variables": {
+          "addTestsToPrecondition_issueId": "10021",
+          "addTestsToPrecondition_testIssueIds": [
+            "10017"
+          ]
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": {
+        "addedTests": [
+          "10017"
+        ]
+      }
+    }
+  },
+  "xray.precondition.remove_tests": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "mutation($removeTestsFromPrecondition_issueId:String!,$removeTestsFromPrecondition_testIssueIds:[String]!){removeTestsFromPrecondition(issueId:$removeTestsFromPrecondition_issueId,testIssueIds:$removeTestsFromPrecondition_testIssueIds)}",
+        "variables": {
+          "removeTestsFromPrecondition_issueId": "10021",
+          "removeTestsFromPrecondition_testIssueIds": [
+            "10017"
+          ]
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": "ok"
+    }
+  },
+  "xray.project.get": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "query($getProjectSettings_projectIdOrKey:String!){getProjectSettings(projectIdOrKey:$getProjectSettings_projectIdOrKey){projectId testEnvironments testTypeSettings{defaultTestTypeId testTypes{id name kind}} testCoverageSettings{coverableIssueTypeIds issueLinkTypeId issueLinkTypeDirection}}}",
+        "variables": {
+          "getProjectSettings_projectIdOrKey": "QA"
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": {
+        "projectId": "10000",
+        "testCoverageSettings": {
+          "coverableIssueTypeIds": [
+            "10001"
+          ],
+          "issueLinkTypeId": "10002",
+          "issueLinkTypeDirection": "inward"
+        }
+      }
+    }
+  },
+  "xray.status.list": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "query($getStatuses_projectId:String){getStatuses(projectId:$getStatuses_projectId){name final coverageStatus}}",
+        "variables": {
+          "getStatuses_projectId": "10000"
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": [
+        {
+          "name": "PASSED"
+        }
+      ]
+    }
+  },
+  "xray.step_status.list": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "query($getStepStatuses_projectId:String){getStepStatuses(projectId:$getStepStatuses_projectId){name testStatus{name}}}",
+        "variables": {
+          "getStepStatuses_projectId": "10000"
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": [
+        {
+          "name": "PASSED"
+        }
+      ]
+    }
+  },
+  "xray.step.add": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "mutation($addTestStep_issueId:String!,$addTestStep_step:CreateStepInput!){addTestStep(issueId:$addTestStep_issueId,step:$addTestStep_step){id}}",
+        "variables": {
+          "addTestStep_issueId": "10017",
+          "addTestStep_step": {
+            "action": "Checkout"
+          }
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": {
+        "id": "step-1"
+      }
+    }
+  },
+  "xray.step.update": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "mutation($updateTestStep_stepId:String!,$updateTestStep_step:UpdateStepInput!){updateTestStep(stepId:$updateTestStep_stepId,step:$updateTestStep_step){addedAttachments removedAttachments warnings}}",
+        "variables": {
+          "updateTestStep_stepId": "step-1",
+          "updateTestStep_step": {
+            "action": "Open cart"
+          }
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": {
+        "warnings": []
+      }
+    }
+  },
+  "xray.step.remove": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "mutation($removeTestStep_stepId:String!){removeTestStep(stepId:$removeTestStep_stepId)}",
+        "variables": {
+          "removeTestStep_stepId": "step-1"
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": "ok"
+    }
+  },
+  "xray.folder.get": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "query($getFolder_projectId:String!,$getFolder_path:String!){getFolder(projectId:$getFolder_projectId,path:$getFolder_path){name path issuesCount testsCount preconditionsCount folders}}",
+        "variables": {
+          "getFolder_projectId": "10000",
+          "getFolder_path": "/Checkout"
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": {
+        "name": "Checkout",
+        "path": "/Checkout",
+        "testsCount": 1
+      }
+    }
+  },
+  "xray.folder.tests": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "query($getTests_projectId:String!,$getTests_folder:FolderSearchInput,$getTests_limit:Int!,$getTests_start:Int){getTests(projectId:$getTests_projectId,folder:$getTests_folder,limit:$getTests_limit,start:$getTests_start){total start warnings results{issueId jira(fields:[\"key\",\"summary\"]) testType{name} status{name}}}}",
+        "variables": {
+          "getTests_projectId": "10000",
+          "getTests_folder": {
+            "path": "/Checkout",
+            "includeDescendants": false
+          },
+          "getTests_limit": 2,
+          "getTests_start": 0
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": {
+        "start": 0,
+        "total": 1,
+        "results": [
+          {
+            "issueId": "10017",
+            "jira": {
+              "key": "QA-17",
+              "summary": "Checkout",
+              "project": {
+                "key": "QA"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "xray.folder.create": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "mutation($createFolder_projectId:String!,$createFolder_path:String!){createFolder(projectId:$createFolder_projectId,path:$createFolder_path){folder{name path issuesCount testsCount preconditionsCount} warnings}}",
+        "variables": {
+          "createFolder_projectId": "10000",
+          "createFolder_path": "/Checkout"
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": {
+        "folder": {
+          "name": "Checkout",
+          "path": "/Checkout",
+          "testsCount": 1
+        }
+      }
+    }
+  },
+  "xray.folder.rename": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "mutation($renameFolder_projectId:String!,$renameFolder_path:String!,$renameFolder_newName:String!){renameFolder(projectId:$renameFolder_projectId,path:$renameFolder_path,newName:$renameFolder_newName){folder{name path issuesCount testsCount preconditionsCount} warnings}}",
+        "variables": {
+          "renameFolder_projectId": "10000",
+          "renameFolder_path": "/Checkout",
+          "renameFolder_newName": "Review"
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": {
+        "folder": {
+          "name": "Checkout",
+          "path": "/Checkout",
+          "testsCount": 1
+        }
+      }
+    }
+  },
+  "xray.folder.move": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "mutation($moveFolder_projectId:String!,$moveFolder_path:String!,$moveFolder_destinationPath:String!){moveFolder(projectId:$moveFolder_projectId,path:$moveFolder_path,destinationPath:$moveFolder_destinationPath){folder{name path issuesCount testsCount preconditionsCount} warnings}}",
+        "variables": {
+          "moveFolder_projectId": "10000",
+          "moveFolder_path": "/Checkout",
+          "moveFolder_destinationPath": "/Release"
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": {
+        "folder": {
+          "name": "Checkout",
+          "path": "/Checkout",
+          "testsCount": 1
+        }
+      }
+    }
+  },
+  "xray.run.list": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "query($getTestRuns_testIssueIds:[String],$getTestRuns_limit:Int!,$getTestRuns_start:Int){getTestRuns(testIssueIds:$getTestRuns_testIssueIds,limit:$getTestRuns_limit,start:$getTestRuns_start){total start results{id status{name} test{issueId jira(fields:[\"key\",\"summary\"])} testExecution{issueId jira(fields:[\"key\",\"summary\"])}}}}",
+        "variables": {
+          "getTestRuns_testIssueIds": [
+            "10017"
+          ],
+          "getTestRuns_limit": 2,
+          "getTestRuns_start": 0
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": {
+        "start": 0,
+        "total": 1,
+        "results": [
+          {
+            "id": "run-17",
+            "status": {
+              "name": "PASSED"
+            },
+            "test": {
+              "issueId": "10017",
+              "jira": {
+                "key": "QA-17",
+                "summary": "Checkout",
+                "project": {
+                  "key": "QA"
+                }
+              }
+            },
+            "testExecution": {
+              "issueId": "10031",
+              "jira": {
+                "key": "QA-31",
+                "summary": "Checkout",
+                "project": {
+                  "key": "QA"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "xray.run.get": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "query($getTestRunById_id:String!){getTestRunById(id:$getTestRunById_id){id status{name} test{issueId jira(fields:[\"key\",\"summary\"])} testExecution{issueId jira(fields:[\"key\",\"summary\"])} comment startedOn finishedOn assigneeId executedById defects evidence{id filename size} steps{id status{name} action data result actualResult comment defects evidence{id filename}} examples{id status{name}} gherkin unstructured}}",
+        "variables": {
+          "getTestRunById_id": "run-17"
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": {
+        "id": "run-17",
+        "status": {
+          "name": "PASSED"
+        },
+        "test": {
+          "issueId": "10017",
+          "jira": {
+            "key": "QA-17",
+            "summary": "Checkout",
+            "project": {
+              "key": "QA"
+            }
+          }
+        },
+        "testExecution": {
+          "issueId": "10031",
+          "jira": {
+            "key": "QA-31",
+            "summary": "Checkout",
+            "project": {
+              "key": "QA"
+            }
+          }
+        },
+        "steps": [
+          {
+            "id": "step-1",
+            "actualResult": "Cart visible"
+          }
+        ]
+      }
+    }
+  },
+  "xray.run.set_status": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "mutation($updateTestRunStatus_id:String!,$updateTestRunStatus_status:String!){updateTestRunStatus(id:$updateTestRunStatus_id,status:$updateTestRunStatus_status)}",
+        "variables": {
+          "updateTestRunStatus_id": "run-17",
+          "updateTestRunStatus_status": "PASSED"
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": "PASSED"
+    }
+  },
+  "xray.run.set_comment": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "mutation($updateTestRunComment_id:String!,$updateTestRunComment_comment:String!){updateTestRunComment(id:$updateTestRunComment_id,comment:$updateTestRunComment_comment)}",
+        "variables": {
+          "updateTestRunComment_id": "run-17",
+          "updateTestRunComment_comment": "Reviewed"
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": "Reviewed"
+    }
+  },
+  "xray.run.record_step": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "mutation($updateTestRunStep_testRunId:String!,$updateTestRunStep_stepId:String!,$updateTestRunStep_updateData:UpdateTestRunStepInput!){updateTestRunStep(testRunId:$updateTestRunStep_testRunId,stepId:$updateTestRunStep_stepId,updateData:$updateTestRunStep_updateData){warnings}}",
+        "variables": {
+          "updateTestRunStep_testRunId": "run-17",
+          "updateTestRunStep_stepId": "step-1",
+          "updateTestRunStep_updateData": {
+            "status": "PASSED",
+            "actualResult": "Cart visible"
+          }
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": {
+        "warnings": []
+      }
+    }
+  },
+  "xray.run.add_defects": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "mutation($addDefectsToTestRun_id:String!,$addDefectsToTestRun_issues:[String]!){addDefectsToTestRun(id:$addDefectsToTestRun_id,issues:$addDefectsToTestRun_issues){addedDefects warnings}}",
+        "variables": {
+          "addDefectsToTestRun_id": "run-17",
+          "addDefectsToTestRun_issues": [
+            "QA-34"
+          ]
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": {
+        "addedDefects": [
+          "QA-34"
+        ]
+      }
+    }
+  },
+  "xray.run.remove_defects": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "mutation($removeDefectsFromTestRun_id:String!,$removeDefectsFromTestRun_issues:[String]!){removeDefectsFromTestRun(id:$removeDefectsFromTestRun_id,issues:$removeDefectsFromTestRun_issues)}",
+        "variables": {
+          "removeDefectsFromTestRun_id": "run-17",
+          "removeDefectsFromTestRun_issues": [
+            "QA-34"
+          ]
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": "ok"
+    }
+  },
+  "xray.run.add_evidence": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "mutation($addEvidenceToTestRun_id:String!,$addEvidenceToTestRun_evidence:[AttachmentDataInput]!){addEvidenceToTestRun(id:$addEvidenceToTestRun_id,evidence:$addEvidenceToTestRun_evidence){addedEvidence warnings}}",
+        "variables": {
+          "addEvidenceToTestRun_id": "run-17",
+          "addEvidenceToTestRun_evidence": [
+            {
+              "data": "Y2FydA==",
+              "filename": "cart.txt",
+              "mimeType": "text/plain"
+            }
+          ]
+        }
+      }
+    },
+    "projectionCommune": {
+      "result": {
+        "addedEvidence": [
+          "evidence-1"
+        ]
+      }
+    }
+  },
+  "xray.coverage.get": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/graphql",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "query": "query Coverage($test:String!,$requirement:String!,$plan:String!,$version:String!,$env:String!){getTest(issueId:$test){issueId jira(fields:[\"key\",\"summary\",\"project\"]) status(version:$version,environment:$env,testPlan:$plan){name}} getCoverableIssue(issueId:$requirement){issueId jira(fields:[\"key\",\"summary\",\"project\"]) status(version:$version,environment:$env,testPlan:$plan,isFinal:true){name}}}",
+        "variables": {
+          "test": "10017",
+          "requirement": "10034",
+          "plan": "10022",
+          "version": "1.0",
+          "env": "chrome"
+        }
+      }
+    },
+    "projectionCommune": {
+      "test": {
+        "issueId": "10017",
+        "jira": {
+          "key": "QA-17",
+          "summary": "Checkout",
+          "project": {
+            "key": "QA"
+          }
+        },
+        "status": {
+          "name": "PASSED"
+        }
+      },
+      "requirement": {
+        "issueId": "10034",
+        "jira": {
+          "key": "QA-34",
+          "summary": "Checkout",
+          "project": {
+            "key": "QA"
+          }
+        },
+        "status": {
+          "name": "COVERED"
+        }
+      }
+    }
+  },
+  "xray.results.import_xray": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/import/execution",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "testExecutionKey": "QA-31",
+        "tests": [
+          {
+            "testKey": "QA-17",
+            "status": "PASSED"
+          }
+        ]
+      }
+    },
+    "projectionCommune": {
+      "key": "QA-31",
+      "id": "10031"
+    }
+  },
+  "xray.results.import_xray_create": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/import/execution",
+      "query": {},
+      "media": "application/json",
+      "body": {
+        "testExecutionKey": "QA-31",
+        "tests": [
+          {
+            "testInfo": {
+              "projectKey": "QA",
+              "summary": "Checkout",
+              "type": "Manual"
+            },
+            "status": "PASSED"
+          }
+        ]
+      }
+    },
+    "projectionCommune": {
+      "key": "QA-31",
+      "id": "10031"
+    }
+  },
+  "xray.results.import_cucumber": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/import/execution/cucumber",
+      "query": {},
+      "media": "application/json",
+      "body": [
+        {
+          "name": "Checkout",
+          "tags": [
+            {
+              "name": "@TESTEXEC_QA-31"
+            }
+          ],
+          "elements": [
+            {
+              "name": "Cart",
+              "tags": [
+                {
+                  "name": "@TEST_QA-17"
+                }
+              ],
+              "steps": [
+                {
+                  "keyword": "Then",
+                  "name": "Cart visible",
+                  "result": {
+                    "status": "passed"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "projectionCommune": {
+      "testExecIssue": {
+        "key": "QA-31",
+        "id": "10031"
+      }
+    }
+  },
+  "xray.results.import_behave": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/import/execution/behave",
+      "query": {},
+      "media": "application/json",
+      "body": [
+        {
+          "name": "Checkout",
+          "tags": [
+            "TESTEXEC_QA-31"
+          ],
+          "elements": [
+            {
+              "name": "Cart",
+              "tags": [
+                "TEST_QA-17"
+              ],
+              "steps": [
+                {
+                  "keyword": "Then",
+                  "name": "Cart visible",
+                  "result": {
+                    "status": "passed"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "projectionCommune": {
+      "testExecIssue": {
+        "key": "QA-31",
+        "id": "10031"
+      }
+    }
+  },
+  "xray.tests.bulk_import": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/import/test/bulk",
+      "query": {},
+      "media": "application/json",
+      "body": [
+        {
+          "testtype": "Manual",
+          "fields": {
+            "summary": "Cart",
+            "project": {
+              "key": "QA"
+            }
+          }
+        }
+      ]
+    },
+    "projectionCommune": {
+      "jobId": "job-1"
+    }
+  },
+  "xray.import_job.get": {
+    "requete": {
+      "method": "GET",
+      "path": "/api/v2/import/test/bulk/job-1/status",
+      "query": {},
+      "media": null
+    },
+    "projectionCommune": {
+      "status": "successful",
+      "issues": [
+        {
+          "key": "QA-17"
+        }
+      ]
+    }
+  },
+  "xray.results.import_junit": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/import/execution/junit",
+      "query": {
+        "projectKey": [
+          "QA"
+        ],
+        "testExecKey": [
+          "QA-31"
+        ]
+      },
+      "media": "text/xml",
+      "sha256Corps": "d79260c5ca71e4b4b45ec6938a33ce1dc176e920731ad91cbb005e48c8d58435"
+    },
+    "projectionHistorique": {
+      "key": "QA-31",
+      "id": "10031"
+    }
+  },
+  "xray.results.import_nunit": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/import/execution/nunit",
+      "query": {
+        "projectKey": [
+          "QA"
+        ],
+        "testExecKey": [
+          "QA-31"
+        ]
+      },
+      "media": "text/xml",
+      "sha256Corps": "5ba72c4629fd0f149e2e7752fe9ff04d6b9d41c05ef92b807c47364ff1521f9e"
+    },
+    "projectionHistorique": {
+      "key": "QA-31",
+      "id": "10031"
+    }
+  },
+  "xray.results.import_xunit": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/import/execution/xunit",
+      "query": {
+        "projectKey": [
+          "QA"
+        ],
+        "testExecKey": [
+          "QA-31"
+        ]
+      },
+      "media": "text/xml",
+      "sha256Corps": "a4d8a547619be3c01b105505b76d585c25c1b59edbad7645c84dbc1e467d304e"
+    },
+    "projectionHistorique": {
+      "key": "QA-31",
+      "id": "10031"
+    }
+  },
+  "xray.results.import_testng": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/import/execution/testng",
+      "query": {
+        "projectKey": [
+          "QA"
+        ],
+        "testExecKey": [
+          "QA-31"
+        ]
+      },
+      "media": "text/xml",
+      "sha256Corps": "5854d57c5dd5920a135fbd9ddc6b850c3a2dd83e581c0266e1dc90e1f0f62f64"
+    },
+    "projectionHistorique": {
+      "key": "QA-31",
+      "id": "10031"
+    }
+  },
+  "xray.results.import_robot": {
+    "requete": {
+      "method": "POST",
+      "path": "/api/v2/import/execution/robot",
+      "query": {
+        "projectKey": [
+          "QA"
+        ],
+        "testExecKey": [
+          "QA-31"
+        ]
+      },
+      "media": "text/xml",
+      "sha256Corps": "22f691655e272a05475ba52e8b8ef3449356f1032ddbbd3d8c0ec107da03c46a"
+    },
+    "projectionHistorique": {
+      "key": "QA-31",
+      "id": "10031"
+    }
+  },
+  "xray.features.export": {
+    "requete": {
+      "method": "GET",
+      "path": "/api/v2/export/cucumber",
+      "query": {
+        "keys": [
+          "QA-17;QA-18"
+        ]
+      },
+      "media": null
+    },
+    "sha256ZIP": "6d4f5c53e30aaec322eec22bc15cf78e8787ced8ef4abe66dd4909b73d5416ab"
+  }
+}
