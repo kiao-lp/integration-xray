@@ -282,10 +282,11 @@ def protocol_tests(binary,temp,witness,all_cases,rev):
         calls=len(witness.requests)
         check(invoke(sock,c,shell=True)[1].get("status")==502 and len(witness.requests)==calls,"expired exchange reached business service")
         witness.mode="normal"
-        witness.lifetime=1
+        # JWT exp has whole-second precision. Allow the first request to finish under load.
+        witness.lifetime=5
         assert_ok(sock,c)
         n=witness.exchanges
-        time.sleep(1.1)
+        time.sleep(5.1)
         witness.lifetime=3600
         assert_ok(sock,c)
         check(witness.exchanges==n+1,"no renewal after expiration")

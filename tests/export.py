@@ -92,7 +92,7 @@ def run(binary):
             return {"revision":{k:receipt[k] for k in ("integration","commit","contractSha256","manifestSha256")},
                     "operations":[c["id"] for c in cases],"sha256ZIP":digest,"octets":len(z.getvalue()),
                     "membres":["cart.feature"],"appelsParClientEtSelecteur":1,
-                    "controles":["octets-et-feature-identiques-a-l-historique","curl-et-client-installe",
+                    "controles":["octets-et-feature-identiques-a-l-historique","curl-et-client-du-paquet",
                                 "destination-existante-preservee","projet-etranger-refuse","empreinte-differente-aucun-fichier"],
                     "echangesTLS":service.exchanges}
         finally:
