@@ -13,6 +13,7 @@
     "contracts/execution.remove_environments.json",
     "contracts/execution.remove_tests.json",
     "contracts/execution.search.json",
+    "contracts/export-filter.json",
     "contracts/folder.create.json",
     "contracts/folder.get.json",
     "contracts/folder.move.json",
@@ -474,6 +475,44 @@
             "result": "/data/getTestExecutions"
           }
         }
+      }
+    },
+    "xray.features.export": {
+      "contract": "openapi.json",
+      "resourceSchema": "openapi.json#/components/schemas/FeaturesExportResource",
+      "bindings": {
+        "query.keys": {
+          "fromResource": "/keys"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "artifact": {
+        "mediaType": "application/octet-stream",
+        "maxBytes": 1048576,
+        "sha256FromResource": "/sha256"
+      }
+    },
+    "xray.features.export_filter": {
+      "contract": "contracts/export-filter.json",
+      "resourceSchema": "contracts/export-filter.json#/components/schemas/FeaturesExportFilterResource",
+      "bindings": {
+        "query.filter": {
+          "fromResource": "/filter"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "artifact": {
+        "mediaType": "application/octet-stream",
+        "maxBytes": 1048576,
+        "sha256FromResource": "/sha256"
       }
     },
     "xray.folder.create": {

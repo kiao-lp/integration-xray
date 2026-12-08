@@ -12,6 +12,7 @@ python3 scripts/client.py list
 python3 scripts/client.py test.get --input examples/test-get.json
 python3 scripts/client.py results.import_xray --validate-only --report examples/results.json
 python3 scripts/client.py results.import_xray --input examples/import.json --report examples/results.json
+python3 scripts/client.py features.export --input examples/export.json --output checkout.zip
 ```
 
 Retrouver la correspondance avec la commande historique et les opérations disponibles dans [l’inventaire](inventory.json). Pour les formes précises, ouvrir le contrat indiqué dans [le catalogue des appels](operations.json). Les documents GraphQL, sélections et filtres de projet sont fixés par le contrat. Les variables publiques sont bornées et les valeurs autorisées dépendent du profil. Les pages GraphQL utilisent `start` et `limit`. Avancer de la longueur de `results` tant que le total le justifie.

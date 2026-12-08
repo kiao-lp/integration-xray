@@ -58,7 +58,21 @@
     "contract": "openapi.json",
     "method": "GET",
     "path": "/api/v2/export/cucumber",
-    "requires": "zip-response"
+    "artifact": {
+      "mediaType": "application/octet-stream",
+      "maxBytes": 1048576,
+      "sha256FromResource": "/sha256"
+    }
+  },
+  "xray.features.export_filter": {
+    "contract": "contracts/export-filter.json",
+    "method": "GET",
+    "path": "/api/v2/export/cucumber",
+    "artifact": {
+      "mediaType": "application/octet-stream",
+      "maxBytes": 1048576,
+      "sha256FromResource": "/sha256"
+    }
   },
   "xray.folder.create": {
     "contract": "contracts/folder.create.json",

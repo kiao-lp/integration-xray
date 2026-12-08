@@ -1,0 +1,91 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Xray Cloud",
+    "version": "0.2.0"
+  },
+  "servers": [
+    {
+      "url": "https://eu.xray.cloud.getxray.app"
+    }
+  ],
+  "security": [
+    {
+      "xrayBearer": []
+    }
+  ],
+  "paths": {
+    "/api/v2/export/cucumber": {
+      "get": {
+        "operationId": "xray.features.export_filter",
+        "responses": {
+          "200": {
+            "description": "Provider success",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "filter",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "10500"
+              ]
+            },
+            "required": true
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "xrayBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "FeaturesExportFilterResource": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "const": "QA"
+          },
+          "filter": {
+            "type": "string",
+            "enum": [
+              "10500"
+            ]
+          },
+          "sha256": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "project",
+          "filter",
+          "sha256"
+        ]
+      },
+      "FeaturesExportFilterPublic": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  }
+}

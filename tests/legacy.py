@@ -145,6 +145,9 @@ def capture(source):
         record,_=replay(["export-cucumber",str(archive),"--keys","QA-17","QA-18"],buf.getvalue())
         assert archive.read_bytes()==buf.getvalue()
         evidence["xray.features.export"]={"requete":record,"sha256ZIP":hashlib.sha256(archive.read_bytes()).hexdigest()}
+        target=root/"filtered.zip"
+        record,_=replay(["export-cucumber",str(target),"--filter","10500"],buf.getvalue())
+        evidence["xray.features.export_filter"]={"requete":record,"sha256ZIP":hashlib.sha256(target.read_bytes()).hexdigest()}
     return evidence
 
 

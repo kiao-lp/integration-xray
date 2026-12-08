@@ -16,7 +16,7 @@ for mapping in issue_map.values():
 regions = {r: ("" if r == "global" else r + ".") + "xray.cloud.getxray.app" for r in ("global", "us", "eu", "au")}
 region = cfg["region"]
 package = Package("xray", "xrayBearer", {"type": "http", "scheme": "bearer"},
-                  "https://" + regions[region], {"project": fixed(project)}, "0.1.0")
+                  "https://" + regions[region], {"project": fixed(project)}, "0.2.0")
 project_id = fixed(cfg["projectId"])
 number = string(19, r"^[1-9][0-9]{0,18}$")
 key = string(48, "^" + project + r"-[1-9][0-9]{0,12}$")

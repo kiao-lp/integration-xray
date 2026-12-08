@@ -23,14 +23,15 @@ Le worker poste le couple `client_id` et `client_secret` en JSON. Il utilise le 
 
 Dans `httpGrants`, inscrire le reçu entier, l’opération, la ressource exacte et le nom de connexion. Chaque liaison `fromParameters` doit avoir ses valeurs autorisées dans `parameterValues`, par pointeur. Pour un rapport, un tableau de cibles ou une pièce de preuve, l’autorisation porte sur la valeur complète. La taille totale de l’appel est limitée à 64 Kio. Le schéma d’import courant exige des clés de test déjà admises. La variante `xray.results.import_xray_create` a son propre droit et impose `allowCreateTests=true`.
 
-L’import Xray JSON, les deux formats BDD, l’import de définitions et la lecture du job fonctionnent sur M3. Chaque scénario BDD doit porter un tag de test du projet et sa feature un tag d’exécution accordé. Les définitions en lot ont leurs propres droits de création. Un nouveau job doit être accordé avant consultation. L’inventaire OpenAPI porte également les cinq imports XML et l’export ZIP. Leur activation exige un transport des octets d’origine dans le worker. La validation locale XML vérifie l’encodage, la racine du format et les clés Jira, sans appel réseau. Le catalogue expose cette disponibilité pour chaque opération.
+L’import Xray JSON, les deux formats BDD, l’import de définitions et la lecture du job fonctionnent sur M3. Chaque scénario BDD doit porter un tag de test du projet et sa feature un tag d’exécution accordé. Les définitions en lot ont leurs propres droits de création. Un nouveau job doit être accordé avant consultation. L’export de features utilise la révision M3 `artefacts-1` du worker au commit `2f4f496b09bac4d7560d6c7ae3c8baab2171dc2d`. Le droit fixe la liste de clés ou le filtre Jira contrôlé, le projet et le SHA-256 attendu du ZIP. Le worker vérifie les octets sur au plus 1 Mio avant restitution. Utiliser une destination locale neuve. Un ZIP généré dont l’empreinte est inconnue demande une autre politique. Les cinq formats XML figurent dans OpenAPI. Leur envoi exige un transport XML dans le worker. La validation locale vérifie l’encodage, la racine du format et les clés Jira, sans appel réseau. Le catalogue expose cette disponibilité pour chaque opération.
 
-Pour reproduire la qualification, placer le dépôt du worker et ses deux modules Go voisins au commit M3. Utiliser Python 3, Go, OpenSSL et curl. Les tests redirigent uniquement le transport du worker de recette vers leur témoin TLS local. Les noms d’hôtes et les origines approuvées restent vérifiés. Le comparatif historique peut être régénéré depuis le checkout de `skill-xray` au commit `811d599336da9b2491ffb5e109b465735c7e6248`.
+Pour reproduire la qualification, placer le dépôt du worker et ses deux modules Go voisins au commit de la révision artefacts-1. Utiliser Python 3, Go, OpenSSL et curl. Les tests redirigent uniquement le transport du worker de recette vers leur témoin TLS local. Les noms d’hôtes et les origines approuvées restent vérifiés. Le comparatif historique peut être régénéré depuis le checkout de `skill-xray` au commit `811d599336da9b2491ffb5e109b465735c7e6248`.
 
 ```sh
 python3 -m unittest discover -s tests
 sh tests/build-session.sh "$worker_source" "$tmp/session"
 python3 tests/qualify.py --session "$tmp/session" --out "$tmp/xray.json"
+python3 tests/export.py --session "$tmp/session" --out "$tmp/export.json"
 python3 tests/legacy.py "$legacy_xray" "$tmp/legacy.json"
 cmp tests/legacy-wire.json "$tmp/legacy.json"
 ```
@@ -40,3 +41,5 @@ Les captures et les données de recette sont synthétiques. [Schéma GraphQL Xra
 La qualification APM se rejoue par `sh tests/verify-apm.sh` avec APM 0.39.1. Le script exécute le client dans les projections Codex et Claude du même consommateur vierge.
 
 Avec `graphql-core` installé dans un environnement de test, `python3 tests/check_graphql.py` vérifie les 70 sélections et leurs arguments contre les signatures publiées par Xray, conservées dans `tests/xray-schema.graphql`.
+
+Le candidat 0.1.0 au commit `aff302311c9cc2dde8c14ca1366eb4910a56ad80` s’importe sur M3 initial. Le candidat 0.2.0 ajoute les deux sélecteurs d’archive et conserve le même échange Xray.

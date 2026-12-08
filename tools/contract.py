@@ -71,7 +71,7 @@ class Package:
     def operation(self, name, method, path, *, file="openapi.json", resources=None, params=(),
                   body=None, bindings=None, response=None, public=None, select=None,
                   equals=(), rows=(), page=False, status=200, request_media="application/json",
-                  response_media="application/json", pending=None, extra_responses=None):
+                  response_media="application/json", pending=None, extra_responses=None, artifact=None):
         full = self.service + "." + name
         title = "".join(x.title() for x in name.replace("_", ".").split("."))
         if file not in self.docs:
@@ -114,6 +114,10 @@ class Package:
                  "bindings": pbindings, "authentication": {"connectionType": self.service,
                    "scheme": self.scheme, "exchange": "xray" if self.service == "xray" else "graph"},
                  "response": {str(status): projection}}
+        if artifact:
+            entry.pop("response")
+            entry["artifact"] = artifact
+            self.index[full]["artifact"] = artifact
         if page:
             entry["pagination"] = {"next": "/@odata.nextLink", "query": "$skiptoken", "items": "items", "maxPages": 4}
         self.policy[full] = entry

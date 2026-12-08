@@ -73,6 +73,11 @@ def add_imports(pkg, scope):
         select={"status":"/status","progressValue":"/progressValue","issues":"/result/issues"})
     keys_expr = "(?:" + "|".join(keys["test"]) + ")"
     query_keys = string(256,"^" + keys_expr + "(?:;" + keys_expr + "){0,15}$")
-    pkg.operation("features.export","GET","/api/v2/export/cucumber",resources={"keys":query_keys},
-        params=[("query","keys",query_keys,resource("keys"),True)],response={"type":"string","format":"binary"},
-        response_media="application/octet-stream",pending="zip-response")
+    digest = string(64,r"^[0-9a-f]{64}$")
+    artifact = {"mediaType":"application/octet-stream","maxBytes":1048576,"sha256FromResource":"/sha256"}
+    for name,field,selector in [("features.export","keys",query_keys),
+                                ("features.export_filter","filter",choice(scope["filters"]))]:
+        pkg.operation(name,"GET","/api/v2/export/cucumber",resources={field:selector,"sha256":digest},
+            file="openapi.json" if field=="keys" else "contracts/export-filter.json",
+            params=[("query",field,selector,resource(field),True)],response={"type":"string","format":"binary"},
+            response_media=artifact["mediaType"],artifact=artifact)

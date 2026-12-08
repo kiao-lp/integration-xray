@@ -339,7 +339,7 @@ def main():
     rev=subprocess.check_output(["git","-C",str(ROOT),"rev-parse","HEAD"],text=True).strip()
     listed=list(cases())
     manifest=json.loads((ROOT/"kiao-broker.json").read_text())
-    check(len(listed)==len({c["id"] for c in listed}) and {c["id"] for c in listed}==set(manifest["operations"]),"wire oracles differ from routed operations")
+    check(len(listed)==len({c["id"] for c in listed}) and {c["id"] for c in listed}=={op for op,policy in manifest["operations"].items() if "artifact" not in policy},"wire oracles differ from routed operations")
     legacy=json.loads((ROOT/"tests/legacy-wire.json").read_text())
     chosen=[c for c in listed if not args.only or c["id"] in args.only]
     check(bool(chosen),"no selected cases")

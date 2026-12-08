@@ -2296,5 +2296,18 @@
       "media": null
     },
     "sha256ZIP": "6d4f5c53e30aaec322eec22bc15cf78e8787ced8ef4abe66dd4909b73d5416ab"
+  },
+  "xray.features.export_filter": {
+    "requete": {
+      "method": "GET",
+      "path": "/api/v2/export/cucumber",
+      "query": {
+        "filter": [
+          "10500"
+        ]
+      },
+      "media": null
+    },
+    "sha256ZIP": "6d4f5c53e30aaec322eec22bc15cf78e8787ced8ef4abe66dd4909b73d5416ab"
   }
 }

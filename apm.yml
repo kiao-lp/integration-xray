@@ -1,4 +1,4 @@
 name: courtier-xray
-version: 0.1.0
+version: 0.2.0
 description: Opérations xray approuvées sur le canal HTTP privé de KIAO
 targets: [codex, claude]

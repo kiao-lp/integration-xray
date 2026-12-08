@@ -2,7 +2,7 @@
   "openapi": "3.1.1",
   "info": {
     "title": "Xray Cloud",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "servers": [
     {
@@ -2082,12 +2082,19 @@
             "minLength": 1,
             "maxLength": 256,
             "pattern": "^(?:QA-17|QA-18)(?:;(?:QA-17|QA-18)){0,15}$"
+          },
+          "sha256": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[0-9a-f]{64}$"
           }
         },
         "additionalProperties": false,
         "required": [
           "project",
-          "keys"
+          "keys",
+          "sha256"
         ]
       },
       "FeaturesExportPublic": {
