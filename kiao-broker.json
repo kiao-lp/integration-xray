@@ -74,6 +74,7 @@
     "contracts/test.set_folder.json",
     "contracts/test.set_gherkin.json",
     "contracts/test.set_type.json",
+    "contracts/verify-report.json",
     "openapi.json"
   ],
   "operations": {
@@ -1529,6 +1530,196 @@
         }
       }
     },
+    "xray.results.import_junit": {
+      "contract": "openapi.json",
+      "resourceSchema": "openapi.json#/components/schemas/ResultsImportJunitResource",
+      "bindings": {
+        "query.projectKey": {
+          "fromResource": "/scope/project"
+        },
+        "query.testExecKey": {
+          "fromResource": "/scope/execution"
+        },
+        "query.testPlanKey": {
+          "fromResource": "/scope/plan"
+        },
+        "query.testEnvironments": {
+          "fromParameters": "/environment"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "openapi.json#/components/schemas/ResultsImportJunitPublic",
+          "select": {
+            "key": "/key",
+            "id": "/id",
+            "testExecIssue": "/testExecIssue"
+          }
+        }
+      },
+      "requestBody": {
+        "mediaType": "text/xml",
+        "maxBytes": 32768,
+        "base64urlFromParameters": "/payload",
+        "sha256FromResource": "/sha256",
+        "xmlRoots": [
+          "testsuite",
+          "testsuites"
+        ],
+        "xmlReport": {
+          "format": "junit",
+          "scopeFromResource": "/scope",
+          "lookupOperation": "xray.verifyReportIssue"
+        }
+      }
+    },
+    "xray.results.import_nunit": {
+      "contract": "openapi.json",
+      "resourceSchema": "openapi.json#/components/schemas/ResultsImportNunitResource",
+      "bindings": {
+        "query.projectKey": {
+          "fromResource": "/scope/project"
+        },
+        "query.testExecKey": {
+          "fromResource": "/scope/execution"
+        },
+        "query.testPlanKey": {
+          "fromResource": "/scope/plan"
+        },
+        "query.testEnvironments": {
+          "fromParameters": "/environment"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "openapi.json#/components/schemas/ResultsImportNunitPublic",
+          "select": {
+            "key": "/key",
+            "id": "/id",
+            "testExecIssue": "/testExecIssue"
+          }
+        }
+      },
+      "requestBody": {
+        "mediaType": "text/xml",
+        "maxBytes": 32768,
+        "base64urlFromParameters": "/payload",
+        "sha256FromResource": "/sha256",
+        "xmlRoots": [
+          "test-run",
+          "test-results"
+        ],
+        "xmlReport": {
+          "format": "nunit",
+          "scopeFromResource": "/scope",
+          "lookupOperation": "xray.verifyReportIssue"
+        }
+      }
+    },
+    "xray.results.import_robot": {
+      "contract": "openapi.json",
+      "resourceSchema": "openapi.json#/components/schemas/ResultsImportRobotResource",
+      "bindings": {
+        "query.projectKey": {
+          "fromResource": "/scope/project"
+        },
+        "query.testExecKey": {
+          "fromResource": "/scope/execution"
+        },
+        "query.testPlanKey": {
+          "fromResource": "/scope/plan"
+        },
+        "query.testEnvironments": {
+          "fromParameters": "/environment"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "openapi.json#/components/schemas/ResultsImportRobotPublic",
+          "select": {
+            "key": "/key",
+            "id": "/id",
+            "testExecIssue": "/testExecIssue"
+          }
+        }
+      },
+      "requestBody": {
+        "mediaType": "text/xml",
+        "maxBytes": 32768,
+        "base64urlFromParameters": "/payload",
+        "sha256FromResource": "/sha256",
+        "xmlRoots": [
+          "robot"
+        ],
+        "xmlReport": {
+          "format": "robot",
+          "scopeFromResource": "/scope",
+          "lookupOperation": "xray.verifyReportIssue"
+        }
+      }
+    },
+    "xray.results.import_testng": {
+      "contract": "openapi.json",
+      "resourceSchema": "openapi.json#/components/schemas/ResultsImportTestngResource",
+      "bindings": {
+        "query.projectKey": {
+          "fromResource": "/scope/project"
+        },
+        "query.testExecKey": {
+          "fromResource": "/scope/execution"
+        },
+        "query.testPlanKey": {
+          "fromResource": "/scope/plan"
+        },
+        "query.testEnvironments": {
+          "fromParameters": "/environment"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "openapi.json#/components/schemas/ResultsImportTestngPublic",
+          "select": {
+            "key": "/key",
+            "id": "/id",
+            "testExecIssue": "/testExecIssue"
+          }
+        }
+      },
+      "requestBody": {
+        "mediaType": "text/xml",
+        "maxBytes": 32768,
+        "base64urlFromParameters": "/payload",
+        "sha256FromResource": "/sha256",
+        "xmlRoots": [
+          "testng-results"
+        ],
+        "xmlReport": {
+          "format": "testng",
+          "scopeFromResource": "/scope",
+          "lookupOperation": "xray.verifyReportIssue"
+        }
+      }
+    },
     "xray.results.import_xray": {
       "contract": "openapi.json",
       "resourceSchema": "openapi.json#/components/schemas/ResultsImportXrayResource",
@@ -1574,6 +1765,54 @@
             "id": "/id",
             "testExecIssue": "/testExecIssue"
           }
+        }
+      }
+    },
+    "xray.results.import_xunit": {
+      "contract": "openapi.json",
+      "resourceSchema": "openapi.json#/components/schemas/ResultsImportXunitResource",
+      "bindings": {
+        "query.projectKey": {
+          "fromResource": "/scope/project"
+        },
+        "query.testExecKey": {
+          "fromResource": "/scope/execution"
+        },
+        "query.testPlanKey": {
+          "fromResource": "/scope/plan"
+        },
+        "query.testEnvironments": {
+          "fromParameters": "/environment"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "openapi.json#/components/schemas/ResultsImportXunitPublic",
+          "select": {
+            "key": "/key",
+            "id": "/id",
+            "testExecIssue": "/testExecIssue"
+          }
+        }
+      },
+      "requestBody": {
+        "mediaType": "text/xml",
+        "maxBytes": 32768,
+        "base64urlFromParameters": "/payload",
+        "sha256FromResource": "/sha256",
+        "xmlRoots": [
+          "assembly",
+          "assemblies"
+        ],
+        "xmlReport": {
+          "format": "xunit",
+          "scopeFromResource": "/scope",
+          "lookupOperation": "xray.verifyReportIssue"
         }
       }
     },
@@ -2713,6 +2952,37 @@
           "publicSchema": "openapi.json#/components/schemas/TestsBulkImportPublic",
           "select": {
             "jobId": "/jobId"
+          }
+        }
+      }
+    },
+    "xray.verifyReportIssue": {
+      "contract": "contracts/verify-report.json",
+      "resourceSchema": "contracts/verify-report.json#/components/schemas/VerifyreportissueResource",
+      "bindings": {
+        "body#/operationName": {
+          "const": "VerifyReportIssue"
+        },
+        "body#/query": {
+          "const": "query VerifyReportIssue($jql: String!) {\n  getTests(jql: $jql, limit: 1) { total results { jira(fields: [\"key\", \"project\"]) } }\n  getTestExecutions(jql: $jql, limit: 1) { total results { jira(fields: [\"key\", \"project\"]) } }\n  getTestPlans(jql: $jql, limit: 1) { total results { jira(fields: [\"key\", \"project\"]) } }\n}\n"
+        },
+        "body#/variables/jql": {
+          "fromResource": "/jql"
+        }
+      },
+      "authentication": {
+        "connectionType": "xray",
+        "scheme": "xrayBearer",
+        "exchange": "xray"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "contracts/verify-report.json#/components/schemas/VerifyreportissuePublic",
+          "select": {
+            "tests": "/data/getTests",
+            "executions": "/data/getTestExecutions",
+            "plans": "/data/getTestPlans",
+            "errors": "/errors"
           }
         }
       }

@@ -130,10 +130,9 @@ def capture(source):
             elif "body" in record:
                 assert record["body"]==case["body"]
             evidence[case["id"]]={"requete":record,"projectionCommune":check}
-        roots={"junit":"testsuite","nunit":"test-run","xunit":"assemblies","testng":"testng-results","robot":"robot"}
-        for fmt,tag in roots.items():
-            xml=("<"+tag+' name="QA-17"/>').encode()
-            record,out=replay(["import-results",fmt,write(root,fmt,xml),"--project","QA","--execution","QA-31"],
+        for fmt in ("junit", "nunit", "xunit", "testng", "robot"):
+            xml = (Path(__file__).resolve().parents[1] / "examples" / (fmt + ".xml")).read_bytes()
+            record,out=replay(["import-results",fmt,write(root,fmt,xml),"--project","QA","--execution","QA-31","--plan","QA-22"],
                               {"id":"10031","key":"QA-31"})
             assert record["sha256Corps"]==hashlib.sha256(xml).hexdigest() and record["media"]=="text/xml"
             evidence["xray.results.import_"+fmt]={"requete":record,"projectionHistorique":out}

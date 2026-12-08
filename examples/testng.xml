@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results><suite name="Suite"><test name="Tests"><class name="Spec"><test-method name="check" status="PASS"><attributes><attribute name="test"><![CDATA[QA-17]]></attribute></attributes></test-method></class></test></suite></testng-results>

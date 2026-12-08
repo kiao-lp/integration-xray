@@ -1,0 +1,5 @@
+query VerifyReportIssue($jql: String!) {
+  getTests(jql: $jql, limit: 1) { total results { jira(fields: ["key", "project"]) } }
+  getTestExecutions(jql: $jql, limit: 1) { total results { jira(fields: ["key", "project"]) } }
+  getTestPlans(jql: $jql, limit: 1) { total results { jira(fields: ["key", "project"]) } }
+}

@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<test-run><test-suite name="Suite"><test-case classname="Spec" methodname="check" name="check" result="Passed"><properties><property name="Test" value="QA-17"/></properties></test-case></test-suite></test-run>

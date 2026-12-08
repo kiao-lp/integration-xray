@@ -2,7 +2,7 @@
   "openapi": "3.1.1",
   "info": {
     "title": "Xray Cloud",
-    "version": "0.2.0"
+    "version": "0.3.0"
   },
   "servers": [
     {
@@ -719,35 +719,35 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "key": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 48,
+                      "pattern": "^QA-[1-9][0-9]*$"
+                    },
                     "id": {
                       "type": "string",
                       "minLength": 1,
                       "maxLength": 19,
                       "pattern": "^[1-9][0-9]*$"
                     },
-                    "key": {
-                      "type": "string",
-                      "enum": [
-                        "QA-31"
-                      ]
-                    },
                     "testExecIssue": {
                       "type": "object",
                       "properties": {
+                        "key": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 48,
+                          "pattern": "^QA-[1-9][0-9]*$"
+                        },
                         "id": {
                           "type": "string",
                           "minLength": 1,
                           "maxLength": 19,
                           "pattern": "^[1-9][0-9]*$"
-                        },
-                        "key": {
-                          "type": "string",
-                          "enum": [
-                            "QA-31"
-                          ]
                         }
                       },
-                      "additionalProperties": true,
+                      "additionalProperties": false,
                       "required": [
                         "key"
                       ]
@@ -789,7 +789,7 @@
                 "QA-31"
               ]
             },
-            "required": true
+            "required": false
           },
           {
             "in": "query",
@@ -839,35 +839,35 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "key": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 48,
+                      "pattern": "^QA-[1-9][0-9]*$"
+                    },
                     "id": {
                       "type": "string",
                       "minLength": 1,
                       "maxLength": 19,
                       "pattern": "^[1-9][0-9]*$"
                     },
-                    "key": {
-                      "type": "string",
-                      "enum": [
-                        "QA-31"
-                      ]
-                    },
                     "testExecIssue": {
                       "type": "object",
                       "properties": {
+                        "key": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 48,
+                          "pattern": "^QA-[1-9][0-9]*$"
+                        },
                         "id": {
                           "type": "string",
                           "minLength": 1,
                           "maxLength": 19,
                           "pattern": "^[1-9][0-9]*$"
-                        },
-                        "key": {
-                          "type": "string",
-                          "enum": [
-                            "QA-31"
-                          ]
                         }
                       },
-                      "additionalProperties": true,
+                      "additionalProperties": false,
                       "required": [
                         "key"
                       ]
@@ -909,7 +909,7 @@
                 "QA-31"
               ]
             },
-            "required": true
+            "required": false
           },
           {
             "in": "query",
@@ -959,35 +959,35 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "key": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 48,
+                      "pattern": "^QA-[1-9][0-9]*$"
+                    },
                     "id": {
                       "type": "string",
                       "minLength": 1,
                       "maxLength": 19,
                       "pattern": "^[1-9][0-9]*$"
                     },
-                    "key": {
-                      "type": "string",
-                      "enum": [
-                        "QA-31"
-                      ]
-                    },
                     "testExecIssue": {
                       "type": "object",
                       "properties": {
+                        "key": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 48,
+                          "pattern": "^QA-[1-9][0-9]*$"
+                        },
                         "id": {
                           "type": "string",
                           "minLength": 1,
                           "maxLength": 19,
                           "pattern": "^[1-9][0-9]*$"
-                        },
-                        "key": {
-                          "type": "string",
-                          "enum": [
-                            "QA-31"
-                          ]
                         }
                       },
-                      "additionalProperties": true,
+                      "additionalProperties": false,
                       "required": [
                         "key"
                       ]
@@ -1029,7 +1029,7 @@
                 "QA-31"
               ]
             },
-            "required": true
+            "required": false
           },
           {
             "in": "query",
@@ -1079,35 +1079,35 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "key": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 48,
+                      "pattern": "^QA-[1-9][0-9]*$"
+                    },
                     "id": {
                       "type": "string",
                       "minLength": 1,
                       "maxLength": 19,
                       "pattern": "^[1-9][0-9]*$"
                     },
-                    "key": {
-                      "type": "string",
-                      "enum": [
-                        "QA-31"
-                      ]
-                    },
                     "testExecIssue": {
                       "type": "object",
                       "properties": {
+                        "key": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 48,
+                          "pattern": "^QA-[1-9][0-9]*$"
+                        },
                         "id": {
                           "type": "string",
                           "minLength": 1,
                           "maxLength": 19,
                           "pattern": "^[1-9][0-9]*$"
-                        },
-                        "key": {
-                          "type": "string",
-                          "enum": [
-                            "QA-31"
-                          ]
                         }
                       },
-                      "additionalProperties": true,
+                      "additionalProperties": false,
                       "required": [
                         "key"
                       ]
@@ -1149,7 +1149,7 @@
                 "QA-31"
               ]
             },
-            "required": true
+            "required": false
           },
           {
             "in": "query",
@@ -1199,35 +1199,35 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "key": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 48,
+                      "pattern": "^QA-[1-9][0-9]*$"
+                    },
                     "id": {
                       "type": "string",
                       "minLength": 1,
                       "maxLength": 19,
                       "pattern": "^[1-9][0-9]*$"
                     },
-                    "key": {
-                      "type": "string",
-                      "enum": [
-                        "QA-31"
-                      ]
-                    },
                     "testExecIssue": {
                       "type": "object",
                       "properties": {
+                        "key": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 48,
+                          "pattern": "^QA-[1-9][0-9]*$"
+                        },
                         "id": {
                           "type": "string",
                           "minLength": 1,
                           "maxLength": 19,
                           "pattern": "^[1-9][0-9]*$"
-                        },
-                        "key": {
-                          "type": "string",
-                          "enum": [
-                            "QA-31"
-                          ]
                         }
                       },
-                      "additionalProperties": true,
+                      "additionalProperties": false,
                       "required": [
                         "key"
                       ]
@@ -1269,7 +1269,7 @@
                 "QA-31"
               ]
             },
-            "required": true
+            "required": false
           },
           {
             "in": "query",
@@ -1695,54 +1695,103 @@
       "ResultsImportJunitResource": {
         "type": "object",
         "properties": {
-          "project": {
-            "const": "QA"
-          },
-          "execution": {
-            "type": "string",
-            "enum": [
-              "QA-31"
+          "scope": {
+            "type": "object",
+            "properties": {
+              "project": {
+                "const": "QA"
+              },
+              "execution": {
+                "type": "string",
+                "enum": [
+                  "QA-31"
+                ]
+              },
+              "plan": {
+                "type": "string",
+                "enum": [
+                  "QA-22"
+                ]
+              },
+              "tests": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "QA-17",
+                    "QA-18"
+                  ]
+                },
+                "minItems": 0,
+                "maxItems": 32
+              },
+              "implicitCases": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                "minItems": 0,
+                "maxItems": 32
+              },
+              "createExecution": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "project",
+              "tests",
+              "implicitCases",
+              "createExecution"
             ]
+          },
+          "sha256": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[0-9a-f]{64}$"
           }
         },
         "additionalProperties": false,
         "required": [
-          "project",
-          "execution"
+          "scope",
+          "sha256"
         ]
       },
       "ResultsImportJunitPublic": {
         "type": "object",
         "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48,
+            "pattern": "^QA-[1-9][0-9]*$"
+          },
           "id": {
             "type": "string",
             "minLength": 1,
             "maxLength": 19,
             "pattern": "^[1-9][0-9]*$"
           },
-          "key": {
-            "type": "string",
-            "enum": [
-              "QA-31"
-            ]
-          },
           "testExecIssue": {
             "type": "object",
             "properties": {
+              "key": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 48,
+                "pattern": "^QA-[1-9][0-9]*$"
+              },
               "id": {
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 19,
                 "pattern": "^[1-9][0-9]*$"
-              },
-              "key": {
-                "type": "string",
-                "enum": [
-                  "QA-31"
-                ]
               }
             },
-            "additionalProperties": true,
+            "additionalProperties": false,
             "required": [
               "key"
             ]
@@ -1753,54 +1802,103 @@
       "ResultsImportNunitResource": {
         "type": "object",
         "properties": {
-          "project": {
-            "const": "QA"
-          },
-          "execution": {
-            "type": "string",
-            "enum": [
-              "QA-31"
+          "scope": {
+            "type": "object",
+            "properties": {
+              "project": {
+                "const": "QA"
+              },
+              "execution": {
+                "type": "string",
+                "enum": [
+                  "QA-31"
+                ]
+              },
+              "plan": {
+                "type": "string",
+                "enum": [
+                  "QA-22"
+                ]
+              },
+              "tests": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "QA-17",
+                    "QA-18"
+                  ]
+                },
+                "minItems": 0,
+                "maxItems": 32
+              },
+              "implicitCases": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                "minItems": 0,
+                "maxItems": 32
+              },
+              "createExecution": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "project",
+              "tests",
+              "implicitCases",
+              "createExecution"
             ]
+          },
+          "sha256": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[0-9a-f]{64}$"
           }
         },
         "additionalProperties": false,
         "required": [
-          "project",
-          "execution"
+          "scope",
+          "sha256"
         ]
       },
       "ResultsImportNunitPublic": {
         "type": "object",
         "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48,
+            "pattern": "^QA-[1-9][0-9]*$"
+          },
           "id": {
             "type": "string",
             "minLength": 1,
             "maxLength": 19,
             "pattern": "^[1-9][0-9]*$"
           },
-          "key": {
-            "type": "string",
-            "enum": [
-              "QA-31"
-            ]
-          },
           "testExecIssue": {
             "type": "object",
             "properties": {
+              "key": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 48,
+                "pattern": "^QA-[1-9][0-9]*$"
+              },
               "id": {
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 19,
                 "pattern": "^[1-9][0-9]*$"
-              },
-              "key": {
-                "type": "string",
-                "enum": [
-                  "QA-31"
-                ]
               }
             },
-            "additionalProperties": true,
+            "additionalProperties": false,
             "required": [
               "key"
             ]
@@ -1811,54 +1909,103 @@
       "ResultsImportXunitResource": {
         "type": "object",
         "properties": {
-          "project": {
-            "const": "QA"
-          },
-          "execution": {
-            "type": "string",
-            "enum": [
-              "QA-31"
+          "scope": {
+            "type": "object",
+            "properties": {
+              "project": {
+                "const": "QA"
+              },
+              "execution": {
+                "type": "string",
+                "enum": [
+                  "QA-31"
+                ]
+              },
+              "plan": {
+                "type": "string",
+                "enum": [
+                  "QA-22"
+                ]
+              },
+              "tests": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "QA-17",
+                    "QA-18"
+                  ]
+                },
+                "minItems": 0,
+                "maxItems": 32
+              },
+              "implicitCases": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                "minItems": 0,
+                "maxItems": 32
+              },
+              "createExecution": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "project",
+              "tests",
+              "implicitCases",
+              "createExecution"
             ]
+          },
+          "sha256": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[0-9a-f]{64}$"
           }
         },
         "additionalProperties": false,
         "required": [
-          "project",
-          "execution"
+          "scope",
+          "sha256"
         ]
       },
       "ResultsImportXunitPublic": {
         "type": "object",
         "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48,
+            "pattern": "^QA-[1-9][0-9]*$"
+          },
           "id": {
             "type": "string",
             "minLength": 1,
             "maxLength": 19,
             "pattern": "^[1-9][0-9]*$"
           },
-          "key": {
-            "type": "string",
-            "enum": [
-              "QA-31"
-            ]
-          },
           "testExecIssue": {
             "type": "object",
             "properties": {
+              "key": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 48,
+                "pattern": "^QA-[1-9][0-9]*$"
+              },
               "id": {
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 19,
                 "pattern": "^[1-9][0-9]*$"
-              },
-              "key": {
-                "type": "string",
-                "enum": [
-                  "QA-31"
-                ]
               }
             },
-            "additionalProperties": true,
+            "additionalProperties": false,
             "required": [
               "key"
             ]
@@ -1869,54 +2016,103 @@
       "ResultsImportTestngResource": {
         "type": "object",
         "properties": {
-          "project": {
-            "const": "QA"
-          },
-          "execution": {
-            "type": "string",
-            "enum": [
-              "QA-31"
+          "scope": {
+            "type": "object",
+            "properties": {
+              "project": {
+                "const": "QA"
+              },
+              "execution": {
+                "type": "string",
+                "enum": [
+                  "QA-31"
+                ]
+              },
+              "plan": {
+                "type": "string",
+                "enum": [
+                  "QA-22"
+                ]
+              },
+              "tests": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "QA-17",
+                    "QA-18"
+                  ]
+                },
+                "minItems": 0,
+                "maxItems": 32
+              },
+              "implicitCases": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                "minItems": 0,
+                "maxItems": 32
+              },
+              "createExecution": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "project",
+              "tests",
+              "implicitCases",
+              "createExecution"
             ]
+          },
+          "sha256": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[0-9a-f]{64}$"
           }
         },
         "additionalProperties": false,
         "required": [
-          "project",
-          "execution"
+          "scope",
+          "sha256"
         ]
       },
       "ResultsImportTestngPublic": {
         "type": "object",
         "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48,
+            "pattern": "^QA-[1-9][0-9]*$"
+          },
           "id": {
             "type": "string",
             "minLength": 1,
             "maxLength": 19,
             "pattern": "^[1-9][0-9]*$"
           },
-          "key": {
-            "type": "string",
-            "enum": [
-              "QA-31"
-            ]
-          },
           "testExecIssue": {
             "type": "object",
             "properties": {
+              "key": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 48,
+                "pattern": "^QA-[1-9][0-9]*$"
+              },
               "id": {
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 19,
                 "pattern": "^[1-9][0-9]*$"
-              },
-              "key": {
-                "type": "string",
-                "enum": [
-                  "QA-31"
-                ]
               }
             },
-            "additionalProperties": true,
+            "additionalProperties": false,
             "required": [
               "key"
             ]
@@ -1927,54 +2123,103 @@
       "ResultsImportRobotResource": {
         "type": "object",
         "properties": {
-          "project": {
-            "const": "QA"
-          },
-          "execution": {
-            "type": "string",
-            "enum": [
-              "QA-31"
+          "scope": {
+            "type": "object",
+            "properties": {
+              "project": {
+                "const": "QA"
+              },
+              "execution": {
+                "type": "string",
+                "enum": [
+                  "QA-31"
+                ]
+              },
+              "plan": {
+                "type": "string",
+                "enum": [
+                  "QA-22"
+                ]
+              },
+              "tests": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "QA-17",
+                    "QA-18"
+                  ]
+                },
+                "minItems": 0,
+                "maxItems": 32
+              },
+              "implicitCases": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                "minItems": 0,
+                "maxItems": 32
+              },
+              "createExecution": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "project",
+              "tests",
+              "implicitCases",
+              "createExecution"
             ]
+          },
+          "sha256": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[0-9a-f]{64}$"
           }
         },
         "additionalProperties": false,
         "required": [
-          "project",
-          "execution"
+          "scope",
+          "sha256"
         ]
       },
       "ResultsImportRobotPublic": {
         "type": "object",
         "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48,
+            "pattern": "^QA-[1-9][0-9]*$"
+          },
           "id": {
             "type": "string",
             "minLength": 1,
             "maxLength": 19,
             "pattern": "^[1-9][0-9]*$"
           },
-          "key": {
-            "type": "string",
-            "enum": [
-              "QA-31"
-            ]
-          },
           "testExecIssue": {
             "type": "object",
             "properties": {
+              "key": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 48,
+                "pattern": "^QA-[1-9][0-9]*$"
+              },
               "id": {
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 19,
                 "pattern": "^[1-9][0-9]*$"
-              },
-              "key": {
-                "type": "string",
-                "enum": [
-                  "QA-31"
-                ]
               }
             },
-            "additionalProperties": true,
+            "additionalProperties": false,
             "required": [
               "key"
             ]

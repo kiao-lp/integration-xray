@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites><testsuite name="Suite"><testcase classname="Spec" name="check"><properties><property name="test_key" value="QA-17"/></properties></testcase></testsuite></testsuites>

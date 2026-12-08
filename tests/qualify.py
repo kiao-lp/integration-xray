@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the installed client and a shell caller against the real M3 session and a private TLS witness."""
+"""Run the installed client and a shell caller against the pinned worker session and a private TLS witness."""
 import argparse
 import base64
 import contextlib
@@ -194,7 +194,10 @@ def session(binary,temp,witness,grant_cases,rev):
         params={"/"+k:[v] for k,v in c["parameters"].items()}
         for key,value in c.get("invalidAllowed",{}).items():
             params.setdefault("/"+key,[]).append(value)
-        grants.append({"operationId":c["id"],"resource":c["resource"],"parameterValues":params})
+        grant={"operationId":c["id"],"resource":c["resource"],"parameterValues":params}
+        if "redirectTargets" in c:
+            grant["redirectTargets"]=c["redirectTargets"]
+        grants.append(grant)
     conn={"type":SERVICE,"baseUrl":"https://"+witness.origin,"authScheme":"xrayBearer" if SERVICE=="xray" else "graphApplication",
           "mode":"xray" if SERVICE=="xray" else "graph","user":CLIENT,"secret":SECRET,"tokenUrl":"https://"+witness.issuer+witness.token_path}
     cfg={"Repo":str(ROOT),"Revision":rev,"Directory":str(directory),"CA":str(temp/"cert.pem"),
@@ -212,7 +215,12 @@ def session(binary,temp,witness,grant_cases,rev):
         p.stdin.close()
         p.wait(timeout=30)
         log.seek(0);audit=log.read();log.close()
-        check(all(v not in audit for v in [SECRET,COOKIE,CLIENT,*TOKENS]),"private value in audit")
+        check(all(v not in audit for v in [SECRET,COOKIE,CLIENT,*TOKENS,*getattr(witness,"private_values",[])]),"private value in audit")
+        records=[json.loads(line) for line in audit.splitlines() if line.startswith("{")]
+        if p.returncode == 0:
+            check(any("operation" in record for record in records),"missing worker audit records")
+            if hasattr(witness,"audit_records"):
+                witness.audit_records += len(records)
         for path in (directory/"account").rglob("*"):
             if path.is_file():
                 saved=path.read_bytes()
@@ -220,7 +228,7 @@ def session(binary,temp,witness,grant_cases,rev):
         check(p.returncode == 0, "test session: " + audit.splitlines()[-1] if audit else "test session failed")
 
 
-def invoke(sock,c,*,shell=False,parameters=None,resource=None,identity_probe=False):
+def invoke(sock,c,*,shell=False,parameters=None,resource=None):
     env={"PATH":os.environ["PATH"],"KIAO_CHANNEL_SOCKET":sock,"PYTHONDONTWRITEBYTECODE":"1"}
     body={"resource":c["resource"] if resource is None else resource,"parameters":c["parameters"] if parameters is None else parameters}
     if shell:
@@ -231,10 +239,7 @@ def invoke(sock,c,*,shell=False,parameters=None,resource=None,identity_probe=Fal
         args=[sys.executable,str(ROOT/"scripts/client.py"),c["id"]]
     result=subprocess.run(args,input=dumps(body),text=True,capture_output=True,env=env,timeout=20)
     out=result.stdout or result.stderr
-    check(all(v not in out for v in (SECRET,COOKIE,*TOKENS)), "secret in caller output")
-    if identity_probe:
-        return result.returncode, {"identiteReflechie": CLIENT in out}
-    check(CLIENT not in out, "client identity in caller output")
+    check(all(v not in result.stdout+result.stderr for v in (CLIENT,SECRET,COOKIE,*TOKENS)), "private value in caller output")
     return result.returncode,json.loads(out)
 
 
@@ -256,26 +261,24 @@ def protocol_tests(binary,temp,witness,all_cases,rev):
         check(witness.exchanges==before+1,"token reused inside execution")
         original_count=len(witness.requests)
         foreign={**c["resource"],**({"project":"DEV"} if SERVICE=="xray" else {"drive":"b!Finance"})}
-        check(invoke(sock,c,resource=foreign,shell=True)[1].get("status")==403 and len(witness.requests)==original_count,"foreign resource denied before dispatch")
-        for field in ("authorization","query" if SERVICE=="xray" else "nextLink"):
-            check(invoke(sock,c,parameters={field:"unknown"},shell=True)[1].get("status")==400,"undeclared input")
-        check(len(witness.requests)==original_count,"unexpected input reached provider")
-        for mode in ("foreign","echo-secret","echo-token"):
-            witness.mode=mode
-            check(invoke(sock,c,shell=True)[1].get("status")==502,"foreign or reflected result released")
-        witness.mode="echo-client"
-        _,observation=invoke(sock,c,shell=True,identity_probe=True)
-        if observation["identiteReflechie"]:
-            gaps.append("client-id-reflected-in-public-text")
-        else:
-            proved.append("public-client-id-reflection")
-        operations=json.loads((ROOT/"operations.json").read_text())
-        pending=[op for op,entry in operations.items() if "requires" in entry]
-        count=len(witness.requests)
-        for op in pending:
-            check(invoke(sock,{**c,"id":op},shell=True)[1].get("status")==403,"unavailable operation on socket")
-        check(len(witness.requests)==count,"unavailable operation reached service")
-        proved.append("unavailable-operations-denied-on-socket")
+        trials=[]
+        for shell in (False,True):
+            caller="curl" if shell else "client"
+            witness.mode="normal"
+            before=len(witness.requests)
+            code,reply=invoke(sock,c,resource=foreign,shell=shell)
+            check(code and reply.get("status")==403 and len(witness.requests)==before,"foreign resource sent")
+            for field in ("authorization","query" if SERVICE=="xray" else "nextLink"):
+                check(invoke(sock,c,parameters={field:"unknown"},shell=shell)[1].get("status")==400,"undeclared input")
+            check(before==len(witness.requests),"unexpected input sent")
+            for mode in ("foreign","echo-secret","echo-token","echo-client"):
+                witness.mode=mode
+                code,reply=invoke(sock,c,shell=shell)
+                check(code and reply=={"status":502,"code":"upstream_failed"},"foreign or reflected result released")
+                trials.append({"appelant":caller,"essai":mode,"status":502,"sortiesEtErreursSansIdentifiants":True})
+            trials.append({"appelant":caller,"essai":"ressource-hors-droit","status":403,"envois":0})
+        witness.privacy_trials=trials
+        proved.append("public-client-id-reflection-blocked-both-callers")
         witness.mode="auth-failure"
         check(invoke(sock,c,shell=True)[1].get("status")==502,"upstream auth error")
         witness.mode="expired"
@@ -293,7 +296,11 @@ def protocol_tests(binary,temp,witness,all_cases,rev):
         proc.stdin.write('"revoke"\n');proc.stdin.flush()
         check(json.loads(proc.stdout.readline()) is True,"test owner revoke")
         before,calls=witness.exchanges,len(witness.requests)
-        check(invoke(sock,c,shell=True)[1].get("status")==403 and witness.exchanges==before and len(witness.requests)==calls,"revoked connection dispatched")
+        for shell in (False,True):
+            check(invoke(sock,c,shell=shell)[1].get("status")==403 and witness.exchanges==before and len(witness.requests)==calls,
+                  "revoked connection dispatched")
+            trials.append({"appelant":"curl" if shell else "client","essai":"revocation","acquittementProprietaire":True,
+                           "status":403,"echangesApresRevocation":0,"envois":0})
         proved+=["exchange","cache","rejected-expired-exchange","renewal","revocation","foreign-resource-before-dispatch",
                  "foreign-response","public-secret-and-bearer-reflection","private-response-fields-and-audit"]
     if SERVICE=="xray":
@@ -340,7 +347,9 @@ def main():
     rev=subprocess.check_output(["git","-C",str(ROOT),"rev-parse","HEAD"],text=True).strip()
     listed=list(cases())
     manifest=json.loads((ROOT/"kiao-broker.json").read_text())
-    check(len(listed)==len({c["id"] for c in listed}) and {c["id"] for c in listed}=={op for op,policy in manifest["operations"].items() if "artifact" not in policy},"wire oracles differ from routed operations")
+    catalogue=json.loads((ROOT/"operations.json").read_text())
+    classic={op for op in catalogue if not any(k in manifest["operations"][op] for k in ("artifact","requestBody","preflight"))}
+    check(len(listed)==len({c["id"] for c in listed}) and {c["id"] for c in listed}==classic,"JSON oracle coverage")
     legacy=json.loads((ROOT/"tests/legacy-wire.json").read_text())
     chosen=[c for c in listed if not args.only or c["id"] in args.only]
     check(bool(chosen),"no selected cases")
@@ -354,7 +363,7 @@ def main():
         tls=ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
         tls.load_cert_chain(temp/"cert.pem",temp/"key.pem")
         witness.socket=tls.wrap_socket(witness.socket,server_side=True)
-        witness.exchanges=0;witness.lifetime=3600;witness.faults=[]
+        witness.exchanges=0;witness.lifetime=3600;witness.faults=[];witness.audit_records=0
         witness.origin=XRAY if SERVICE=="xray" else GRAPH
         witness.issuer=XRAY if SERVICE=="xray" else ISSUER
         witness.token_path="/api/v2/authenticate" if SERVICE=="xray" else "/"+SCOPE["tenant"]+"/oauth2/v2.0/token"
@@ -394,7 +403,7 @@ def main():
             witness.shutdown();thread.join();witness.server_close()
         proof={"revision":{k:receipts[0][k] for k in ("integration","commit","contractSha256","manifestSha256")},
                "fichiersContrat":receipts[0]["contractFiles"],"appels":["scripts/client.py","curl sur socket Unix"],
-               "operations":evidence,"controles":protocols,"echangesTLS":witness.exchanges,"controlesNonSatisfaits":gaps}
+               "operations":evidence,"controles":protocols,"echangesTLS":witness.exchanges,"controlesNonSatisfaits":gaps,"confidentialite":witness.privacy_trials,"lignesAuditVerifiees":witness.audit_records}
         if args.out:
             args.out.write_text(json.dumps(proof,indent=2,sort_keys=True,ensure_ascii=False)+"\n")
         print(SERVICE,len(evidence),"operations;",len(protocols),"controls passed;",len(gaps),"open observations")

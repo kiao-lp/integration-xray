@@ -227,26 +227,22 @@
   "xray.results.import_junit": {
     "contract": "openapi.json",
     "method": "POST",
-    "path": "/api/v2/import/execution/junit",
-    "requires": "xml-request"
+    "path": "/api/v2/import/execution/junit"
   },
   "xray.results.import_nunit": {
     "contract": "openapi.json",
     "method": "POST",
-    "path": "/api/v2/import/execution/nunit",
-    "requires": "xml-request"
+    "path": "/api/v2/import/execution/nunit"
   },
   "xray.results.import_robot": {
     "contract": "openapi.json",
     "method": "POST",
-    "path": "/api/v2/import/execution/robot",
-    "requires": "xml-request"
+    "path": "/api/v2/import/execution/robot"
   },
   "xray.results.import_testng": {
     "contract": "openapi.json",
     "method": "POST",
-    "path": "/api/v2/import/execution/testng",
-    "requires": "xml-request"
+    "path": "/api/v2/import/execution/testng"
   },
   "xray.results.import_xray": {
     "contract": "openapi.json",
@@ -261,8 +257,7 @@
   "xray.results.import_xunit": {
     "contract": "openapi.json",
     "method": "POST",
-    "path": "/api/v2/import/execution/xunit",
-    "requires": "xml-request"
+    "path": "/api/v2/import/execution/xunit"
   },
   "xray.run.add_defects": {
     "contract": "contracts/run.add_defects.json",

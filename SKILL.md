@@ -12,6 +12,7 @@ python3 scripts/client.py list
 python3 scripts/client.py test.get --input examples/test-get.json
 python3 scripts/client.py results.import_xray --validate-only --report examples/results.json
 python3 scripts/client.py results.import_xray --input examples/import.json --report examples/results.json
+python3 scripts/client.py results.import_junit --input examples/import-junit.json --report examples/junit.xml
 python3 scripts/client.py features.export --input examples/export.json --output checkout.zip
 ```
 

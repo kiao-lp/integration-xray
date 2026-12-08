@@ -1,5 +1,25 @@
 """Wire formats for the eight result imports, the asynchronous job and feature export."""
-from contract import array, choice, equal, fixed, integer, obj, parameter, resource, string
+from contract import ROOT, array, choice, equal, fixed, integer, obj, parameter, resource, string
+
+
+def report_lookup(pkg, project):
+    key = string(48, r"^[A-Z][A-Z0-9_]*-[1-9][0-9]*$")
+    jql = string(60, "^key = " + project + r"-[1-9][0-9]*$")
+    query = (ROOT / "contracts/verify-report-issue.graphql").read_text()
+    issue = obj({"jira": obj({"key": key, "project": obj({"key": string(32)})})})
+    group = obj({"total": integer(0, 1000000), "results": array(issue, 1)})
+    fields = {"tests": "getTests", "executions": "getTestExecutions", "plans": "getTestPlans"}
+    # Any errors member causes the private lookup to fail closed in R2.
+    errors = array(obj({}, [], open=True), 8)
+    dataset = obj({field: group for field in fields.values()})
+    pkg.operation("verifyReportIssue", "POST", "/api/v2/graphql", file="contracts/verify-report.json",
+        internal=True, resource_schema=obj({"jql": jql}),
+        body=obj({"operationName": fixed("VerifyReportIssue"), "query": fixed(query), "variables": obj({"jql": jql})}),
+        bindings={"body#/operationName": fixed("VerifyReportIssue"), "body#/query": fixed(query),
+                  "body#/variables/jql": resource("jql")},
+        response=obj({"data": dataset, "errors": errors}, ["data"], open=True),
+        public=obj({**{name: group for name in fields}, "errors": errors}, list(fields)),
+        select={**{name: "/data/" + field for name, field in fields.items()}, "errors": "/errors"})
 
 
 def add_imports(pkg, scope):
@@ -51,13 +71,28 @@ def add_imports(pkg, scope):
         feature["properties"]["tags"]["contains"] = (obj({"name":choice(["@TESTEXEC_" + k for k in keys["execution"]])},["name"],open=True)
             if is_cucumber else choice(["TESTEXEC_" + k for k in keys["execution"]]))
         post("results.import_" + fmt,"execution/" + fmt,array(feature,16,1),parameter("report"))
-    for fmt in ("junit","nunit","xunit","testng","robot"):
-        params = [("query","projectKey",fixed(project),resource("project"),True),
-                  ("query","testExecKey",execution,resource("execution"),True),
-                  ("query","testPlanKey",plan,parameter("plan"),False),
-                  ("query","testEnvironments",env,parameter("environment"),False)]
-        post("results.import_" + fmt,"execution/" + fmt,{"type":"string","maxLength":32768},parameter("report"),
-            resources={"execution":execution},params=params,request_media="text/xml",pending="xml-request")
+    report_lookup(pkg, project)
+    xml_roots = {"junit": ["testsuite", "testsuites"], "nunit": ["test-run", "test-results"],
+                 "xunit": ["assembly", "assemblies"], "testng": ["testng-results"], "robot": ["robot"]}
+    xml_scope = obj({"project": fixed(project), "execution": execution, "plan": plan, "tests": array(test, 32),
+                     "implicitCases": array(string(255), 32), "createExecution": {"type": "boolean"}},
+                    ["project", "tests", "implicitCases", "createExecution"])
+    digest = string(64, r"^[0-9a-f]{64}$")
+    exec_info = obj({"key": string(48, "^" + project + r"-[1-9][0-9]*$"),
+                     "id": string(19, r"^[1-9][0-9]*$")}, ["key"])
+    xml_result = obj({**exec_info["properties"], "testExecIssue": exec_info}, [], open=True)
+    xml_result["oneOf"] = [{"required": ["key"]}, {"required": ["testExecIssue"]}]
+    for fmt, roots in xml_roots.items():
+        params = [("query", q, schema, resource("scope/" + field), q == "projectKey") for q, field, schema in
+                  [("projectKey", "project", fixed(project)), ("testExecKey", "execution", execution), ("testPlanKey", "plan", plan)]]
+        params.append(("query", "testEnvironments", env, parameter("environment"), False))
+        native = {"mediaType": "text/xml", "maxBytes": 32768, "base64urlFromParameters": "/payload",
+                  "sha256FromResource": "/sha256", "xmlRoots": roots,
+                  "xmlReport": {"format": fmt, "scopeFromResource": "/scope", "lookupOperation": "xray.verifyReportIssue"}}
+        pkg.operation("results.import_" + fmt, "POST", "/api/v2/import/execution/" + fmt,
+            resource_schema=obj({"scope": xml_scope, "sha256": digest}), params=params,
+            body={"type": "string", "maxLength": 32768}, request_media="text/xml", native=native,
+            response=xml_result, public=obj(xml_result["properties"], []), select=ids)
     bulk = obj({"testtype":choice(["Manual","Generic","Cucumber"]),
         "fields":obj({"project":obj({"key":fixed(project)}),"summary":string(255)}),
         "steps":array(obj({"action":text,"data":text,"result":text},["action"]),32)},["testtype","fields"])

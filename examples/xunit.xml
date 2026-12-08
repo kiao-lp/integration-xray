@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<assemblies><assembly name="Tests"><collection name="Suite"><test type="Spec" method="check" name="check" result="Pass"><traits><trait name="test" value="QA-17"/></traits></test></collection></assembly></assemblies>

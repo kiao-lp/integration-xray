@@ -1,0 +1,16 @@
+{
+  "resource": {
+    "scope": {
+      "project": "QA",
+      "execution": "QA-31",
+      "plan": "QA-22",
+      "tests": [
+        "QA-17"
+      ],
+      "implicitCases": [],
+      "createExecution": false
+    },
+    "sha256": "0caecbd6162090a333aa0d335ecd72517f47994ad0c4640b4b65e15d9f6f81b2"
+  },
+  "parameters": {}
+}

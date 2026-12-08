@@ -1,0 +1,502 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Xray Cloud",
+    "version": "0.3.0"
+  },
+  "servers": [
+    {
+      "url": "https://eu.xray.cloud.getxray.app"
+    }
+  ],
+  "security": [
+    {
+      "xrayBearer": []
+    }
+  ],
+  "paths": {
+    "/api/v2/graphql": {
+      "post": {
+        "operationId": "xray.verifyReportIssue",
+        "responses": {
+          "200": {
+            "description": "Provider success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "getTests": {
+                          "type": "object",
+                          "properties": {
+                            "total": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 1000000
+                            },
+                            "results": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "jira": {
+                                    "type": "object",
+                                    "properties": {
+                                      "key": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 48,
+                                        "pattern": "^[A-Z][A-Z0-9_]*-[1-9][0-9]*$"
+                                      },
+                                      "project": {
+                                        "type": "object",
+                                        "properties": {
+                                          "key": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "maxLength": 32
+                                          }
+                                        },
+                                        "additionalProperties": false,
+                                        "required": [
+                                          "key"
+                                        ]
+                                      }
+                                    },
+                                    "additionalProperties": false,
+                                    "required": [
+                                      "key",
+                                      "project"
+                                    ]
+                                  }
+                                },
+                                "additionalProperties": false,
+                                "required": [
+                                  "jira"
+                                ]
+                              },
+                              "minItems": 0,
+                              "maxItems": 1
+                            }
+                          },
+                          "additionalProperties": false,
+                          "required": [
+                            "total",
+                            "results"
+                          ]
+                        },
+                        "getTestExecutions": {
+                          "type": "object",
+                          "properties": {
+                            "total": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 1000000
+                            },
+                            "results": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "jira": {
+                                    "type": "object",
+                                    "properties": {
+                                      "key": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 48,
+                                        "pattern": "^[A-Z][A-Z0-9_]*-[1-9][0-9]*$"
+                                      },
+                                      "project": {
+                                        "type": "object",
+                                        "properties": {
+                                          "key": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "maxLength": 32
+                                          }
+                                        },
+                                        "additionalProperties": false,
+                                        "required": [
+                                          "key"
+                                        ]
+                                      }
+                                    },
+                                    "additionalProperties": false,
+                                    "required": [
+                                      "key",
+                                      "project"
+                                    ]
+                                  }
+                                },
+                                "additionalProperties": false,
+                                "required": [
+                                  "jira"
+                                ]
+                              },
+                              "minItems": 0,
+                              "maxItems": 1
+                            }
+                          },
+                          "additionalProperties": false,
+                          "required": [
+                            "total",
+                            "results"
+                          ]
+                        },
+                        "getTestPlans": {
+                          "type": "object",
+                          "properties": {
+                            "total": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 1000000
+                            },
+                            "results": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "jira": {
+                                    "type": "object",
+                                    "properties": {
+                                      "key": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 48,
+                                        "pattern": "^[A-Z][A-Z0-9_]*-[1-9][0-9]*$"
+                                      },
+                                      "project": {
+                                        "type": "object",
+                                        "properties": {
+                                          "key": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "maxLength": 32
+                                          }
+                                        },
+                                        "additionalProperties": false,
+                                        "required": [
+                                          "key"
+                                        ]
+                                      }
+                                    },
+                                    "additionalProperties": false,
+                                    "required": [
+                                      "key",
+                                      "project"
+                                    ]
+                                  }
+                                },
+                                "additionalProperties": false,
+                                "required": [
+                                  "jira"
+                                ]
+                              },
+                              "minItems": 0,
+                              "maxItems": 1
+                            }
+                          },
+                          "additionalProperties": false,
+                          "required": [
+                            "total",
+                            "results"
+                          ]
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "getTests",
+                        "getTestExecutions",
+                        "getTestPlans"
+                      ]
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {},
+                        "additionalProperties": true
+                      },
+                      "minItems": 0,
+                      "maxItems": 8
+                    }
+                  },
+                  "additionalProperties": true,
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "operationName": {
+                    "const": "VerifyReportIssue"
+                  },
+                  "query": {
+                    "const": "query VerifyReportIssue($jql: String!) {\n  getTests(jql: $jql, limit: 1) { total results { jira(fields: [\"key\", \"project\"]) } }\n  getTestExecutions(jql: $jql, limit: 1) { total results { jira(fields: [\"key\", \"project\"]) } }\n  getTestPlans(jql: $jql, limit: 1) { total results { jira(fields: [\"key\", \"project\"]) } }\n}\n"
+                  },
+                  "variables": {
+                    "type": "object",
+                    "properties": {
+                      "jql": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 60,
+                        "pattern": "^key = QA-[1-9][0-9]*$"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "jql"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "operationName",
+                  "query",
+                  "variables"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "xrayBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "VerifyreportissueResource": {
+        "type": "object",
+        "properties": {
+          "jql": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60,
+            "pattern": "^key = QA-[1-9][0-9]*$"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "jql"
+        ]
+      },
+      "VerifyreportissuePublic": {
+        "type": "object",
+        "properties": {
+          "tests": {
+            "type": "object",
+            "properties": {
+              "total": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "results": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "jira": {
+                      "type": "object",
+                      "properties": {
+                        "key": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 48,
+                          "pattern": "^[A-Z][A-Z0-9_]*-[1-9][0-9]*$"
+                        },
+                        "project": {
+                          "type": "object",
+                          "properties": {
+                            "key": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 32
+                            }
+                          },
+                          "additionalProperties": false,
+                          "required": [
+                            "key"
+                          ]
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "key",
+                        "project"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "jira"
+                  ]
+                },
+                "minItems": 0,
+                "maxItems": 1
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "total",
+              "results"
+            ]
+          },
+          "executions": {
+            "type": "object",
+            "properties": {
+              "total": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "results": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "jira": {
+                      "type": "object",
+                      "properties": {
+                        "key": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 48,
+                          "pattern": "^[A-Z][A-Z0-9_]*-[1-9][0-9]*$"
+                        },
+                        "project": {
+                          "type": "object",
+                          "properties": {
+                            "key": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 32
+                            }
+                          },
+                          "additionalProperties": false,
+                          "required": [
+                            "key"
+                          ]
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "key",
+                        "project"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "jira"
+                  ]
+                },
+                "minItems": 0,
+                "maxItems": 1
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "total",
+              "results"
+            ]
+          },
+          "plans": {
+            "type": "object",
+            "properties": {
+              "total": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "results": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "jira": {
+                      "type": "object",
+                      "properties": {
+                        "key": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 48,
+                          "pattern": "^[A-Z][A-Z0-9_]*-[1-9][0-9]*$"
+                        },
+                        "project": {
+                          "type": "object",
+                          "properties": {
+                            "key": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 32
+                            }
+                          },
+                          "additionalProperties": false,
+                          "required": [
+                            "key"
+                          ]
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "key",
+                        "project"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "jira"
+                  ]
+                },
+                "minItems": 0,
+                "maxItems": 1
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "total",
+              "results"
+            ]
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": true
+            },
+            "minItems": 0,
+            "maxItems": 8
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "tests",
+          "executions",
+          "plans"
+        ]
+      }
+    }
+  }
+}

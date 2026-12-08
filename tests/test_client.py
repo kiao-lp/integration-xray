@@ -22,7 +22,8 @@ class ReportValidation(unittest.TestCase):
         for fmt,root in {"junit":"testsuite","nunit":"test-run","xunit":"assembly","testng":"testng-results","robot":"robot"}.items():
             with self.subTest(fmt=fmt):
                 op="results.import_"+fmt
-                self.run_report(op,f'<{root} name="QA-17"/>',True)
+                self.run_report(op,(ROOT/"examples"/(fmt+".xml")).read_text(),True)
+                self.run_report(op,f'<{root} name="QA-17"/>',False)
                 self.run_report(op,f'<{root}><property value="DEV-8"/></{root}>',False)
                 self.run_report(op,f'<{root}><property value="DEV&#45;8"/></{root}>',False)
                 self.run_report(op,"<invalid/>",False)

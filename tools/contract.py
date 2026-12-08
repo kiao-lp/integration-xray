@@ -71,7 +71,9 @@ class Package:
     def operation(self, name, method, path, *, file="openapi.json", resources=None, params=(),
                   body=None, bindings=None, response=None, public=None, select=None,
                   equals=(), rows=(), page=False, status=200, request_media="application/json",
-                  response_media="application/json", pending=None, extra_responses=None, artifact=None):
+                  response_media="application/json", extra_responses=None, artifact=None,
+                  resource_schema=None, native=None, preflight=(), empty=False, redirects=0,
+                  filter_rows=None, internal=False):
         full = self.service + "." + name
         title = "".join(x.title() for x in name.replace("_", ".").split("."))
         if file not in self.docs:
@@ -99,12 +101,10 @@ class Package:
         if body is not None:
             op["requestBody"] = {"required": True, "content": {request_media: {"schema": body}}}
         schemas = doc["components"]["schemas"]
-        schemas[title + "Resource"] = obj({**self.scope, **(resources or {})})
+        schemas[title + "Resource"] = resource_schema or obj({**self.scope, **(resources or {})})
         schemas[title + "Public"] = public if public is not None else obj({})
-        self.index[full] = {"contract": file, "method": method, "path": path}
-        if pending:
-            self.index[full]["requires"] = pending
-            return
+        if not internal:
+            self.index[full] = {"contract": file, "method": method, "path": path}
         projection = {"publicSchema": file + "#/components/schemas/" + title + "Public", "select": select or {}}
         if equals:
             projection["requireEqual"] = list(equals)
@@ -114,6 +114,16 @@ class Package:
                  "bindings": pbindings, "authentication": {"connectionType": self.service,
                    "scheme": self.scheme, "exchange": "xray" if self.service == "xray" else "graph"},
                  "response": {str(status): projection}}
+        if native:
+            entry["requestBody"] = native
+        if preflight:
+            entry["preflight"] = list(preflight)
+        if empty:
+            entry["response"][str(status)] = {"empty": True}
+        if redirects:
+            entry["maxRedirects"] = redirects
+        if filter_rows:
+            projection["filterRows"] = filter_rows
         if artifact:
             entry.pop("response")
             entry["artifact"] = artifact
