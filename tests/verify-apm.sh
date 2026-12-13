@@ -2,7 +2,7 @@
 # Exercise each projection from an isolated consumer of the exact candidate tree.
 set -eu
 repo=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
-name=courtier-xray
+name=managed-xray
 apm=${APM:-apm}
 scratch=$(mktemp -d)
 trap 'rm -rf "$scratch"' EXIT
@@ -22,7 +22,7 @@ EOF
 "$apm" install --frozen --target codex,claude
 for projection in .agents .claude; do
   package="$projection/skills/$name"
-  for file in SKILL.md scripts/client.py openapi.json kiao-broker.json operations.json; do
+  for file in SKILL.md agents/openai.yaml scripts/client.py openapi.json kiao-broker.json operations.json; do
     cmp "$scratch/$name/$file" "$package/$file"
   done
   for tree in scripts contracts examples; do

@@ -1,9 +1,9 @@
 ---
-name: courtier-xray
+name: managed-xray
 description: Lire et modifier les tests, plans, exécutions et résultats Xray Cloud d’un projet autorisé via le socket HTTP de KIAO. Utiliser aussi pour valider les rapports de test avant import.
 ---
 
-# Xray Cloud
+# Xray · accès contrôlé
 
 Lancer les commandes depuis le paquet installé, dans l’exécution qui possède le droit. Le premier argument désigne une opération nommée. Le fichier fournit les objets `resource` et `parameters`. L’entrée standard accepte le même JSON.
 
